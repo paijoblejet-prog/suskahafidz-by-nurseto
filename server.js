@@ -126,7 +126,7 @@ async function kirimEmailOtp({ email, nama, kode, tujuan }) {
 
   if (mailer && smtpConfigured) {
     await mailer.sendMail({
-      from: `"${process.env.SMTP_FROM_NAME || "SUSKA HAFIDZ"}" <${process.env.SMTP_USER}>`,
+      from: `"${process.env.SMTP_FROM_NAME || "SUSKA HAFIDZ"}" <${process.env.SMTP_FROM_EMAIL || "suskahafidz.uin@gmail.com"}>`,
       to: email,
       subject,
       html: buildOtpEmailHtml({ nama, kode, tujuan }),
