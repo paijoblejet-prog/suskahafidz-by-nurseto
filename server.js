@@ -58,6 +58,11 @@ async function autoMigrate() {
   `);
 }
 
+// Jalankan autoMigrate otomatis saat pertama kali jalan di Vercel
+if (process.env.VERCEL) {
+  autoMigrate().catch((err) => console.error("Vercel autoMigrate error:", err.message));
+}
+
 // ============================================================================
 // 2. MESIN PENGIRIM EMAIL OTP 6 DIGIT (NODEMAILER + FALLBACK SIMULASI LOKAL)
 // ============================================================================
@@ -129,7 +134,6 @@ async function kirimEmailOtp({ email, nama, kode, tujuan }) {
     return { mode: "email_terkirim" };
   }
 
-  // Mode Simulasi Lokal jika SMTP_USER / SMTP_PASS belum diisi di .env
   console.log("\n--------------------------------------------------------------");
   console.log(`  [OTP SIMULASI LOKAL] Tujuan : ${tujuan.toUpperCase()}`);
   console.log(`  Email Penerima              : ${email}`);
@@ -277,7 +281,6 @@ app.post("/api/auth/register-request", async (req, res) => {
   }
 
   try {
-    // Pastikan NIM dan Email belum terdaftar
     const dup = await pool.query(
       "SELECT email, nim_nip FROM users WHERE LOWER(email) = $1 OR nim_nip = $2 LIMIT 1",
       [cleanEmail, cleanNim]
@@ -291,7 +294,6 @@ app.post("/api/auth/register-request", async (req, res) => {
       });
     }
 
-    // Hash password terlebih dahulu di PostgreSQL agar password polos tidak pernah disimpan
     const hashRes = await pool.query("SELECT crypt($1, gen_salt('bf')) AS h", [String(password)]);
     const passwordHash = hashRes.rows[0].h;
 
@@ -307,7 +309,6 @@ app.post("/api/auth/register-request", async (req, res) => {
       no_hp: no_hp ? String(no_hp).trim() : null,
     };
 
-    // Nonaktifkan OTP register lama untuk email ini
     await pool.query(
       "UPDATE otp_verifications SET used = TRUE WHERE email = $1 AND tujuan = 'register' AND used = FALSE",
       [cleanEmail]
@@ -424,7 +425,6 @@ app.post("/api/auth/register-verify", async (req, res) => {
   }
 });
 
-// Lupa Password via OTP 6 Digit
 app.post("/api/auth/forgot-request", async (req, res) => {
   const cleanEmail = String(req.body?.email || "").trim().toLowerCase();
   if (!cleanEmail) return res.status(400).json({ error: "Masukkan email akun Anda." });
@@ -609,7 +609,6 @@ app.get("/api/auth/me", authRequired, async (req, res) => {
   }
 });
 
-// Simpan / Hapus Rekaman Suara Sapaan Masuk ("Halo ... selamat datang di SUSKA HAFIDZ")
 app.put("/api/auth/welcome-audio", authRequired, async (req, res) => {
   const { audio_data } = req.body || {};
   if (!audio_data || typeof audio_data !== "string" || !audio_data.startsWith("data:audio/")) {
@@ -998,19 +997,24 @@ function getLocalIPv4() {
   return ips;
 }
 
-app.listen(PORT, "0.0.0.0", async () => {
-  console.log("\n==============================================================");
-  console.log("  SUSKA HAFIDZ — Portal Tahfidz UIN Sultan Syarif Kasim Riau");
-  console.log("==============================================================");
-  console.log(`  Buka di Laptop : http://localhost:${PORT}`);
-  getLocalIPv4().forEach((ip) => console.log(`  Buka di HP     : http://${ip}:${PORT}  (Wi-Fi/Hotspot sama)`));
-  console.log(`  Email OTP SMTP : ${smtpConfigured ? "AKTIF (" + process.env.SMTP_USER + ")" : "MODE SIMULASI LOKAL (isi SMTP_USER di .env untuk Gmail asli)"}`);
-  try {
-    await autoMigrate();
-    const check = await pool.query("SELECT (SELECT COUNT(*) FROM surah) AS s, (SELECT COUNT(*) FROM ayat) AS a");
-    console.log(`  Database PG    : TERHUBUNG (${check.rows[0].s} surah, ${check.rows[0].a} ayat)`);
-  } catch (err) {
-    console.log("  Database PG    : BELUM TERHUBUNG ->", err.message);
-  }
-  console.log("==============================================================\n");
-});
+// Jalankan server lokal hanya jika tidak sedang di Vercel
+if (!process.env.VERCEL) {
+  app.listen(PORT, "0.0.0.0", async () => {
+    console.log("\n==============================================================");
+    console.log("  SUSKA HAFIDZ — Portal Tahfidz UIN Sultan Syarif Kasim Riau");
+    console.log("==============================================================");
+    console.log(`  Buka di Laptop : http://localhost:${PORT}`);
+    getLocalIPv4().forEach((ip) => console.log(`  Buka di HP     : http://${ip}:${PORT}  (Wi-Fi/Hotspot sama)`));
+    console.log(`  Email OTP SMTP : ${smtpConfigured ? "AKTIF (" + process.env.SMTP_USER + ")" : "MODE SIMULASI LOKAL (isi SMTP_USER di .env untuk Gmail asli)"}`);
+    try {
+      await autoMigrate();
+      const check = await pool.query("SELECT (SELECT COUNT(*) FROM surah) AS s, (SELECT COUNT(*) FROM ayat) AS a");
+      console.log(`  Database PG    : TERHUBUNG (${check.rows[0].s} surah, ${check.rows[0].a} ayat)`);
+    } catch (err) {
+      console.log("  Database PG    : BELUM TERHUBUNG ->", err.message);
+    }
+    console.log("==============================================================\n");
+  });
+}
+
+module.exports = app;
