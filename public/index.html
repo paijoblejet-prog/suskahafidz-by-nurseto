@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#03110e" />
+  <title>SUSKA HAFIDZ — Portal Tahfidz Juz 'Amma UIN Suska Riau</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Layered Aurora Background + Interactive Constellation Canvas + Calligraphy Watermark -->
+  <div class="aurora-layer">
+    <div class="aurora-blob blob-1"></div>
+    <div class="aurora-blob blob-2"></div>
+    <div class="aurora-blob blob-3"></div>
+  </div>
+  <div class="bg-grid-pattern"></div>
+  <div class="calligraphy-watermark" aria-hidden="true">جُزْءُ عَمَّ</div>
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Splash Preloader -->
+  <div id="preloader" class="preloader">
+    <div class="preloader-inner">
+      <div class="rub-el-hizb-spinner">
+        <div class="halo-ring"></div>
+        <div class="sq sq-1"></div>
+        <div class="sq sq-2"></div>
+        <div class="star-core">30</div>
+      </div>
+      <div class="preloader-badge">UIN SULTAN SYARIF KASIM RIAU</div>
+      <h1 class="preloader-title">SUSKA HAFIDZ</h1>
+      <p class="preloader-sub">Portal Tahfidz Digital • Juz 'Amma</p>
+      <div class="preloader-bar"><div class="preloader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ====================================================================== -->
+  <!-- HALAMAN AUTENTIKASI (MASUK, DAFTAR, VERIFIKASI OTP, LUPA PASSWORD)     -->
+  <!-- ====================================================================== -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-wrapper">
+      <!-- Left Institutional Hero -->
+      <div class="auth-hero reveal-up">
+        <div class="campus-pill">
+          <span class="pulse-dot"></span>
+          UIN Sultan Syarif Kasim Riau • Portal Tahfidz
+        </div>
+
+        <div class="hero-emblem-row">
+          <div class="hero-crest">
+            <div class="crest-sq c1"></div>
+            <div class="crest-sq c2"></div>
+            <span>30</span>
+          </div>
+          <div>
+            <h1 class="hero-brand">SUSKA <span class="gold-text">HAFIDZ</span></h1>
+            <div class="hero-tagline">Sistem Setoran &amp; Mutaba'ah Hafalan Juz 'Amma</div>
+          </div>
+        </div>
+
+        <p class="hero-desc">
+          Platform resmi pencatatan setoran hafalan Al-Qur'an <strong>An-Naba' hingga An-Nas</strong> bagi sivitas akademika UIN Sultan Syarif Kasim Riau. Pantau capaian hafalan, simak murattal per ayat, dan kelola kartu mutaba'ah secara terpadu.
+        </p>
+
+        <div class="hero-stats-grid">
+          <div class="mini-stat-card spotlight-card tilt-card">
+            <span class="mini-stat-ico">📖</span>
+            <span class="mini-stat-val">37</span>
+            <span class="mini-stat-lbl">Surah Juz 30</span>
+          </div>
+          <div class="mini-stat-card spotlight-card tilt-card">
+            <span class="mini-stat-ico">✨</span>
+            <span class="mini-stat-val">564</span>
+            <span class="mini-stat-lbl">Ayat &amp; Murattal</span>
+          </div>
+          <div class="mini-stat-card spotlight-card tilt-card">
+            <span class="mini-stat-ico">🏛</span>
+            <span class="mini-stat-val">8</span>
+            <span class="mini-stat-lbl">Fakultas UIN Suska</span>
+          </div>
+        </div>
+
+        <p class="auth-footer-note">
+          © 2026 SUSKA HAFIDZ • Ma'had Al-Jami'ah &amp; Pusat Tahfidz UIN Sultan Syarif Kasim Riau
+        </p>
+      </div>
+
+      <!-- Right Glass Auth Card -->
+      <div class="auth-card glass-panel spotlight-card reveal-up delay-1">
+        <!-- Sliding Pill Tabs -->
+        <div class="auth-tabs" id="auth-tabs-wrap">
+          <div class="auth-tab-slider" id="auth-tab-slider"></div>
+          <button type="button" class="auth-tab-btn active" data-auth-tab="login">Masuk Akun</button>
+          <button type="button" class="auth-tab-btn" data-auth-tab="register">Daftar Mahasiswa</button>
+        </div>
+
+        <!-- PANEL 1: LOGIN -->
+        <form id="form-login" class="auth-form active">
+          <div class="form-head">
+            <h2>Assalamu'alaikum</h2>
+            <p>Masuk menggunakan NIM, NIP, atau email terdaftar Anda.</p>
+          </div>
+
+          <div class="input-group">
+            <label for="login-identifier">Email atau NIM / NIP</label>
+            <div class="input-icon-wrap">
+              <span class="in-ico">✉</span>
+              <input type="text" id="login-identifier" placeholder="Masukkan email atau NIM / NIP" required autocomplete="username" />
+            </div>
+          </div>
+
+          <div class="input-group">
+            <div class="label-row">
+              <label for="login-password">Password</label>
+              <button type="button" class="link-btn-sm" id="btn-goto-forgot">Lupa password?</button>
+            </div>
+            <div class="input-icon-wrap pass-wrap">
+              <span class="in-ico">🔑</span>
+              <input type="password" id="login-password" placeholder="Masukkan password" required autocomplete="current-password" />
+              <button type="button" class="toggle-pass" data-target="login-password" title="Lihat Password">👁</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-glow btn-full" id="btn-login-submit">
+            <span>Masuk</span>
+            <span class="btn-arrow">→</span>
+          </button>
+
+          <div class="auth-switch-hint">
+            Belum memiliki akun mahasiswa?
+            <button type="button" class="link-btn-sm" id="btn-inline-register">Daftar sekarang</button>
+          </div>
+        </form>
+
+        <!-- PANEL 2: REGISTER MAHASISWA -->
+        <form id="form-register" class="auth-form">
+          <div class="form-head compact">
+            <h2>Registrasi Mahasiswa</h2>
+            <p>Lengkapi data diri Anda. Kode verifikasi akan dikirim ke email aktif.</p>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="input-group compact">
+              <label for="reg-nim">NIM</label>
+              <input type="text" id="reg-nim" placeholder="Contoh: 12350112345" required />
+            </div>
+            <div class="input-group compact">
+              <label for="reg-angkatan">Angkatan</label>
+              <input type="number" id="reg-angkatan" value="2024" min="2018" max="2030" required />
+            </div>
+          </div>
+
+          <div class="input-group compact">
+            <label for="reg-nama">Nama Lengkap</label>
+            <input type="text" id="reg-nama" placeholder="Masukkan nama lengkap sesuai KTM" required />
+          </div>
+
+          <div class="input-group compact">
+            <label for="reg-email">Email Aktif</label>
+            <input type="email" id="reg-email" placeholder="nama@students.uin-suska.ac.id" required />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="input-group compact">
+              <label for="reg-fakultas">Fakultas</label>
+              <select id="reg-fakultas" required>
+                <option value="">Memuat fakultas...</option>
+              </select>
+            </div>
+            <div class="input-group compact">
+              <label for="reg-prodi">Program Studi</label>
+              <input type="text" id="reg-prodi" placeholder="Teknik Informatika" required />
+            </div>
+          </div>
+
+          <div class="input-group compact">
+            <label for="reg-password">Password</label>
+            <div class="pass-wrap">
+              <input type="password" id="reg-password" placeholder="Minimal 6 karakter" minlength="6" required />
+              <button type="button" class="toggle-pass" data-target="reg-password" title="Lihat Password">👁</button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-gold btn-glow btn-full" id="btn-reg-submit">
+            <span>Daftar &amp; Verifikasi Email</span>
+            <span class="btn-arrow">→</span>
+          </button>
+        </form>
+
+        <!-- PANEL 3: VERIFIKASI 6 KOTAK OTP -->
+        <form id="form-otp" class="auth-form">
+          <div class="otp-header">
+            <div class="otp-shield-icon">🔐</div>
+            <h2>Verifikasi Email</h2>
+            <p>Masukkan 6 digit kode verifikasi yang dikirim ke <strong id="otp-target-email" class="gold-text">-</strong></p>
+          </div>
+
+          <!-- Hanya tampil jika server belum dikonfigurasi SMTP email -->
+          <div id="otp-dev-banner" class="otp-dev-banner hidden">
+            <div>
+              <span class="dev-tag">KODE VERIFIKASI LOKAL</span>
+              <div class="dev-hint">Email SMTP belum aktif — klik kode untuk mengisi:</div>
+            </div>
+            <button type="button" id="btn-autofill-otp" class="dev-code-btn">000000</button>
+          </div>
+
+          <div class="otp-boxes" id="otp-boxes">
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="0" autocomplete="one-time-code" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="1" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="2" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="3" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="4" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="5" />
+          </div>
+
+          <div class="otp-meta-row">
+            <span>Berlaku: <strong id="otp-expiry-timer" class="gold-text">05:00</strong></span>
+            <button type="button" class="link-btn-sm" id="btn-resend-otp" disabled>Kirim ulang (60d)</button>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-glow btn-full" id="btn-verify-otp">
+            <span>Verifikasi &amp; Lanjutkan</span>
+            <span class="btn-arrow">✓</span>
+          </button>
+
+          <button type="button" class="btn btn-outline btn-full" style="margin-top:10px" id="btn-otp-back">
+            ← Ubah alamat email
+          </button>
+        </form>
+
+        <!-- PANEL 4: LUPA PASSWORD -->
+        <form id="form-forgot" class="auth-form">
+          <div class="form-head">
+            <h2>Atur Ulang Password</h2>
+            <p>Masukkan email terdaftar untuk menerima kode verifikasi 6 digit.</p>
+          </div>
+
+          <div class="input-group">
+            <label for="forgot-email">Email Terdaftar</label>
+            <input type="email" id="forgot-email" placeholder="nama@students.uin-suska.ac.id" required />
+          </div>
+
+          <button type="button" class="btn btn-gold btn-full" id="btn-send-forgot-otp">
+            Kirim Kode Verifikasi
+          </button>
+
+          <div id="forgot-step-2" class="hidden" style="margin-top:16px">
+            <div id="forgot-dev-banner" class="otp-dev-banner hidden" style="margin-bottom:12px">
+              <div><span class="dev-tag">KODE LOKAL</span> Klik untuk mengisi:</div>
+              <button type="button" id="btn-autofill-forgot" class="dev-code-btn">000000</button>
+            </div>
+            <div class="input-group">
+              <label for="forgot-otp">Kode Verifikasi 6 Digit</label>
+              <input type="text" id="forgot-otp" maxlength="6" inputmode="numeric" placeholder="Masukkan 6 digit kode" />
+            </div>
+            <div class="input-group">
+              <label for="forgot-newpass">Password Baru</label>
+              <input type="password" id="forgot-newpass" minlength="6" placeholder="Minimal 6 karakter" />
+            </div>
+            <button type="submit" class="btn btn-primary btn-glow btn-full">✓ Simpan Password Baru</button>
+          </div>
+
+          <button type="button" class="btn btn-outline btn-full" style="margin-top:10px" id="btn-forgot-back">
+            ← Kembali ke Halaman Masuk
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================== -->
+  <!-- APLIKASI UTAMA (DASHBOARD)                                             -->
+  <!-- ====================================================================== -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Floating Glass Topbar -->
+    <header class="topbar glass-panel">
+      <div class="topbar-left">
+        <div class="brand-badge">
+          <span>30</span>
+        </div>
+        <div>
+          <div class="brand-name">SUSKA <span class="gold-text">HAFIDZ</span></div>
+          <div class="brand-role-tag" id="top-role-badge">MAHASISWA</div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" id="btn-open-voice-studio" class="icon-pill emerald-outline" title="Atur Suara Sapaan Masuk">
+          <span>🎙</span>
+          <span class="hide-sm">Atur Sapaan</span>
+        </button>
+        <button type="button" id="btn-voice-toggle" class="icon-pill" title="Aktifkan/Matikan Suara">
+          <span id="voice-icon">🔊</span>
+          <span class="hide-sm" id="voice-label">Suara Aktif</span>
+        </button>
+        <button type="button" id="btn-logout" class="icon-pill danger-outline" title="Keluar">
+          <span>⎋</span>
+          <span class="hide-sm">Keluar</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="app-body">
+      <!-- Desktop Sidebar -->
+      <aside class="sidebar glass-panel">
+        <div class="sidebar-profile">
+          <div class="avatar-ring" id="side-avatar">SH</div>
+          <div class="sidebar-user-info">
+            <div class="sidebar-name" id="side-name">Memuat...</div>
+            <div class="sidebar-meta" id="side-meta">-</div>
+          </div>
+        </div>
+        <nav id="desktop-nav" class="nav-list"></nav>
+
+        <div class="sidebar-voice-card">
+          <div class="svc-top">
+            <span class="svc-dot"></span>
+            <span id="sidebar-voice-mode">Suara Otomatis</span>
+          </div>
+          <p class="svc-desc">Sesuaikan suara sapaan sambutan saat membuka portal.</p>
+          <button type="button" class="btn btn-gold-soft btn-sm btn-full" id="btn-sidebar-studio">
+            🎙 Rekam Suara Sapaan
+          </button>
+        </div>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Welcome Banner -->
+        <div id="welcome-banner" class="welcome-banner glass-panel spotlight-card">
+          <div class="welcome-mesh"></div>
+          <div class="welcome-arch" aria-hidden="true"></div>
+
+          <div class="welcome-left">
+            <div class="welcome-chip-row">
+              <div class="welcome-chip">
+                <span class="pulse-dot"></span>
+                <span id="welcome-subchip">Assalamu'alaikum</span>
+              </div>
+              <span class="voice-mode-badge" id="welcome-voice-badge">🔊 Suara Otomatis</span>
+            </div>
+            <h2 id="welcome-headline" class="welcome-headline">
+              Halo, selamat datang di SUSKA HAFIDZ!
+            </h2>
+            <p id="welcome-subtext" class="welcome-subtext">
+              Siap melanjutkan muraja'ah dan setoran Juz 30 hari ini.
+            </p>
+            <div class="welcome-quick-btns">
+              <button type="button" class="btn-chip-gold" id="btn-banner-replay">▶ Putar Sapaan</button>
+              <button type="button" class="btn-chip-glass" id="btn-banner-record">🎙 Rekam Suara Sendiri</button>
+            </div>
+          </div>
+
+          <div class="welcome-right">
+            <div class="voice-orb-ring" id="voice-orb-box" title="Klik untuk memutar sapaan">
+              <div class="orb-ripple r1"></div>
+              <div class="orb-ripple r2"></div>
+              <div class="orb-inner">
+                <div class="eq-bars" id="welcome-eq">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span class="voice-status-txt" id="voice-status-txt">Putar Sapaan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===================== VIEWS: MAHASISWA ===================== -->
+        <section id="view-mhs-beranda" class="view-section hidden">
+          <div class="beranda-grid">
+            <!-- Flippable Mutaba'ah Card -->
+            <div class="flip-scene" id="mutabaah-card-scene">
+              <div class="flip-card" id="mutabaah-card">
+                <!-- Front -->
+                <div class="flip-face flip-front glass-panel holo-card">
+                  <div class="holo-glare"></div>
+                  <div class="card-pattern"></div>
+                  <div class="mutabaah-top">
+                    <div>
+                      <span class="card-chip">✦ KARTU MUTABA'AH DIGITAL</span>
+                      <h3 id="card-mhs-name" class="card-student-name">-</h3>
+                      <p id="card-mhs-detail" class="card-student-meta">-</p>
+                    </div>
+                    <div class="flip-hint-btn">↻ Balik Kartu</div>
+                  </div>
+
+                  <div class="mutabaah-center">
+                    <div class="ring-wrap">
+                      <svg class="progress-ring" viewBox="0 0 120 120">
+                        <defs>
+                          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#34d399" />
+                            <stop offset="55%" stop-color="#f5c451" />
+                            <stop offset="100%" stop-color="#fb923c" />
+                          </linearGradient>
+                        </defs>
+                        <circle class="ring-bg" cx="60" cy="60" r="50" />
+                        <circle class="ring-val" id="mhs-ring-circle" cx="60" cy="60" r="50" />
+                      </svg>
+                      <div class="ring-center-text">
+                        <span id="mhs-persen-surah" class="ring-pct">0%</span>
+                        <span class="ring-lbl">Juz 30</span>
+                      </div>
+                    </div>
+
+                    <div class="mutabaah-metrics">
+                      <div class="metric-row">
+                        <span>Surah Lulus</span>
+                        <strong id="mhs-surah-count">0 / 37</strong>
+                      </div>
+                      <div class="metric-row">
+                        <span>Ayat Terjaga</span>
+                        <strong id="mhs-ayat-count">0 / 564</strong>
+                      </div>
+                      <div class="metric-row">
+                        <span>Rata-rata Nilai</span>
+                        <strong id="mhs-avg-score" class="gold-text">0.0</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Back -->
+                <div class="flip-face flip-back glass-panel">
+                  <div class="card-pattern"></div>
+                  <div class="mutabaah-top">
+                    <div>
+                      <span class="card-chip">🏆 LENCANA &amp; CAPAIAN</span>
+                      <h3 class="card-student-name">Rekam Jejak Hafidz</h3>
+                    </div>
+                    <div class="flip-hint-btn">↻ Depan</div>
+                  </div>
+                  <div class="back-stats">
+                    <div class="back-pill">
+                      <span>⭐ Poin Total</span>
+                      <strong id="mhs-poin-total">0</strong>
+                    </div>
+                    <div class="back-pill">
+                      <span>🔥 Streak</span>
+                      <strong id="mhs-streak">0 Hari</strong>
+                    </div>
+                  </div>
+                  <div id="mhs-badges-grid" class="badges-mini-grid"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions Panel -->
+            <div class="quick-panel glass-panel spotlight-card">
+              <div class="qp-head">
+                <span class="card-chip" style="margin-bottom:4px">MENU CEPAT</span>
+                <h3>Mulai Sesi Hafalan</h3>
+                <p class="muted-text">Ajukan setoran baru atau muraja'ah lewat Mushaf Digital Juz 30.</p>
+              </div>
+              <div class="quick-actions-stack">
+                <button type="button" class="btn btn-primary btn-glow btn-full" id="btn-open-setoran">
+                  <span>✦ Ajukan Setoran Baru</span>
+                </button>
+                <button type="button" class="btn btn-outline btn-full" id="btn-goto-surah">
+                  <span>📖 Peta 37 Surah &amp; Audio</span>
+                </button>
+                <button type="button" class="btn btn-gold-soft btn-full" id="btn-quick-mushaf-78">
+                  <span>🎧 Muraja'ah An-Naba' (78)</span>
+                </button>
+              </div>
+              <div class="mini-tip">
+                Ketuk kartu mutaba'ah di samping untuk melihat rincian poin, streak, dan lencana capaian Anda.
+              </div>
+            </div>
+          </div>
+
+          <div class="section-panel glass-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Aktivitas Setoran Terbaru</h3>
+                <p class="muted-text">Pantau status verifikasi dan catatan Musyrif Anda.</p>
+              </div>
+              <button type="button" class="link-btn" id="btn-see-all-setoran">Lihat Semua →</button>
+            </div>
+            <div id="mhs-recent-setoran" class="cards-stack"></div>
+          </div>
+        </section>
+
+        <section id="view-mhs-surah" class="view-section hidden">
+          <div class="section-panel glass-panel">
+            <div class="panel-header wrap">
+              <div>
+                <h3>Daftar 37 Surah Juz 30</h3>
+                <p class="muted-text">An-Naba' (78) sampai An-Nas (114) — Klik Mushaf untuk membaca dan memutar murattal.</p>
+              </div>
+              <div class="search-wrap">
+                <input type="text" id="surah-search" placeholder="🔍 Cari surah (Naba, Duha, Nas)..." />
+              </div>
+            </div>
+
+            <div class="filter-pills" id="surah-filter-pills">
+              <button type="button" class="filter-pill active" data-filter="all">Semua (37)</button>
+              <button type="button" class="filter-pill" data-filter="lulus">✓ Sudah Lulus</button>
+              <button type="button" class="filter-pill" data-filter="menunggu">⏳ Menunggu</button>
+              <button type="button" class="filter-pill" data-filter="belum">○ Belum Setor</button>
+            </div>
+
+            <div id="surah-grid" class="surah-grid"></div>
+          </div>
+        </section>
+
+        <section id="view-mhs-setoran" class="view-section hidden">
+          <div class="section-panel glass-panel">
+            <div class="panel-header wrap">
+              <div>
+                <h3>Riwayat &amp; Tiket Setoran</h3>
+                <p class="muted-text">Detail nilai tajwid, kelancaran, makhraj, dan evaluasi Musyrif.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-glow" id="btn-open-setoran-2">
+                + Ajukan Setoran
+              </button>
+            </div>
+            <div id="mhs-all-setoran" class="cards-stack"></div>
+          </div>
+        </section>
+
+        <section id="view-mhs-peringkat" class="view-section hidden">
+          <div class="section-panel glass-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Papan Peringkat Hafidz UIN Suska</h3>
+                <p class="muted-text">Mahasiswa paling istiqamah menyelesaikan hafalan Juz 30.</p>
+              </div>
+            </div>
+            <div id="leaderboard-podium" class="podium-grid"></div>
+            <div id="leaderboard-list" class="cards-stack"></div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEWS: MUSYRIF ===================== -->
+        <section id="view-msr-antrean" class="view-section hidden">
+          <div class="kpi-grid">
+            <div class="kpi-card glass-panel spotlight-card tilt-card accent-amber">
+              <div class="kpi-top-row"><span class="kpi-icon">⏳</span><span class="kpi-tag">ANTREAN</span></div>
+              <div class="kpi-val" id="msr-stat-menunggu">0</div>
+              <div class="kpi-lbl">Menunggu Dinilai</div>
+            </div>
+            <div class="kpi-card glass-panel spotlight-card tilt-card accent-gold">
+              <div class="kpi-top-row"><span class="kpi-icon">🏆</span><span class="kpi-tag">LULUS</span></div>
+              <div class="kpi-val gold-text" id="msr-stat-lulus">0</div>
+              <div class="kpi-lbl">Dinyatakan Lulus</div>
+            </div>
+            <div class="kpi-card glass-panel spotlight-card tilt-card accent-rose">
+              <div class="kpi-top-row"><span class="kpi-icon">📝</span><span class="kpi-tag">REVISI</span></div>
+              <div class="kpi-val" id="msr-stat-revisi">0</div>
+              <div class="kpi-lbl">Perlu Mengulang</div>
+            </div>
+          </div>
+
+          <div class="section-panel glass-panel">
+            <div class="panel-header wrap">
+              <div>
+                <h3>Antrean Setoran Mahasiswa</h3>
+                <p class="muted-text">Klik <strong>Simak &amp; Nilai</strong> untuk membuka ayat surah sekaligus memberi nilai.</p>
+              </div>
+              <div class="filter-pills" id="msr-filter-pills">
+                <button type="button" class="filter-pill active" data-msr-status="all">Semua</button>
+                <button type="button" class="filter-pill" data-msr-status="menunggu">Menunggu</button>
+                <button type="button" class="filter-pill" data-msr-status="lulus">Lulus</button>
+                <button type="button" class="filter-pill" data-msr-status="revisi">Revisi</button>
+              </div>
+            </div>
+            <div id="msr-setoran-list" class="cards-stack"></div>
+          </div>
+        </section>
+
+        <!-- ===================== VIEWS: ADMIN ===================== -->
+        <section id="view-adm-overview" class="view-section hidden">
+          <div class="kpi-grid kpi-grid-4">
+            <div class="kpi-card glass-panel spotlight-card tilt-card accent-emerald">
+              <div class="kpi-top-row"><span class="kpi-icon">🎓</span><span class="kpi-tag">MAHASISWA</span></div>
+              <div class="kpi-val" id="adm-stat-mhs">0</div>
+              <div class="kpi-lbl">Total Mahasiswa</div>
+            </div>
+            <div class="kpi-card glass-panel spotlight-card tilt-card accent-sky">
+              <div class="kpi-top-row"><span class="kpi-icon">📖</span><span class="kpi-tag">PEMBIMBING</span></div>
+              <div class="kpi-val" id="adm-stat-msr">0</div>
+              <div class="kpi-lbl">Total Musyrif</div>
+            </div>
+            <div class="kpi-card glass-panel spotlight-card tilt-card accent-gold">
+              <div class="kpi-top-row"><span class="kpi-icon">✓</span><span class="kpi-tag">CAPAIAN</span></div>
+              <div class="kpi-val gold-text" id="adm-stat-lulus">0</div>
+              <div class="kpi-lbl">Setoran Lulus</div>
+            </div>
+            <div class="kpi-card glass-panel spotlight-card tilt-card accent-amber">
+              <div class="kpi-top-row"><span class="kpi-icon">⭐</span><span class="kpi-tag">KUALITAS</span></div>
+              <div class="kpi-val" id="adm-stat-avg">0</div>
+              <div class="kpi-lbl">Rata-rata Nilai</div>
+            </div>
+          </div>
+
+          <div class="section-panel glass-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Statistik Hafalan per Fakultas UIN Suska Riau</h3>
+                <p class="muted-text">Distribusi mahasiswa aktif dan setoran lulus dari 8 fakultas.</p>
+              </div>
+            </div>
+            <div id="adm-fakultas-bars" class="fakultas-bars"></div>
+          </div>
+        </section>
+
+        <section id="view-adm-users" class="view-section hidden">
+          <div class="section-panel glass-panel">
+            <div class="panel-header wrap">
+              <div>
+                <h3>Manajemen Pengguna</h3>
+                <p class="muted-text">Kelola akun mahasiswa, musyrif, dan administrator.</p>
+              </div>
+              <button type="button" class="btn btn-gold btn-glow" id="btn-open-add-user">
+                + Tambah Akun Baru
+              </button>
+            </div>
+            <div class="filter-pills" id="adm-user-filters">
+              <button type="button" class="filter-pill active" data-role="all">Semua</button>
+              <button type="button" class="filter-pill" data-role="mahasiswa">Mahasiswa</button>
+              <button type="button" class="filter-pill" data-role="musyrif">Musyrif</button>
+              <button type="button" class="filter-pill" data-role="admin">Admin</button>
+            </div>
+            <div id="adm-users-list" class="cards-stack"></div>
+          </div>
+        </section>
+
+        <section id="view-adm-logs" class="view-section hidden">
+          <div class="section-panel glass-panel">
+            <div class="panel-header">
+              <div>
+                <h3>Riwayat Aktivitas Sistem</h3>
+                <p class="muted-text">Rekaman masuk, pendaftaran, pengajuan setoran, dan penilaian terbaru.</p>
+              </div>
+              <button type="button" class="btn btn-outline" id="btn-refresh-logs">↻ Muat Ulang</button>
+            </div>
+            <div id="adm-logs-list" class="logs-timeline"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Floating Bottom Dock -->
+    <nav id="mobile-nav" class="mobile-nav glass-panel"></nav>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 0: PENGATURAN & REKAM SAPAAN MASUK                               -->
+  <!-- ====================================================================== -->
+  <div id="modal-voice-studio" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg glass-panel">
+      <div class="modal-header">
+        <div>
+          <span class="card-chip">🎙 SAPAAN MASUK</span>
+          <h3 class="modal-title">Rekam Suara Sapaan Anda</h3>
+          <p class="muted-text">Suara yang direkam akan tersimpan otomatis di akun Anda dan diputar setiap kali masuk ke dashboard.</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-voice-studio">✕</button>
+      </div>
+
+      <div class="studio-script-box">
+        <span class="script-lbl">CONTOH KALIMAT SAPAAN:</span>
+        <p id="studio-script-text" class="script-quote">"Halo, selamat datang di SUSKA HAFIDZ! Semangat menjaga hafalan Juz 30 hari ini!"</p>
+      </div>
+
+      <div class="studio-stage">
+        <canvas id="rec-visualizer" width="520" height="110"></canvas>
+        <div class="studio-timer-row">
+          <span id="rec-state-badge" class="status-badge badge-menunggu">SIAP MEREKAM</span>
+          <span id="rec-timer" class="rec-timer">00:00 / 00:12</span>
+        </div>
+      </div>
+
+      <div class="studio-controls">
+        <button type="button" class="btn btn-primary btn-glow" id="btn-rec-start">🎙 Mulai Rekam</button>
+        <button type="button" class="btn btn-danger-soft hidden" id="btn-rec-stop">⏹ Hentikan Rekam</button>
+        <button type="button" class="btn btn-outline hidden" id="btn-rec-preview">▶ Putar Pratinjau</button>
+        <button type="button" class="btn btn-gold btn-glow hidden" id="btn-rec-save">✓ Simpan Sapaan</button>
+      </div>
+
+      <div class="studio-footer">
+        <div class="studio-current-info">
+          <span>Mode Aktif:</span>
+          <strong id="studio-current-mode" class="gold-text">Suara Otomatis</strong>
+        </div>
+        <button type="button" class="btn btn-danger-soft btn-sm hidden" id="btn-rec-delete">🗑 Hapus &amp; Kembali ke Otomatis</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 1: MUSHAF DIGITAL & AUDIO MURATTAL (564 AYAT)                    -->
+  <!-- ====================================================================== -->
+  <div id="modal-mushaf" class="modal-backdrop hidden">
+    <div class="modal-card modal-xl glass-panel">
+      <div class="modal-header">
+        <div>
+          <span class="card-chip" id="mushaf-badge">JUZ 30</span>
+          <h3 id="mushaf-title" class="modal-title">Memuat Surah...</h3>
+          <p id="mushaf-subtitle" class="muted-text">-</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-mushaf">✕</button>
+      </div>
+
+      <div class="mushaf-toolbar">
+        <button type="button" class="btn btn-primary btn-sm" id="btn-play-all-ayat">▶ Putar Murattal Semua</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-blur">👁 Mode Uji Hafalan</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-trans">🌐 Latin &amp; Arti</button>
+        <div class="font-size-pill">
+          <span>Arab:</span>
+          <button type="button" id="btn-arab-dec">A-</button>
+          <button type="button" id="btn-arab-inc">A+</button>
+        </div>
+        <button type="button" class="btn btn-gold-soft btn-sm" id="btn-setor-from-mushaf">✦ Setor Surah Ini</button>
+      </div>
+
+      <div id="mushaf-bismillah" class="bismillah-banner">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <div id="mushaf-ayat-list" class="mushaf-ayat-list"></div>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 2: FORM AJUKAN SETORAN MAHASISWA                                 -->
+  <!-- ====================================================================== -->
+  <div id="modal-setoran" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <div>
+          <span class="card-chip">TIKET SETORAN BARU</span>
+          <h3 class="modal-title">Ajukan Setoran Hafalan</h3>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-setoran">✕</button>
+      </div>
+      <form id="form-setoran" class="modal-form">
+        <div class="input-group">
+          <label for="setor-surah">Pilih Surah (An-Naba' s.d. An-Nas)</label>
+          <select id="setor-surah" required></select>
+        </div>
+        <div class="form-grid-2">
+          <div class="input-group">
+            <label for="setor-mulai">Ayat Mulai</label>
+            <input type="number" id="setor-mulai" value="1" min="1" required />
+          </div>
+          <div class="input-group">
+            <label for="setor-selesai">Ayat Selesai</label>
+            <input type="number" id="setor-selesai" value="6" min="1" required />
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div class="input-group">
+            <label for="setor-metode">Metode Setoran</label>
+            <select id="setor-metode">
+              <option value="tatap_muka">🏫 Tatap Muka (Kampus)</option>
+              <option value="audio_online">🎧 Sesi Online / Tasmi'</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="setor-musyrif">Pilih Musyrif Pembimbing</label>
+            <select id="setor-musyrif"></select>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="setor-catatan">Catatan Tambahan (Opsional)</label>
+          <input type="text" id="setor-catatan" placeholder="Contoh: Siap setor habis Ashar di Masjid Al-Jami'ah" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-glow btn-full">✦ Kirim Tiket Setoran</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 3: PANEL PENILAIAN MUSYRIF                                       -->
+  <!-- ====================================================================== -->
+  <div id="modal-nilai" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg glass-panel">
+      <div class="modal-header">
+        <div>
+          <span class="card-chip" id="nilai-tiket-chip">PENILAIAN MUSYRIF</span>
+          <h3 id="nilai-title" class="modal-title">Nilai Setoran Mahasiswa</h3>
+          <p id="nilai-subtitle" class="muted-text">-</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-nilai">✕</button>
+      </div>
+
+      <div class="nilai-preview-bar">
+        <div>
+          <span class="muted-text">Estimasi Nilai Akhir</span>
+          <div class="nilai-big" id="preview-nilai-akhir">92.0</div>
+        </div>
+        <div class="predikat-pill" id="preview-predikat">Mumtaz</div>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-intip-ayat">📖 Lihat Ayat Surah</button>
+      </div>
+
+      <form id="form-nilai" class="modal-form">
+        <input type="hidden" id="nilai-setoran-id" />
+        <div class="slider-group">
+          <div class="slider-top"><label for="slider-tajwid">Tajwid (Bobot 35%)</label><strong id="val-tajwid">92</strong></div>
+          <input type="range" id="slider-tajwid" min="50" max="100" value="92" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-top"><label for="slider-kelancaran">Kelancaran Hafalan (Bobot 40%)</label><strong id="val-kelancaran">92</strong></div>
+          <input type="range" id="slider-kelancaran" min="50" max="100" value="92" />
+        </div>
+        <div class="slider-group">
+          <div class="slider-top"><label for="slider-makhraj">Makharijul Huruf (Bobot 25%)</label><strong id="val-makhraj">92</strong></div>
+          <input type="range" id="slider-makhraj" min="50" max="100" value="92" />
+        </div>
+        <div class="input-group">
+          <label for="nilai-status">Keputusan Setoran</label>
+          <select id="nilai-status">
+            <option value="lulus">✓ LULUS</option>
+            <option value="revisi">↺ REVISI (Perlu Mengulang)</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="nilai-catatan">Catatan Tajwid / Evaluasi</label>
+          <textarea id="nilai-catatan" rows="3" placeholder="Contoh: Bacaan sangat lancar, perhatikan mad thabi'i di ayat 4."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold btn-glow btn-full">✓ Simpan Penilaian</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 4: TAMBAH USER (ADMIN)                                           -->
+  <!-- ====================================================================== -->
+  <div id="modal-add-user" class="modal-backdrop hidden">
+    <div class="modal-card glass-panel">
+      <div class="modal-header">
+        <div>
+          <span class="card-chip">MANAJEMEN AKUN</span>
+          <h3 class="modal-title">Tambah Akun Baru</h3>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-add-user">✕</button>
+      </div>
+      <form id="form-add-user" class="modal-form">
+        <div class="form-grid-2">
+          <div class="input-group">
+            <label for="adm-u-role">Peran</label>
+            <select id="adm-u-role">
+              <option value="musyrif">📖 Musyrif / Dosen</option>
+              <option value="admin">🛡 Admin</option>
+              <option value="mahasiswa">🎓 Mahasiswa</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="adm-u-nim">NIM / NIP</label>
+            <input type="text" id="adm-u-nim" placeholder="NIP19900202" required />
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="adm-u-nama">Nama Lengkap</label>
+          <input type="text" id="adm-u-nama" placeholder="Ust. Fulan, M.Ag" required />
+        </div>
+        <div class="input-group">
+          <label for="adm-u-email">Email</label>
+          <input type="email" id="adm-u-email" placeholder="ustadz@uin-suska.ac.id" required />
+        </div>
+        <div class="form-grid-2">
+          <div class="input-group">
+            <label for="adm-u-fakultas">Fakultas</label>
+            <select id="adm-u-fakultas"></select>
+          </div>
+          <div class="input-group">
+            <label for="adm-u-prodi">Prodi / Bidang</label>
+            <input type="text" id="adm-u-prodi" placeholder="Ilmu Al-Qur'an" />
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="adm-u-pass">Password Awal</label>
+          <input type="password" id="adm-u-pass" placeholder="Minimal 6 karakter" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-glow btn-full">+ Buat Akun</button>
+      </form>
+    </div>
+  </div>
+
+  <audio id="quran-audio" preload="none"></audio>
+  <audio id="welcome-audio-player" preload="auto"></audio>
+  <script src="app.js"></script>
+</body>
+</html>
