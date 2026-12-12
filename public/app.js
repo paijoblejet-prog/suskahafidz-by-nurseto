@@ -1,5 +1,6 @@
 /* ============================================================================
-   SUSKA HAFIDZ — Ultra-Animation Frontend + OTP 6 Digit + Studio Rekam Sapaan
+   SUSKA HAFIDZ v2 — Mobile-First + Desktop-Pro Frontend
+   OTP 6 Digit • Studio Rekam Sapaan • Mushaf Digital • Kartu Setoran PDF (KRS)
    ============================================================================ */
 
 const STATE = {
@@ -11,6 +12,7 @@ const STATE = {
   fakultas: [],
   musyrifList: [],
   surahList: [],
+  mySetoranList: [],
   surahFilter: "all",
   surahQuery: "",
   msrStatusFilter: "all",
@@ -49,6 +51,26 @@ const $ = (sel) => document.querySelector(sel);
 const $$ = (sel) => Array.from(document.querySelectorAll(sel));
 
 // ============================================================================
+// CRISP UNIFIED SVG ICONS (Consistent Across Android, iOS & Desktop)
+// ============================================================================
+const ICONS = {
+  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+  book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>`,
+  ticket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/></svg>`,
+  trophy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
+  clipboard: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></svg>`,
+  chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="18" y1="20" y2="10"/><line x1="12" x2="12" y1="20" y2="4"/><line x1="6" x2="6" y1="20" y2="14"/></svg>`,
+  users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>`,
+  volumeOn: `<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+  volumeOff: `<svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></svg>`,
+  sprout: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>`,
+  flame: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
+  crown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>`,
+  award: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+};
+
+// ============================================================================
 // 1. CHIME, SAPAAN SUARA (REKAMAN SENDIRI / AI OTOMATIS id-ID)
 // ============================================================================
 let chimeCtx = null;
@@ -73,12 +95,12 @@ function playChime(type = "welcome") {
       osc.frequency.value = freq;
       const start = chimeCtx.currentTime + i * 0.085;
       gain.gain.setValueAtTime(0.001, start);
-      gain.gain.exponentialRampToValueAtTime(0.075, start + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.42);
+      gain.gain.exponentialRampToValueAtTime(0.07, start + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.4);
       osc.connect(gain);
       gain.connect(chimeCtx.destination);
       osc.start(start);
-      osc.stop(start + 0.45);
+      osc.stop(start + 0.44);
     });
   } catch (_) {}
 }
@@ -140,10 +162,8 @@ function stopWelcomeVoice() {
 function speakWelcome(user, force = false) {
   if (!user) return;
   if (!STATE.voiceEnabled && !force) return;
-
   stopWelcomeVoice();
 
-  // Jika user sudah merekam suara sapaannya sendiri, putar rekaman tersebut!
   if (user.welcome_audio && welcomeAudioPlayer) {
     try {
       welcomeAudioPlayer.src = user.welcome_audio;
@@ -157,7 +177,6 @@ function speakWelcome(user, force = false) {
       setSpeakingUI(false);
     }
   }
-
   speakTTSFallback(user);
 }
 
@@ -191,7 +210,7 @@ function updateVoiceModeIndicators() {
   const studioMode = $("#studio-current-mode");
   const delBtn = $("#btn-rec-delete");
 
-  if (badge) badge.textContent = hasCustom ? "🎙 Suara Pribadi" : "🔊 Suara Otomatis";
+  if (badge) badge.textContent = hasCustom ? "Suara Pribadi" : "Suara Otomatis";
   if (sideMode) sideMode.textContent = hasCustom ? "Suara Sapaan Pribadi" : "Suara Sapaan Otomatis";
   if (studioMode) studioMode.textContent = hasCustom ? "Rekaman Pribadi ✓" : "Suara Otomatis";
   if (delBtn) delBtn.classList.toggle("hidden", !hasCustom);
@@ -200,7 +219,7 @@ function updateVoiceModeIndicators() {
 function updateVoiceToggleUI() {
   const icon = $("#voice-icon");
   const lbl = $("#voice-label");
-  if (icon) icon.textContent = STATE.voiceEnabled ? "🔊" : "🔇";
+  if (icon) icon.innerHTML = STATE.voiceEnabled ? ICONS.volumeOn : ICONS.volumeOff;
   if (lbl) lbl.textContent = STATE.voiceEnabled ? "Suara Aktif" : "Suara Mati";
 }
 
@@ -219,7 +238,7 @@ function drawIdleVisualizer() {
   const gap = w / bars;
   for (let i = 0; i < bars; i++) {
     const bh = 8 + Math.sin(i * 0.45) * 4;
-    ctx.fillStyle = "rgba(52, 211, 153, 0.25)";
+    ctx.fillStyle = "rgba(52, 211, 153, 0.28)";
     ctx.fillRect(i * gap + 2, (h - bh) / 2, gap - 5, bh);
   }
 }
@@ -260,7 +279,7 @@ function resetStudioState() {
   $("#rec-state-badge").className = "status-badge badge-menunggu";
   $("#rec-state-badge").textContent = "SIAP MEREKAM";
   $("#btn-rec-start").classList.remove("hidden");
-  $("#btn-rec-start").textContent = "🎙 Mulai Rekam";
+  $("#btn-rec-start").textContent = "Mulai Rekam";
   $("#btn-rec-stop").classList.add("hidden");
   $("#btn-rec-preview").classList.add("hidden");
   $("#btn-rec-save").classList.add("hidden");
@@ -268,7 +287,7 @@ function resetStudioState() {
 
 async function startWelcomeRecording() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-    showToast("Mikrofon membutuhkan akses localhost atau HTTPS. Gunakan dari localhost:5000 di laptop.", "error");
+    showToast("Mikrofon membutuhkan akses HTTPS atau localhost.", "error");
     return;
   }
 
@@ -277,7 +296,6 @@ async function startWelcomeRecording() {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     STATE.mediaStream = stream;
 
-    // Pilih mimeType terbaik yang didukung browser
     const mimeCandidates = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"];
     const mimeType = mimeCandidates.find((m) => window.MediaRecorder && MediaRecorder.isTypeSupported(m)) || "";
 
@@ -295,22 +313,19 @@ async function startWelcomeRecording() {
       STATE.recBlobUrl = URL.createObjectURL(blob);
 
       const reader = new FileReader();
-      reader.onloadend = () => {
-        STATE.recBase64 = reader.result;
-      };
+      reader.onloadend = () => { STATE.recBase64 = reader.result; };
       reader.readAsDataURL(blob);
 
       $("#rec-state-badge").className = "status-badge badge-lulus";
       $("#rec-state-badge").textContent = "REKAMAN SIAP ✓";
       $("#btn-rec-start").classList.remove("hidden");
-      $("#btn-rec-start").textContent = "↻ Rekam Ulang";
+      $("#btn-rec-start").textContent = "Rekam Ulang";
       $("#btn-rec-stop").classList.add("hidden");
       $("#btn-rec-preview").classList.remove("hidden");
       $("#btn-rec-save").classList.remove("hidden");
       drawIdleVisualizer();
     };
 
-    // Live Canvas Audio Frequency Visualizer
     const AudioContext = window.AudioContext || window.webkitAudioContext;
     const actx = new AudioContext();
     STATE.recAudioCtx = actx;
@@ -341,7 +356,8 @@ async function startWelcomeRecording() {
         grad.addColorStop(1, "#34d399");
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.roundRect(i * gap + 2, (h - barH) / 2, gap - 5, barH, 4);
+        if (ctx.roundRect) ctx.roundRect(i * gap + 2, (h - barH) / 2, gap - 5, barH, 4);
+        else ctx.fillRect(i * gap + 2, (h - barH) / 2, gap - 5, barH);
         ctx.fill();
       }
     }
@@ -358,9 +374,7 @@ async function startWelcomeRecording() {
       STATE.recSeconds++;
       const s = String(STATE.recSeconds).padStart(2, "0");
       $("#rec-timer").textContent = `00:${s} / 00:12`;
-      if (STATE.recSeconds >= 12) {
-        stopWelcomeRecording();
-      }
+      if (STATE.recSeconds >= 12) stopWelcomeRecording();
     }, 1000);
   } catch (err) {
     showToast("Izin mikrofon ditolak atau mikrofon tidak ditemukan.", "error");
@@ -384,15 +398,15 @@ function initBackgroundCanvas() {
   let w = (canvas.width = window.innerWidth);
   let h = (canvas.height = window.innerHeight);
 
-  const count = w < 768 ? 36 : 74;
+  const count = w < 768 ? 24 : 58;
   const pointer = { x: -999, y: -999 };
 
   const particles = Array.from({ length: count }, () => ({
     x: Math.random() * w,
     y: Math.random() * h,
-    vx: (Math.random() - 0.5) * 0.42,
-    vy: (Math.random() - 0.5) * 0.42,
-    r: Math.random() * 2.2 + 0.8,
+    vx: (Math.random() - 0.5) * 0.35,
+    vy: (Math.random() - 0.5) * 0.35,
+    r: Math.random() * 2 + 0.7,
     gold: Math.random() > 0.48,
     twinkle: Math.random() * Math.PI * 2,
   }));
@@ -400,17 +414,12 @@ function initBackgroundCanvas() {
   window.addEventListener("resize", () => {
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
+    scaleKartuPreview();
   });
   window.addEventListener("mousemove", (e) => {
     pointer.x = e.clientX;
     pointer.y = e.clientY;
   });
-  window.addEventListener("touchmove", (e) => {
-    if (e.touches[0]) {
-      pointer.x = e.touches[0].clientX;
-      pointer.y = e.touches[0].clientY;
-    }
-  }, { passive: true });
 
   function draw() {
     ctx.clearRect(0, 0, w, h);
@@ -418,19 +427,19 @@ function initBackgroundCanvas() {
       const p = particles[i];
       p.x += p.vx;
       p.y += p.vy;
-      p.twinkle += 0.03;
+      p.twinkle += 0.025;
       if (p.x < 0 || p.x > w) p.vx *= -1;
       if (p.y < 0 || p.y > h) p.vy *= -1;
 
       const dx = p.x - pointer.x;
       const dy = p.y - pointer.y;
       const dist = Math.hypot(dx, dy);
-      if (dist < 130 && dist > 1) {
-        p.x += (dx / dist) * 1.15;
-        p.y += (dy / dist) * 1.15;
+      if (dist < 120 && dist > 1) {
+        p.x += (dx / dist) * 0.9;
+        p.y += (dy / dist) * 0.9;
       }
 
-      const alpha = 0.42 + Math.sin(p.twinkle) * 0.25;
+      const alpha = 0.35 + Math.sin(p.twinkle) * 0.2;
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fillStyle = p.gold ? `rgba(245, 196, 81, ${alpha})` : `rgba(52, 211, 153, ${alpha})`;
@@ -439,12 +448,12 @@ function initBackgroundCanvas() {
       for (let j = i + 1; j < particles.length; j++) {
         const q = particles[j];
         const d = Math.hypot(p.x - q.x, p.y - q.y);
-        if (d < 130) {
+        if (d < 125) {
           ctx.beginPath();
           ctx.moveTo(p.x, p.y);
           ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - d / 130) * 0.14})`;
-          ctx.lineWidth = 0.75;
+          ctx.strokeStyle = `rgba(52, 211, 153, ${(1 - d / 125) * 0.11})`;
+          ctx.lineWidth = 0.7;
           ctx.stroke();
         }
       }
@@ -454,7 +463,7 @@ function initBackgroundCanvas() {
   draw();
 }
 
-function launchConfetti(amount = 90) {
+function launchConfetti(amount = 85) {
   const canvas = $("#confetti-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
@@ -465,12 +474,12 @@ function launchConfetti(amount = 90) {
   const pieces = Array.from({ length: amount }, () => ({
     x: canvas.width * (0.2 + Math.random() * 0.6),
     y: canvas.height * 0.28,
-    vx: (Math.random() - 0.5) * 15,
-    vy: Math.random() * -13 - 4,
+    vx: (Math.random() - 0.5) * 14,
+    vy: Math.random() * -12 - 4,
     size: Math.random() * 7 + 4,
     color: colors[Math.floor(Math.random() * colors.length)],
     rot: Math.random() * 360,
-    vrot: (Math.random() - 0.5) * 13,
+    vrot: (Math.random() - 0.5) * 12,
     alpha: 1,
   }));
 
@@ -482,9 +491,9 @@ function launchConfetti(amount = 90) {
     for (const c of pieces) {
       c.x += c.vx;
       c.y += c.vy;
-      c.vy += 0.36;
+      c.vy += 0.35;
       c.rot += c.vrot;
-      c.alpha -= 0.008;
+      c.alpha -= 0.0085;
       if (c.alpha > 0) {
         alive = true;
         ctx.save();
@@ -496,14 +505,15 @@ function launchConfetti(amount = 90) {
         ctx.restore();
       }
     }
-    if (alive && frame < 195) requestAnimationFrame(step);
+    if (alive && frame < 190) requestAnimationFrame(step);
     else ctx.clearRect(0, 0, canvas.width, canvas.height);
   }
   step();
 }
 
 function bindInteractiveEffects() {
-  // Cursor spotlight on glass cards
+  if (window.innerWidth < 768) return;
+
   $$(".spotlight-card").forEach((el) => {
     if (el.dataset.spotBound) return;
     el.dataset.spotBound = "1";
@@ -514,35 +524,27 @@ function bindInteractiveEffects() {
     });
   });
 
-  // Holographic foil sheen on 3D Mutaba'ah Card
   $$(".holo-card").forEach((el) => {
     if (el.dataset.holoBound) return;
     el.dataset.holoBound = "1";
     el.addEventListener("mousemove", (e) => {
       const r = el.getBoundingClientRect();
-      const px = ((e.clientX - r.left) / r.width) * 100;
-      const py = ((e.clientY - r.top) / r.height) * 100;
-      el.style.setProperty("--gx", `${px}%`);
-      el.style.setProperty("--gy", `${py}%`);
+      el.style.setProperty("--gx", `${((e.clientX - r.left) / r.width) * 100}%`);
+      el.style.setProperty("--gy", `${((e.clientY - r.top) / r.height) * 100}%`);
     });
   });
 
-  // 3D Tilt on desktop
-  if (window.innerWidth >= 768) {
-    $$(".tilt-card").forEach((card) => {
-      if (card.dataset.tiltBound) return;
-      card.dataset.tiltBound = "1";
-      card.addEventListener("mousemove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = (e.clientX - rect.left) / rect.width - 0.5;
-        const y = (e.clientY - rect.top) / rect.height - 0.5;
-        card.style.transform = `perspective(800px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 7).toFixed(2)}deg) translateY(-3px)`;
-      });
-      card.addEventListener("mouseleave", () => {
-        card.style.transform = "";
-      });
+  $$(".tilt-card").forEach((card) => {
+    if (card.dataset.tiltBound) return;
+    card.dataset.tiltBound = "1";
+    card.addEventListener("mousemove", (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(800px) rotateX(${(-y * 6).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-2px)`;
     });
-  }
+    card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+  });
 }
 
 let typewriterTimer = null;
@@ -555,12 +557,12 @@ function animateTypewriter(el, text) {
     el.textContent += text[i] || "";
     i++;
     if (i >= text.length) clearInterval(typewriterTimer);
-  }, 24);
+  }, 20);
 }
 
 function animateNumber(el, target, suffix = "", decimals = 0) {
   if (!el) return;
-  const dur = 720;
+  const dur = 680;
   const t0 = performance.now();
   function tick(now) {
     const p = Math.min(1, (now - t0) / dur);
@@ -584,9 +586,9 @@ function showToast(msg, type = "ok") {
   box.appendChild(div);
   setTimeout(() => {
     div.style.opacity = "0";
-    div.style.transform = "translateX(35px)";
-    div.style.transition = "all 0.3s ease";
-    setTimeout(() => div.remove(), 300);
+    div.style.transform = "translateX(30px)";
+    div.style.transition = "all 0.28s ease";
+    setTimeout(() => div.remove(), 290);
   }, 3800);
 }
 
@@ -613,6 +615,19 @@ function formatDateID(iso) {
   } catch {
     return iso;
   }
+}
+
+function formatShortDateID(iso) {
+  if (!iso) return "";
+  try {
+    return new Date(iso).toLocaleDateString("id-ID", { day: "2-digit", month: "short", year: "2-digit" });
+  } catch {
+    return "";
+  }
+}
+
+function formatFullDateTodayID() {
+  return new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
 }
 
 // ============================================================================
@@ -650,9 +665,7 @@ function fillOtpBoxes(code) {
     inp.value = digits[idx] || "";
     inp.classList.toggle("filled", Boolean(digits[idx]));
   });
-  if (digits.length > 0) {
-    inputs[Math.min(digits.length - 1, 5)].focus();
-  }
+  if (digits.length > 0) inputs[Math.min(digits.length - 1, 5)].focus();
 }
 
 function startOtpTimers(expirySec = 300) {
@@ -703,9 +716,7 @@ function initOtpBoxesBehavior() {
     });
 
     inp.addEventListener("keydown", (e) => {
-      if (e.key === "Backspace" && !inp.value && idx > 0) {
-        inputs[idx - 1].focus();
-      }
+      if (e.key === "Backspace" && !inp.value && idx > 0) inputs[idx - 1].focus();
     });
 
     inp.addEventListener("paste", (e) => {
@@ -789,6 +800,11 @@ function renderHeaderAndSidebar() {
   $("#side-name").textContent = u.nama_lengkap;
   $("#side-meta").textContent = `${u.nim_nip}${u.kode_fakultas ? " • " + u.kode_fakultas : ""}`;
 
+  // Tampilkan shortcut Kartu PDF di topbar & halaman 37 surah khusus mahasiswa
+  const isMhs = u.role === "mahasiswa";
+  $("#btn-topbar-kartu")?.classList.toggle("hidden", !isMhs);
+  $("#btn-open-kartu-2")?.classList.toggle("hidden", !isMhs);
+
   const initials = u.nama_lengkap.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
   $("#side-avatar").textContent = initials || "SH";
 }
@@ -799,10 +815,10 @@ function updateWelcomeBanner() {
   if (u.role === "mahasiswa") {
     const p = STATE.progres || {};
     $("#welcome-subchip").textContent = `Portal Mahasiswa • ${u.prodi || "UIN Suska Riau"}`;
-    $("#welcome-subtext").textContent = `Progres Juz 30 Anda saat ini: ${p.total_surah_lulus || 0} dari 37 surah (${p.total_ayat_lulus || 0} dari 564 ayat).`;
+    $("#welcome-subtext").textContent = `Progres Juz 30: ${p.total_surah_lulus || 0} dari 37 surah (${p.total_ayat_lulus || 0} dari 564 ayat).`;
   } else if (u.role === "musyrif") {
     $("#welcome-subchip").textContent = "Portal Pembimbing Tahfidz";
-    $("#welcome-subtext").textContent = `Terdapat ${STATE.antreanMenunggu} antrean setoran mahasiswa yang menunggu penilaian Anda hari ini.`;
+    $("#welcome-subtext").textContent = `Ada ${STATE.antreanMenunggu} antrean setoran mahasiswa yang menunggu penilaian Anda hari ini.`;
   } else {
     $("#welcome-subchip").textContent = "Pusat Kendali Administrator";
     $("#welcome-subtext").textContent = "Pantau statistik capaian hafalan seluruh fakultas dan kelola akun pengguna.";
@@ -814,28 +830,28 @@ function updateWelcomeBanner() {
 // ============================================================================
 const NAV_CONFIG = {
   mahasiswa: [
-    { id: "view-mhs-beranda", icon: "🏠", label: "Beranda" },
-    { id: "view-mhs-surah", icon: "📖", label: "37 Surah" },
-    { id: "view-mhs-setoran", icon: "🎫", label: "Setoranku" },
-    { id: "view-mhs-peringkat", icon: "🏆", label: "Peringkat" },
+    { id: "view-mhs-beranda", icon: ICONS.home, label: "Beranda" },
+    { id: "view-mhs-surah", icon: ICONS.book, label: "37 Surah" },
+    { id: "view-mhs-setoran", icon: ICONS.ticket, label: "Setoran" },
+    { id: "view-mhs-peringkat", icon: ICONS.trophy, label: "Peringkat" },
   ],
   musyrif: [
-    { id: "view-msr-antrean", icon: "📋", label: "Antrean" },
-    { id: "view-mhs-surah", icon: "📖", label: "Mushaf" },
-    { id: "view-mhs-peringkat", icon: "🏆", label: "Peringkat" },
+    { id: "view-msr-antrean", icon: ICONS.clipboard, label: "Antrean" },
+    { id: "view-mhs-surah", icon: ICONS.book, label: "Mushaf" },
+    { id: "view-mhs-peringkat", icon: ICONS.trophy, label: "Peringkat" },
   ],
   admin: [
-    { id: "view-adm-overview", icon: "📊", label: "Statistik" },
-    { id: "view-adm-users", icon: "👥", label: "Akun" },
-    { id: "view-msr-antrean", icon: "📋", label: "Setoran" },
-    { id: "view-adm-logs", icon: "🛡", label: "Log" },
+    { id: "view-adm-overview", icon: ICONS.chart, label: "Statistik" },
+    { id: "view-adm-users", icon: ICONS.users, label: "Akun" },
+    { id: "view-msr-antrean", icon: ICONS.clipboard, label: "Setoran" },
+    { id: "view-adm-logs", icon: ICONS.shield, label: "Log" },
   ],
 };
 
 function setupRoleNavigation() {
   const items = NAV_CONFIG[STATE.user.role] || NAV_CONFIG.mahasiswa;
-  $("#desktop-nav").innerHTML = items.map((it) => `<button type="button" class="nav-item" data-view="${it.id}"><span>${it.icon}</span><span>${it.label}</span></button>`).join("");
-  $("#mobile-nav").innerHTML = items.map((it) => `<button type="button" class="mob-nav-btn" data-view="${it.id}"><span class="mob-ico">${it.icon}</span><span>${it.label}</span></button>`).join("");
+  $("#desktop-nav").innerHTML = items.map((it) => `<button type="button" class="nav-item" data-view="${it.id}">${it.icon}<span>${it.label}</span></button>`).join("");
+  $("#mobile-nav").innerHTML = items.map((it) => `<button type="button" class="mob-nav-btn" data-view="${it.id}">${it.icon}<span>${it.label}</span></button>`).join("");
   $$("[data-view]").forEach((btn) => btn.addEventListener("click", () => switchView(btn.dataset.view)));
   switchView(items[0].id);
 }
@@ -880,7 +896,7 @@ async function renderMhsBeranda() {
   if (circle) {
     setTimeout(() => {
       circle.style.strokeDashoffset = 314.16 - (314.16 * Math.min(100, pct)) / 100;
-    }, 100);
+    }, 90);
   }
   animateNumber($("#mhs-persen-surah"), pct, "%", 1);
   $("#mhs-surah-count").textContent = `${p.total_surah_lulus || 0} / 37`;
@@ -889,17 +905,18 @@ async function renderMhsBeranda() {
   $("#mhs-poin-total").textContent = u.poin_total || 0;
   $("#mhs-streak").textContent = `${u.streak_hari || 0} Hari`;
 
-  const badgeIconMap = { sprout: "🌱", shield: "🛡", flame: "🔥", crown: "👑" };
+  const badgeIconMap = { sprout: ICONS.sprout, shield: ICONS.shield, flame: ICONS.flame, crown: ICONS.crown };
   $("#mhs-badges-grid").innerHTML = STATE.badges
     .map(
       (b) => `<div class="badge-item ${b.unlocked ? "unlocked" : ""}" title="${escapeHtml(b.deskripsi)}">
-        <span>${badgeIconMap[b.ikon] || "🏅"}</span>
-        <div><div style="font-weight:700">${escapeHtml(b.nama_badge)}</div><div style="font-size:0.67rem;color:var(--text-soft)">${b.unlocked ? "Terbuka ✓" : `Syarat ${b.syarat_surah} surah`}</div></div>
+        ${badgeIconMap[b.ikon] || ICONS.award}
+        <div><div style="font-weight:700">${escapeHtml(b.nama_badge)}</div><div style="font-size:0.66rem;color:var(--text-soft)">${b.unlocked ? "Terbuka ✓" : `Syarat ${b.syarat_surah} surah`}</div></div>
       </div>`
     )
     .join("");
 
   const list = await api("/api/setoran/saya");
+  STATE.mySetoranList = list;
   renderSetoranList("#mhs-recent-setoran", list.slice(0, 4), true);
 
   if (STATE.surahList.length === 0) {
@@ -959,12 +976,12 @@ function renderSurahGrid() {
         st === "lulus"
           ? `<span class="status-badge badge-lulus">✓ Lulus ${s.nilai_terbaik ? "(" + s.nilai_terbaik + ")" : ""}</span>`
           : st === "menunggu"
-          ? `<span class="status-badge badge-menunggu">⏳ Menunggu</span>`
+          ? `<span class="status-badge badge-menunggu">Menunggu</span>`
           : st === "revisi"
-          ? `<span class="status-badge badge-revisi">↺ Revisi</span>`
+          ? `<span class="status-badge badge-revisi">Revisi</span>`
           : `<span class="muted-text" style="font-size:0.75rem">${s.jumlah_ayat} Ayat • ${s.tempat_turun}</span>`;
 
-      return `<div class="surah-card ${st ? "status-" + st : ""}" style="animation-delay:${Math.min(idx * 22, 340)}ms">
+      return `<div class="surah-card ${st ? "status-" + st : ""}" style="animation-delay:${Math.min(idx * 18, 280)}ms">
         <div class="surah-card-top">
           <span class="surah-num-badge">${s.nomor_surah}</span>
           <span class="surah-arab">${escapeHtml(s.nama_arab)}</span>
@@ -972,8 +989,8 @@ function renderSurahGrid() {
         <div><div class="surah-latin">${escapeHtml(s.nama_latin)}</div><div class="surah-arti">${escapeHtml(s.arti)}</div></div>
         <div>${badgeHtml}</div>
         <div class="surah-actions">
-          <button type="button" class="btn btn-outline btn-sm" onclick="openMushaf(${s.nomor_surah})">📖 Mushaf</button>
-          ${isMhs ? `<button type="button" class="btn btn-gold-soft btn-sm" onclick="openSetoranForSurah(${s.nomor_surah})">✦ Setor</button>` : `<button type="button" class="btn btn-primary btn-sm" onclick="openMushaf(${s.nomor_surah})">🎧 Audio</button>`}
+          <button type="button" class="btn btn-outline btn-sm" onclick="openMushaf(${s.nomor_surah})">Mushaf</button>
+          ${isMhs ? `<button type="button" class="btn btn-gold-soft btn-sm" onclick="openSetoranForSurah(${s.nomor_surah})">Setor</button>` : `<button type="button" class="btn btn-primary btn-sm" onclick="openMushaf(${s.nomor_surah})">Audio</button>`}
         </div>
       </div>`;
     })
@@ -982,6 +999,7 @@ function renderSurahGrid() {
 
 async function loadAndRenderMhsSetoran() {
   const list = await api("/api/setoran/saya");
+  STATE.mySetoranList = list;
   renderSetoranList("#mhs-all-setoran", list, false);
 }
 
@@ -995,11 +1013,11 @@ function renderSetoranList(selector, list, compact = false) {
 
   el.innerHTML = list
     .map((st, idx) => {
-      const metodeLbl = st.metode === "audio_online" ? "🎧 Online / Tasmi'" : "🏫 Tatap Muka";
+      const metodeLbl = st.metode === "audio_online" ? "Online / Tasmi'" : "Tatap Muka";
       const scoreHtml = st.nilai_akhir != null ? `<div class="score-pill"><strong>${st.nilai_akhir}</strong><span>${escapeHtml(st.predikat || "-")}</span></div>` : "";
       const cancelBtn = !compact && st.status === "menunggu" ? `<button type="button" class="btn btn-danger-soft btn-sm" onclick="batalSetoran('${st.id}')">Batalkan</button>` : "";
 
-      return `<div class="item-card" style="animation-delay:${idx * 40}ms">
+      return `<div class="item-card" style="animation-delay:${idx * 35}ms">
         <div class="item-main">
           <div class="item-title-row">
             <span class="card-chip" style="margin:0">${escapeHtml(st.kode_tiket)}</span>
@@ -1008,11 +1026,11 @@ function renderSetoranList(selector, list, compact = false) {
           </div>
           <div class="item-meta">Ayat ${st.ayat_mulai}–${st.ayat_selesai} • ${metodeLbl} • Musyrif: ${escapeHtml(st.nama_musyrif || "Menunggu")} • ${formatDateID(st.created_at)}</div>
           ${st.nilai_tajwid != null ? `<div class="item-meta" style="margin-top:4px;color:var(--emerald-bright)">Tajwid: ${st.nilai_tajwid} | Kelancaran: ${st.nilai_kelancaran} | Makhraj: ${st.nilai_makhraj}</div>` : ""}
-          ${st.catatan_musyrif ? `<div class="item-note">💬 ${escapeHtml(st.catatan_musyrif)}</div>` : ""}
+          ${st.catatan_musyrif ? `<div class="item-note">${escapeHtml(st.catatan_musyrif)}</div>` : ""}
         </div>
         <div class="item-right">
           ${scoreHtml}
-          <button type="button" class="btn btn-outline btn-sm" onclick="openMushaf(${st.nomor_surah})">📖 Ayat</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="openMushaf(${st.nomor_surah})">Lihat Ayat</button>
           ${cancelBtn}
         </div>
       </div>`;
@@ -1033,16 +1051,15 @@ window.batalSetoran = async function (id) {
 
 async function loadAndRenderLeaderboard() {
   const rows = await api("/api/leaderboard");
-  const medals = ["🥇", "🥈", "🥉"];
   $("#leaderboard-podium").innerHTML = rows
     .slice(0, 3)
     .map(
       (r, idx) => `<div class="podium-card rank-${idx + 1}">
-        <div class="podium-medal">${medals[idx]}</div>
-        <div style="font-weight:800;font-size:1.05rem">${escapeHtml(r.nama_lengkap)}</div>
-        <div class="muted-text" style="font-size:0.79rem">${escapeHtml(r.kode_fakultas || "UIN Suska")} • ${escapeHtml(r.prodi || "")}</div>
-        <div style="margin-top:10px;font-family:'Outfit',sans-serif;font-size:1.3rem;color:var(--gold-light);font-weight:900">${r.total_surah_lulus}/37 Surah</div>
-        <div class="muted-text" style="font-size:0.77rem">${r.total_ayat_lulus} Ayat • ⭐ ${r.poin_total || 0} Poin</div>
+        <div class="podium-rank-badge">#${idx + 1}</div>
+        <div style="font-weight:800;font-size:1rem">${escapeHtml(r.nama_lengkap)}</div>
+        <div class="muted-text" style="font-size:0.78rem">${escapeHtml(r.kode_fakultas || "UIN Suska")} • ${escapeHtml(r.prodi || "")}</div>
+        <div style="margin-top:10px;font-family:'Outfit',sans-serif;font-size:1.28rem;color:var(--gold-light);font-weight:900">${r.total_surah_lulus}/37 Surah</div>
+        <div class="muted-text" style="font-size:0.76rem">${r.total_ayat_lulus} Ayat • ${r.poin_total || 0} Poin</div>
       </div>`
     )
     .join("");
@@ -1056,7 +1073,7 @@ async function loadAndRenderLeaderboard() {
             <span class="item-title">${escapeHtml(r.nama_lengkap)}</span>
             <span class="card-chip" style="margin:0">${escapeHtml(r.kode_fakultas || "-")}</span>
           </div>
-          <div class="item-meta">NIM ${escapeHtml(r.nim_nip)} • ${escapeHtml(r.prodi || "-")} • Rata-rata Nilai: ${r.rata_rata_nilai}</div>
+          <div class="item-meta">NIM ${escapeHtml(r.nim_nip)} • ${escapeHtml(r.prodi || "-")} • Rata-rata: ${r.rata_rata_nilai}</div>
         </div>
         <div class="item-right"><div class="score-pill"><strong>${r.total_surah_lulus}/37</strong><span>${r.persen_surah}% Juz 30</span></div></div>
       </div>`
@@ -1065,7 +1082,282 @@ async function loadAndRenderLeaderboard() {
 }
 
 // ============================================================================
-// 7. MUSHAF DIGITAL & AUDIO MURATTAL
+// 7. KARTU KONTROL SETORAN JUZ 30 (KRS STYLE + DOWNLOAD PDF [Nama].pdf)
+// ============================================================================
+function getKartuPdfFilename() {
+  const rawName = (STATE.user?.nama_lengkap || "Kartu Setoran").trim();
+  const safeName = rawName.replace(/[<>:"/\\|?*]+/g, "").replace(/\s+/g, " ") || "Kartu Setoran";
+  return `${safeName}.pdf`;
+}
+
+function buildKartuSheetHtml(user, progres, surahList, setoranList) {
+  // Peta setoran terbaik/terbaru per nomor_surah untuk info tanggal & musyrif
+  const setoranBySurah = new Map();
+  for (const st of setoranList || []) {
+    const no = Number(st.nomor_surah);
+    const existing = setoranBySurah.get(no);
+    if (!existing) {
+      setoranBySurah.set(no, st);
+    } else if (st.status === "lulus" && existing.status !== "lulus") {
+      setoranBySurah.set(no, st);
+    } else if (st.status === "lulus" && existing.status === "lulus" && Number(st.nilai_akhir || 0) > Number(existing.nilai_akhir || 0)) {
+      setoranBySurah.set(no, st);
+    }
+  }
+
+  const latestMusyrif =
+    (setoranList || []).find((s) => s.nama_musyrif)?.nama_musyrif ||
+    STATE.musyrifList[0]?.nama_lengkap ||
+    "Musyrif Pembimbing Tahfidz";
+
+  const sorted = [...(surahList || [])].sort((a, b) => a.nomor_surah - b.nomor_surah);
+  const leftList = sorted.slice(0, 19);   // 78 An-Naba' s.d. 96 Al-'Alaq (19 surah)
+  const rightList = sorted.slice(19, 37); // 97 Al-Qadr s.d. 114 An-Nas (18 surah)
+
+  const totalLulus = Number(progres?.total_surah_lulus || sorted.filter((s) => s.status_saya === "lulus").length);
+  const totalAyat = Number(progres?.total_ayat_lulus || 0);
+  const persen = Math.min(100, Number(progres?.persen_surah || ((totalLulus / 37) * 100).toFixed(1)));
+  const avgNilai = Number(progres?.rata_rata_nilai || 0).toFixed(1);
+  const isKhatam = totalLulus >= 37;
+  const cardCode = `SHF-${new Date().getFullYear()}-${String(user?.nim_nip || "000").slice(-6).toUpperCase()}`;
+
+  const renderSurahRow = (s) => {
+    const st = s.status_saya;
+    const rec = setoranBySurah.get(Number(s.nomor_surah));
+    const tgl = rec ? formatShortDateID(rec.dinilai_at || rec.created_at) : "";
+    let rowCls = "";
+    let statusHtml = `<span class="ks-pill-empty"><span class="ks-box-empty"></span>Belum</span>`;
+
+    if (st === "lulus") {
+      rowCls = "is-lulus";
+      const nilaiTxt = s.nilai_terbaik ? `${Number(s.nilai_terbaik).toFixed(0)}` : "Lulus";
+      const predTxt = s.predikat_terbaik || (tgl ? tgl : "Tuntas");
+      statusHtml = `<span class="ks-stamp-lulus"><b>✓ LULUS • ${escapeHtml(nilaiTxt)}</b><span>${escapeHtml(predTxt)}${tgl ? " · " + escapeHtml(tgl) : ""}</span></span>`;
+    } else if (st === "menunggu") {
+      rowCls = "is-menunggu";
+      statusHtml = `<span class="ks-pill-wait">⏳ Antrean</span>`;
+    } else if (st === "revisi") {
+      rowCls = "is-revisi";
+      statusHtml = `<span class="ks-pill-rev">↺ Revisi</span>`;
+    }
+
+    return `<div class="ks-tr ${rowCls}">
+      <span class="ks-num">${s.nomor_surah}</span>
+      <div class="ks-surah-name">
+        <strong>${escapeHtml(s.nama_latin)}</strong>
+        <small>${s.jumlah_ayat} ayat • ${escapeHtml(s.arti)}</small>
+      </div>
+      <span class="ks-arab">${escapeHtml(s.nama_arab)}</span>
+      <div class="ks-status-cell">${statusHtml}</div>
+    </div>`;
+  };
+
+  return `
+  <div class="kartu-sheet" id="kartu-sheet-node">
+    <div class="ks-header">
+      <div class="ks-crest">
+        <strong>30</strong>
+        <span>JUZ AMMA</span>
+      </div>
+      <div class="ks-kop">
+        <div class="ks-kop-min">Kementerian Agama Republik Indonesia</div>
+        <div class="ks-kop-univ">UIN SULTAN SYARIF KASIM RIAU</div>
+        <div class="ks-kop-doc">KARTU KONTROL SETORAN HAFALAN JUZ 30 • SUSKA HAFIDZ</div>
+      </div>
+      <div class="ks-progress-badge">
+        <strong>${totalLulus}/37</strong>
+        <span>${isKhatam ? "KHATAM ★" : `${persen}% Lulus`}</span>
+      </div>
+    </div>
+
+    <div class="ks-bio-card">
+      <div class="ks-bio-grid">
+        <div class="ks-bio-row"><span class="ks-bio-lbl">Nama Mahasiswa</span><span class="ks-bio-val">: ${escapeHtml(user?.nama_lengkap || "-")}</span></div>
+        <div class="ks-bio-row"><span class="ks-bio-lbl">NIM</span><span class="ks-bio-val">: ${escapeHtml(user?.nim_nip || "-")}</span></div>
+        <div class="ks-bio-row"><span class="ks-bio-lbl">Fakultas</span><span class="ks-bio-val">: ${escapeHtml(user?.nama_fakultas || user?.kode_fakultas || "UIN Suska Riau")}</span></div>
+        <div class="ks-bio-row"><span class="ks-bio-lbl">Angkatan</span><span class="ks-bio-val">: ${escapeHtml(user?.angkatan || "-")}</span></div>
+        <div class="ks-bio-row"><span class="ks-bio-lbl">Program Studi</span><span class="ks-bio-val">: ${escapeHtml(user?.prodi || "-")}</span></div>
+        <div class="ks-bio-row"><span class="ks-bio-lbl">Rata-rata / Status</span><span class="ks-bio-val">: ${avgNilai} • ${isKhatam ? "KHATAM JUZ 30" : "Aktif Setoran"}</span></div>
+      </div>
+      <div class="ks-bar-wrap">
+        <div class="ks-bar-track"><div class="ks-bar-fill" style="width:${Math.max(persen, totalLulus > 0 ? 3 : 0)}%"></div></div>
+        <div class="ks-bar-meta">${totalLulus}/37 Surah • ${totalAyat}/564 Ayat (${persen}%)</div>
+      </div>
+    </div>
+
+    <div class="ks-columns">
+      <div class="ks-col-table">
+        <div class="ks-th">
+          <span>No</span>
+          <span>Surah (78–96)</span>
+          <span style="text-align:right">Arab</span>
+          <span>Status &amp; Nilai</span>
+        </div>
+        ${leftList.map(renderSurahRow).join("")}
+      </div>
+
+      <div class="ks-col-table">
+        <div class="ks-th">
+          <span>No</span>
+          <span>Surah (97–114)</span>
+          <span style="text-align:right">Arab</span>
+          <span>Status &amp; Nilai</span>
+        </div>
+        ${rightList.map(renderSurahRow).join("")}
+        <div class="ks-summary-slot ${isKhatam ? "khatam" : ""}">
+          <b>${isKhatam ? "★ STATUS: KHATAM JUZ 30" : "TARGET CAPAIAN JUZ 30"}</b>
+          <span>${isKhatam ? "Selesai 37/37 Surah" : `Sisa ${Math.max(0, 37 - totalLulus)} Surah Lagi`}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ks-footer">
+      <div class="ks-verify-box">
+        <div class="ks-verify-code">ID KARTU: ${escapeHtml(cardCode)}</div>
+        <div class="ks-legend">
+          <span>✓ Lulus Disetor</span>
+          <span>⏳ Antrean</span>
+          <span>↺ Revisi</span>
+          <span>☐ Belum</span>
+        </div>
+        <div class="ks-verify-note">
+          Dicetak otomatis melalui Portal Digital <strong>SUSKA HAFIDZ</strong> pada ${escapeHtml(formatFullDateTodayID())}. Sah sebagai kartu kontrol mutaba'ah hafalan Juz 'Amma.
+        </div>
+      </div>
+
+      <div class="ks-sign-col">
+        <div class="ks-sign-role">Mahasiswa Pemegang Kartu,<br />&nbsp;</div>
+        <div class="ks-sign-name">${escapeHtml(user?.nama_lengkap || "-")}</div>
+        <div class="ks-sign-id">NIM. ${escapeHtml(user?.nim_nip || "-")}</div>
+      </div>
+
+      <div class="ks-sign-col">
+        <div class="ks-official-seal">SUSKA<br/>HAFIDZ<br/>UIN SUSKA</div>
+        <div class="ks-sign-role">Pekanbaru, ${escapeHtml(formatFullDateTodayID())}<br />Musyrif / Pembimbing Tahfidz,</div>
+        <div class="ks-sign-name">${escapeHtml(latestMusyrif)}</div>
+        <div class="ks-sign-id">Pusat Tahfidz UIN Suska Riau</div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function scaleKartuPreview() {
+  const modal = $("#modal-kartu");
+  if (!modal || modal.classList.contains("hidden")) return;
+  const viewport = $(".kartu-preview-viewport");
+  const host = $("#kartu-preview-host");
+  if (!viewport || !host) return;
+
+  const availW = Math.max(260, viewport.clientWidth - 28);
+  const scale = Math.min(1, availW / 794);
+  host.style.transform = `scale(${scale})`;
+  const naturalH = host.scrollHeight || 1123;
+  host.style.height = `${Math.round(naturalH * scale)}px`;
+  host.style.width = `${Math.round(794 * scale)}px`;
+}
+
+async function openKartuSetoranModal() {
+  openModal("modal-kartu");
+  const fileName = getKartuPdfFilename();
+  $("#kartu-filename-label").textContent = fileName;
+  $("#btn-download-kartu-txt").textContent = `Unduh ${fileName}`;
+  $("#kartu-preview-host").innerHTML = `<div class="empty-state" style="width:794px;background:#08221c">Menyiapkan kartu kontrol 37 surah...</div>`;
+  scaleKartuPreview();
+
+  try {
+    const [me, surahs, setorans] = await Promise.all([
+      api("/api/auth/me"),
+      api("/api/surah"),
+      api("/api/setoran/saya"),
+    ]);
+    STATE.user = me.user;
+    STATE.progres = me.progres;
+    STATE.surahList = surahs;
+    STATE.mySetoranList = setorans;
+
+    const html = buildKartuSheetHtml(me.user, me.progres, surahs, setorans);
+    $("#kartu-preview-host").innerHTML = html;
+    $("#pdf-render-sandbox").innerHTML = html;
+
+    const freshFileName = getKartuPdfFilename();
+    $("#kartu-filename-label").textContent = freshFileName;
+    $("#btn-download-kartu-txt").textContent = `Unduh ${freshFileName}`;
+
+    requestAnimationFrame(() => scaleKartuPreview());
+  } catch (err) {
+    $("#kartu-preview-host").innerHTML = `<div class="empty-state" style="width:794px">${escapeHtml(err.message)}</div>`;
+    scaleKartuPreview();
+  }
+}
+
+async function downloadKartuPdf() {
+  const btn = $("#btn-download-kartu-pdf");
+  const txt = $("#btn-download-kartu-txt");
+  const fileName = getKartuPdfFilename();
+  const sandboxSheet = $("#pdf-render-sandbox .kartu-sheet");
+
+  if (!sandboxSheet) {
+    showToast("Kartu sedang dimuat, tunggu sebentar...", "error");
+    return;
+  }
+
+  if (typeof window.html2canvas !== "function" || !window.jspdf?.jsPDF) {
+    showToast("Pustaka PDF sedang dimuat, membuka mode cetak langsung...", "gold");
+    window.print();
+    return;
+  }
+
+  btn.disabled = true;
+  const prevText = txt.textContent;
+  txt.textContent = "Membuat PDF...";
+
+  try {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready;
+    }
+    await new Promise((r) => setTimeout(r, 120));
+
+    const canvas = await window.html2canvas(sandboxSheet, {
+      scale: 2,
+      useCORS: true,
+      backgroundColor: "#fcfdfb",
+      width: 794,
+      windowWidth: 794,
+      logging: false,
+    });
+
+    const imgData = canvas.toDataURL("image/jpeg", 0.96);
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4", compress: true });
+
+    const pageW = 210;
+    const pageH = 297;
+    const ratio = canvas.height / canvas.width;
+    let renderW = pageW;
+    let renderH = pageW * ratio;
+    if (renderH > pageH) {
+      renderH = pageH;
+      renderW = pageH / ratio;
+    }
+    const offsetX = (pageW - renderW) / 2;
+
+    pdf.addImage(imgData, "JPEG", offsetX, 0, renderW, renderH, undefined, "FAST");
+    pdf.save(fileName);
+
+    playChime("success");
+    launchConfetti(80);
+    showToast(`Berhasil mengunduh ${fileName}!`, "gold");
+  } catch (err) {
+    console.error("PDF export error:", err);
+    showToast("Gagal membuat PDF otomatis, gunakan tombol Cetak Langsung.", "error");
+  } finally {
+    btn.disabled = false;
+    txt.textContent = prevText;
+  }
+}
+
+// ============================================================================
+// 8. MUSHAF DIGITAL & AUDIO MURATTAL
 // ============================================================================
 const quranAudio = $("#quran-audio");
 
@@ -1078,7 +1370,7 @@ function stopQuranAudio() {
   }
   $$(".ayat-card.playing").forEach((c) => c.classList.remove("playing"));
   const btn = $("#btn-play-all-ayat");
-  if (btn) btn.textContent = "▶ Putar Murattal Semua";
+  if (btn) btn.textContent = "▶ Putar Semua";
 }
 
 window.openMushaf = async function (nomorSurah) {
@@ -1109,7 +1401,7 @@ function renderMushafAyatList() {
     container.innerHTML = `<div class="empty-state">Belum ada data ayat untuk surah ini.</div>`;
     return;
   }
-  const fontPx = Math.round(32 * STATE.arabFontScale);
+  const fontPx = Math.round(30 * STATE.arabFontScale);
   container.innerHTML = STATE.currentMushafAyat
     .map(
       (a, idx) => `<div class="ayat-card" id="ayat-card-${idx}">
@@ -1153,7 +1445,7 @@ quranAudio.addEventListener("ended", () => {
 });
 
 // ============================================================================
-// 8. MUSYRIF & ADMIN VIEWS
+// 9. MUSYRIF & ADMIN VIEWS
 // ============================================================================
 async function loadAndRenderMusyrifQueue() {
   const qs = STATE.msrStatusFilter === "all" ? "" : `?status=${STATE.msrStatusFilter}`;
@@ -1171,15 +1463,15 @@ async function loadAndRenderMusyrifQueue() {
 
   container.innerHTML = filtered
     .map(
-      (st, idx) => `<div class="item-card" style="animation-delay:${idx * 35}ms">
+      (st, idx) => `<div class="item-card" style="animation-delay:${idx * 30}ms">
         <div class="item-main">
           <div class="item-title-row">
             <span class="card-chip" style="margin:0">${escapeHtml(st.kode_tiket)}</span>
             <span class="item-title">${escapeHtml(st.nama_mahasiswa)} (${escapeHtml(st.nim_nip)})</span>
             <span class="status-badge badge-${st.status}">${escapeHtml(st.status)}</span>
           </div>
-          <div class="item-meta"><strong>${st.nomor_surah}. ${escapeHtml(st.nama_latin)}</strong> (Ayat ${st.ayat_mulai}–${st.ayat_selesai}) • ${escapeHtml(st.kode_fakultas || "-")} ${escapeHtml(st.prodi || "")} • ${st.metode === "audio_online" ? "🎧 Online" : "🏫 Tatap Muka"}</div>
-          ${st.catatan_musyrif ? `<div class="item-note">💬 ${escapeHtml(st.catatan_musyrif)}</div>` : ""}
+          <div class="item-meta"><strong>${st.nomor_surah}. ${escapeHtml(st.nama_latin)}</strong> (Ayat ${st.ayat_mulai}–${st.ayat_selesai}) • ${escapeHtml(st.kode_fakultas || "-")} ${escapeHtml(st.prodi || "")} • ${st.metode === "audio_online" ? "Online" : "Tatap Muka"}</div>
+          ${st.catatan_musyrif ? `<div class="item-note">${escapeHtml(st.catatan_musyrif)}</div>` : ""}
         </div>
         <div class="item-right">
           ${st.nilai_akhir != null ? `<div class="score-pill"><strong>${st.nilai_akhir}</strong><span>${escapeHtml(st.predikat)}</span></div>` : ""}
@@ -1196,7 +1488,7 @@ async function loadAndRenderMusyrifQueue() {
             nilai_makhraj: st.nilai_makhraj || 90,
             catatan_musyrif: st.catatan_musyrif || "",
             status: st.status === "revisi" ? "revisi" : "lulus",
-          }).replace(/'/g, "&#39;")})'>✦ Simak &amp; Nilai</button>
+          }).replace(/'/g, "&#39;")})'>Simak &amp; Nilai</button>
         </div>
       </div>`
     )
@@ -1243,16 +1535,20 @@ async function loadAndRenderAdminOverview() {
   animateNumber($("#adm-stat-lulus"), s.setoran_lulus);
   animateNumber($("#adm-stat-avg"), s.rata_rata_kampus, "", 1);
 
-  const maxVal = Math.max(1, ...data.fakultas.map((f) => Math.max(f.jumlah_mahasiswa, f.total_lulus)));
+  const maxScore = Math.max(1, ...data.fakultas.map((f) => Number(f.jumlah_mahasiswa) + Number(f.total_lulus)));
   $("#adm-fakultas-bars").innerHTML = data.fakultas
     .map((f) => {
-      const pct = Math.min(100, Math.round(((f.total_lulus + f.jumlah_mahasiswa) / (maxVal * 2)) * 100));
+      const totalActivity = Number(f.jumlah_mahasiswa) + Number(f.total_lulus);
+      const pct = totalActivity > 0 ? Math.max(8, Math.min(100, Math.round((totalActivity / maxScore) * 100))) : 0;
       return `<div class="fak-row">
         <div class="fak-row-top">
-          <span><strong>${escapeHtml(f.kode)}</strong> — ${escapeHtml(f.nama_fakultas)}</span>
-          <span class="gold-text">${f.jumlah_mahasiswa} Mhs • ${f.total_lulus} Lulus</span>
+          <div class="fak-name-wrap">
+            <span class="fak-code-badge">${escapeHtml(f.kode)}</span>
+            <span class="fak-fullname">${escapeHtml(f.nama_fakultas)}</span>
+          </div>
+          <span class="fak-stat-chip">${f.jumlah_mahasiswa} Mhs · ${f.total_lulus} Lulus</span>
         </div>
-        <div class="fak-track"><div class="fak-fill" style="width:${Math.max(4, pct)}%"></div></div>
+        <div class="fak-track"><div class="fak-fill" style="width:${pct}%"></div></div>
       </div>`;
     })
     .join("");
@@ -1326,8 +1622,8 @@ async function loadAndRenderAdminLogs() {
     ? logs
         .map(
           (l) => `<div class="log-row">
-            <div><strong style="color:var(--gold-light)">[${escapeHtml(l.aksi)}]</strong> <span>${escapeHtml(l.detail)}</span><div class="muted-text" style="font-size:0.75rem">Oleh: ${escapeHtml(l.nama_lengkap || "Sistem")} (${escapeHtml(l.role || "-")})</div></div>
-            <div class="muted-text" style="font-size:0.75rem">${formatDateID(l.created_at)}</div>
+            <div><strong style="color:var(--gold-light)">[${escapeHtml(l.aksi)}]</strong> <span>${escapeHtml(l.detail)}</span><div class="muted-text" style="font-size:0.74rem">Oleh: ${escapeHtml(l.nama_lengkap || "Sistem")} (${escapeHtml(l.role || "-")})</div></div>
+            <div class="muted-text" style="font-size:0.74rem;white-space:nowrap">${formatDateID(l.created_at)}</div>
           </div>`
         )
         .join("")
@@ -1335,7 +1631,7 @@ async function loadAndRenderAdminLogs() {
 }
 
 // ============================================================================
-// 9. MODALS & ALL EVENT BINDINGS
+// 10. MODALS & ALL EVENT BINDINGS
 // ============================================================================
 function openModal(id) {
   const m = $(`#${id}`);
@@ -1405,8 +1701,6 @@ function initEvents() {
     });
   });
 
-
-
   // Login Submit
   $("#form-login").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -1422,7 +1716,7 @@ function initEvents() {
       });
       STATE.token = res.token;
       localStorage.setItem("shf_token", res.token);
-      launchConfetti(70);
+      launchConfetti(65);
       showToast(`Selamat datang kembali, ${res.user.nama_lengkap}!`, "gold");
       await enterDashboard(true);
     } catch (err) {
@@ -1455,7 +1749,6 @@ function initEvents() {
     }
   });
 
-  // Autofill Dev OTP Button
   $("#btn-autofill-otp").addEventListener("click", () => {
     if (STATE.otpDevCode) {
       fillOtpBoxes(STATE.otpDevCode);
@@ -1463,7 +1756,6 @@ function initEvents() {
     }
   });
 
-  // Resend OTP
   $("#btn-resend-otp").addEventListener("click", async () => {
     if (!STATE.pendingRegForm) return;
     try {
@@ -1500,7 +1792,7 @@ function initEvents() {
       localStorage.setItem("shf_token", res.token);
       if (STATE.otpExpiryTimer) clearInterval(STATE.otpExpiryTimer);
       if (STATE.otpResendTimer) clearInterval(STATE.otpResendTimer);
-      launchConfetti(125);
+      launchConfetti(110);
       showToast(res.message, "gold");
       await enterDashboard(true);
     } catch (err) {
@@ -1571,12 +1863,17 @@ function initEvents() {
     showToast(STATE.voiceEnabled ? "Sapaan suara diaktifkan." : "Suara dimatikan.");
   });
 
-  ["#voice-orb-box", "#btn-banner-replay"].forEach((id) => {
-    $(id)?.addEventListener("click", () => speakWelcome(STATE.user, true));
-  });
+  $("#btn-banner-replay")?.addEventListener("click", () => speakWelcome(STATE.user, true));
   ["#btn-open-voice-studio", "#btn-sidebar-studio", "#btn-banner-record"].forEach((id) => {
     $(id)?.addEventListener("click", openVoiceStudio);
   });
+
+  // Kartu Setoran PDF triggers
+  ["#btn-topbar-kartu", "#btn-open-kartu-1", "#btn-open-kartu-2", "#btn-open-kartu-3"].forEach((id) => {
+    $(id)?.addEventListener("click", openKartuSetoranModal);
+  });
+  $("#btn-download-kartu-pdf")?.addEventListener("click", downloadKartuPdf);
+  $("#btn-print-kartu")?.addEventListener("click", () => window.print());
 
   $("#btn-rec-start").addEventListener("click", startWelcomeRecording);
   $("#btn-rec-stop").addEventListener("click", stopWelcomeRecording);
@@ -1598,7 +1895,7 @@ function initEvents() {
       STATE.user.welcome_audio = STATE.recBase64;
       updateVoiceModeIndicators();
       closeModal("modal-voice-studio");
-      launchConfetti(80);
+      launchConfetti(75);
       showToast(res.message, "gold");
       setTimeout(() => speakWelcome(STATE.user, true), 400);
     } catch (err) {
@@ -1650,17 +1947,17 @@ function initEvents() {
   $$("[data-close]").forEach((btn) => btn.addEventListener("click", () => closeModal(btn.dataset.close)));
   $$(".modal-backdrop").forEach((bg) => bg.addEventListener("click", (e) => { if (e.target === bg) closeModal(bg.id); }));
 
-  // Mushaf Controls 
+  // Mushaf Controls
   $("#btn-play-all-ayat").addEventListener("click", () => {
     if (STATE.autoPlaySequence) stopQuranAudio();
     else if (STATE.currentMushafAyat.length > 0) {
-      $("#btn-play-all-ayat").textContent = "⏹ Hentikan Murattal";
+      $("#btn-play-all-ayat").textContent = "⏹ Hentikan";
       window.playSingleAyat(0, true);
     }
   });
   $("#btn-toggle-blur").addEventListener("click", () => {
     STATE.mushafBlurMode = !STATE.mushafBlurMode;
-    $("#btn-toggle-blur").textContent = STATE.mushafBlurMode ? "👁 Tampilkan Semua" : "👁 Mode Uji Hafalan";
+    $("#btn-toggle-blur").textContent = STATE.mushafBlurMode ? "Tampilkan Semua" : "Uji Hafalan";
     renderMushafAyatList();
   });
   $("#btn-toggle-trans").addEventListener("click", () => {
@@ -1700,7 +1997,7 @@ function initEvents() {
       closeModal("modal-setoran");
       $("#setor-catatan").value = "";
       playChime("success");
-      launchConfetti(90);
+      launchConfetti(85);
       showToast(res.message, "gold");
       await switchView(STATE.activeView || "view-mhs-beranda");
     } catch (err) {
@@ -1735,7 +2032,7 @@ function initEvents() {
       });
       closeModal("modal-nilai");
       playChime("success");
-      if ($("#nilai-status").value === "lulus") launchConfetti(90);
+      if ($("#nilai-status").value === "lulus") launchConfetti(85);
       showToast(res.message, "gold");
       await loadAndRenderMusyrifQueue();
     } catch (err) {
@@ -1781,7 +2078,7 @@ function initEvents() {
 }
 
 // ============================================================================
-// 10. STARTUP
+// 11. STARTUP
 // ============================================================================
 window.addEventListener("DOMContentLoaded", async () => {
   initBackgroundCanvas();
@@ -1792,7 +2089,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   setTimeout(() => {
     const pre = $("#preloader");
     if (pre) pre.classList.add("fade-out");
-  }, 850);
+  }, 750);
 
   if (STATE.token) {
     await enterDashboard(true);

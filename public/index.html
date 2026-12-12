@@ -2,25 +2,28 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#03110e" />
   <title>SUSKA HAFIDZ — Portal Tahfidz Juz 'Amma UIN Suska Riau</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <!-- PDF Export Libraries (Kartu Kontrol Setoran PDF) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
 <body>
-  <!-- Layered Aurora Background + Interactive Constellation Canvas + Calligraphy Watermark -->
-  <div class="aurora-layer">
+  <!-- Ambient Background Layers -->
+  <div class="aurora-layer" aria-hidden="true">
     <div class="aurora-blob blob-1"></div>
     <div class="aurora-blob blob-2"></div>
     <div class="aurora-blob blob-3"></div>
   </div>
-  <div class="bg-grid-pattern"></div>
+  <div class="bg-grid-pattern" aria-hidden="true"></div>
   <div class="calligraphy-watermark" aria-hidden="true">جُزْءُ عَمَّ</div>
-  <canvas id="bg-canvas"></canvas>
-  <canvas id="confetti-canvas"></canvas>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
   <!-- Splash Preloader -->
   <div id="preloader" class="preloader">
@@ -39,18 +42,18 @@
   </div>
 
   <!-- Toast Stack -->
-  <div id="toast-container" class="toast-container"></div>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
   <!-- ====================================================================== -->
   <!-- HALAMAN AUTENTIKASI (MASUK, DAFTAR, VERIFIKASI OTP, LUPA PASSWORD)     -->
   <!-- ====================================================================== -->
   <section id="auth-screen" class="auth-screen">
     <div class="auth-wrapper">
-      <!-- Left Institutional Hero -->
+      <!-- Institutional Hero (Compact on Mobile, Expansive on Desktop) -->
       <div class="auth-hero reveal-up">
         <div class="campus-pill">
           <span class="pulse-dot"></span>
-          UIN Sultan Syarif Kasim Riau • Portal Tahfidz
+          <span>UIN Sultan Syarif Kasim Riau</span>
         </div>
 
         <div class="hero-emblem-row">
@@ -61,40 +64,45 @@
           </div>
           <div>
             <h1 class="hero-brand">SUSKA <span class="gold-text">HAFIDZ</span></h1>
-            <div class="hero-tagline">Sistem Setoran &amp; Mutaba'ah Hafalan Juz 'Amma</div>
+            <div class="hero-tagline">Sistem Setoran &amp; Mutaba'ah Juz 'Amma</div>
           </div>
         </div>
 
         <p class="hero-desc">
-          Platform resmi pencatatan setoran hafalan Al-Qur'an <strong>An-Naba' hingga An-Nas</strong> bagi sivitas akademika UIN Sultan Syarif Kasim Riau. Pantau capaian hafalan, simak murattal per ayat, dan kelola kartu mutaba'ah secara terpadu.
+          Platform pencatatan setoran hafalan Al-Qur'an <strong>An-Naba' hingga An-Nas</strong> bagi sivitas akademika UIN Sultan Syarif Kasim Riau. Pantau capaian, simak murattal per ayat, dan unduh kartu kontrol setoran PDF secara mandiri.
         </p>
 
         <div class="hero-stats-grid">
           <div class="mini-stat-card spotlight-card tilt-card">
-            <span class="mini-stat-ico">📖</span>
+            <span class="mini-stat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </span>
             <span class="mini-stat-val">37</span>
             <span class="mini-stat-lbl">Surah Juz 30</span>
           </div>
           <div class="mini-stat-card spotlight-card tilt-card">
-            <span class="mini-stat-ico">✨</span>
+            <span class="mini-stat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </span>
             <span class="mini-stat-val">564</span>
             <span class="mini-stat-lbl">Ayat &amp; Murattal</span>
           </div>
           <div class="mini-stat-card spotlight-card tilt-card">
-            <span class="mini-stat-ico">🏛</span>
+            <span class="mini-stat-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
+            </span>
             <span class="mini-stat-val">8</span>
-            <span class="mini-stat-lbl">Fakultas UIN Suska</span>
+            <span class="mini-stat-lbl">Fakultas</span>
           </div>
         </div>
 
         <p class="auth-footer-note">
-          © 2026 SUSKA HAFIDZ • Ma'had Al-Jami'ah &amp; Pusat Tahfidz UIN Sultan Syarif Kasim Riau
+          © 2026 SUSKA HAFIDZ • Ma'had Al-Jami'ah &amp; Pusat Tahfidz UIN Suska Riau
         </p>
       </div>
 
-      <!-- Right Glass Auth Card -->
+      <!-- Glass Auth Card -->
       <div class="auth-card glass-panel spotlight-card reveal-up delay-1">
-        <!-- Sliding Pill Tabs -->
         <div class="auth-tabs" id="auth-tabs-wrap">
           <div class="auth-tab-slider" id="auth-tab-slider"></div>
           <button type="button" class="auth-tab-btn active" data-auth-tab="login">Masuk Akun</button>
@@ -111,7 +119,9 @@
           <div class="input-group">
             <label for="login-identifier">Email atau NIM / NIP</label>
             <div class="input-icon-wrap">
-              <span class="in-ico">✉</span>
+              <span class="in-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </span>
               <input type="text" id="login-identifier" placeholder="Masukkan email atau NIM / NIP" required autocomplete="username" />
             </div>
           </div>
@@ -122,15 +132,19 @@
               <button type="button" class="link-btn-sm" id="btn-goto-forgot">Lupa password?</button>
             </div>
             <div class="input-icon-wrap pass-wrap">
-              <span class="in-ico">🔑</span>
+              <span class="in-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              </span>
               <input type="password" id="login-password" placeholder="Masukkan password" required autocomplete="current-password" />
-              <button type="button" class="toggle-pass" data-target="login-password" title="Lihat Password">👁</button>
+              <button type="button" class="toggle-pass" data-target="login-password" title="Lihat Password" aria-label="Lihat Password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
           </div>
 
           <button type="submit" class="btn btn-primary btn-glow btn-full" id="btn-login-submit">
-            <span>Masuk</span>
-            <span class="btn-arrow">→</span>
+            <span>Masuk ke Portal</span>
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
 
           <div class="auth-switch-hint">
@@ -143,7 +157,7 @@
         <form id="form-register" class="auth-form">
           <div class="form-head compact">
             <h2>Registrasi Mahasiswa</h2>
-            <p>Lengkapi data diri Anda. Kode verifikasi akan dikirim ke email aktif.</p>
+            <p>Lengkapi data diri Anda. Kode OTP 6 digit akan dikirim ke email aktif.</p>
           </div>
 
           <div class="form-grid-2">
@@ -164,7 +178,7 @@
 
           <div class="input-group compact">
             <label for="reg-email">Email Aktif</label>
-            <input type="email" id="reg-email" placeholder="nama@students.uin-suska.ac.id" required />
+            <input type="email" id="reg-email" placeholder="nama@gmail.com / @students.uin-suska.ac.id" required />
           </div>
 
           <div class="form-grid-2">
@@ -184,25 +198,28 @@
             <label for="reg-password">Password</label>
             <div class="pass-wrap">
               <input type="password" id="reg-password" placeholder="Minimal 6 karakter" minlength="6" required />
-              <button type="button" class="toggle-pass" data-target="reg-password" title="Lihat Password">👁</button>
+              <button type="button" class="toggle-pass" data-target="reg-password" title="Lihat Password" aria-label="Lihat Password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
             </div>
           </div>
 
           <button type="submit" class="btn btn-gold btn-glow btn-full" id="btn-reg-submit">
             <span>Daftar &amp; Verifikasi Email</span>
-            <span class="btn-arrow">→</span>
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
           </button>
         </form>
 
         <!-- PANEL 3: VERIFIKASI 6 KOTAK OTP -->
         <form id="form-otp" class="auth-form">
           <div class="otp-header">
-            <div class="otp-shield-icon">🔐</div>
+            <div class="otp-shield-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/><path d="m9 12 2 2 4-4"/></svg>
+            </div>
             <h2>Verifikasi Email</h2>
             <p>Masukkan 6 digit kode verifikasi yang dikirim ke <strong id="otp-target-email" class="gold-text">-</strong></p>
           </div>
 
-          <!-- Hanya tampil jika server belum dikonfigurasi SMTP email -->
           <div id="otp-dev-banner" class="otp-dev-banner hidden">
             <div>
               <span class="dev-tag">KODE VERIFIKASI LOKAL</span>
@@ -212,12 +229,12 @@
           </div>
 
           <div class="otp-boxes" id="otp-boxes">
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="0" autocomplete="one-time-code" />
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="1" />
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="2" />
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="3" />
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="4" />
-            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="5" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="0" autocomplete="one-time-code" aria-label="Digit 1" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="1" aria-label="Digit 2" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="2" aria-label="Digit 3" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="3" aria-label="Digit 4" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="4" aria-label="Digit 5" />
+            <input type="text" inputmode="numeric" maxlength="1" class="otp-digit" data-idx="5" aria-label="Digit 6" />
           </div>
 
           <div class="otp-meta-row">
@@ -227,7 +244,7 @@
 
           <button type="submit" class="btn btn-primary btn-glow btn-full" id="btn-verify-otp">
             <span>Verifikasi &amp; Lanjutkan</span>
-            <span class="btn-arrow">✓</span>
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </button>
 
           <button type="button" class="btn btn-outline btn-full" style="margin-top:10px" id="btn-otp-back">
@@ -264,7 +281,7 @@
               <label for="forgot-newpass">Password Baru</label>
               <input type="password" id="forgot-newpass" minlength="6" placeholder="Minimal 6 karakter" />
             </div>
-            <button type="submit" class="btn btn-primary btn-glow btn-full">✓ Simpan Password Baru</button>
+            <button type="submit" class="btn btn-primary btn-glow btn-full">Simpan Password Baru</button>
           </div>
 
           <button type="button" class="btn btn-outline btn-full" style="margin-top:10px" id="btn-forgot-back">
@@ -279,29 +296,33 @@
   <!-- APLIKASI UTAMA (DASHBOARD)                                             -->
   <!-- ====================================================================== -->
   <div id="app-shell" class="app-shell hidden">
-    <!-- Floating Glass Topbar -->
+    <!-- Floating Glass Topbar (Single-Line Crisp on Mobile & Desktop) -->
     <header class="topbar glass-panel">
       <div class="topbar-left">
         <div class="brand-badge">
           <span>30</span>
         </div>
-        <div>
+        <div class="brand-stack">
           <div class="brand-name">SUSKA <span class="gold-text">HAFIDZ</span></div>
           <div class="brand-role-tag" id="top-role-badge">MAHASISWA</div>
         </div>
       </div>
 
       <div class="topbar-right">
-        <button type="button" id="btn-open-voice-studio" class="icon-pill emerald-outline" title="Atur Suara Sapaan Masuk">
-          <span>🎙</span>
+        <button type="button" id="btn-topbar-kartu" class="icon-pill gold-outline hidden" title="Kartu Setoran PDF">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+          <span class="hide-sm">Kartu PDF</span>
+        </button>
+        <button type="button" id="btn-open-voice-studio" class="icon-pill emerald-outline" title="Rekam Suara Sapaan">
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
           <span class="hide-sm">Atur Sapaan</span>
         </button>
         <button type="button" id="btn-voice-toggle" class="icon-pill" title="Aktifkan/Matikan Suara">
-          <span id="voice-icon">🔊</span>
+          <span id="voice-icon" class="ico-wrap"></span>
           <span class="hide-sm" id="voice-label">Suara Aktif</span>
         </button>
         <button type="button" id="btn-logout" class="icon-pill danger-outline" title="Keluar">
-          <span>⎋</span>
+          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
           <span class="hide-sm">Keluar</span>
         </button>
       </div>
@@ -324,18 +345,19 @@
             <span class="svc-dot"></span>
             <span id="sidebar-voice-mode">Suara Otomatis</span>
           </div>
-          <p class="svc-desc">Sesuaikan suara sapaan sambutan saat membuka portal.</p>
+          <p class="svc-desc">Personalisasi suara sambutan setiap kali Anda masuk ke portal.</p>
           <button type="button" class="btn btn-gold-soft btn-sm btn-full" id="btn-sidebar-studio">
-            🎙 Rekam Suara Sapaan
+            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            <span>Rekam Suara</span>
           </button>
         </div>
       </aside>
 
       <!-- Main Content -->
       <main class="main-content">
-        <!-- Welcome Banner -->
+        <!-- Compact & Refined Welcome Banner (Zero Duplicate Controls) -->
         <div id="welcome-banner" class="welcome-banner glass-panel spotlight-card">
-          <div class="welcome-mesh"></div>
+          <div class="welcome-mesh" aria-hidden="true"></div>
           <div class="welcome-arch" aria-hidden="true"></div>
 
           <div class="welcome-left">
@@ -344,7 +366,7 @@
                 <span class="pulse-dot"></span>
                 <span id="welcome-subchip">Assalamu'alaikum</span>
               </div>
-              <span class="voice-mode-badge" id="welcome-voice-badge">🔊 Suara Otomatis</span>
+              <span class="voice-mode-badge" id="welcome-voice-badge">Suara Otomatis</span>
             </div>
             <h2 id="welcome-headline" class="welcome-headline">
               Halo, selamat datang di SUSKA HAFIDZ!
@@ -352,22 +374,25 @@
             <p id="welcome-subtext" class="welcome-subtext">
               Siap melanjutkan muraja'ah dan setoran Juz 30 hari ini.
             </p>
-            <div class="welcome-quick-btns">
-              <button type="button" class="btn-chip-gold" id="btn-banner-replay">▶ Putar Sapaan</button>
-              <button type="button" class="btn-chip-glass" id="btn-banner-record">🎙 Rekam Suara Sendiri</button>
-            </div>
           </div>
 
           <div class="welcome-right">
-            <div class="voice-orb-ring" id="voice-orb-box" title="Klik untuk memutar sapaan">
-              <div class="orb-ripple r1"></div>
-              <div class="orb-ripple r2"></div>
-              <div class="orb-inner">
-                <div class="eq-bars" id="welcome-eq">
-                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            <div class="voice-console" id="voice-orb-box">
+              <button type="button" class="voice-play-btn" id="btn-banner-replay" title="Putar Sapaan">
+                <span class="voice-play-icon">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                </span>
+                <div class="voice-meta-col">
+                  <span class="voice-status-txt" id="voice-status-txt">Putar Sapaan</span>
+                  <div class="eq-bars eq-mini" id="welcome-eq">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
                 </div>
-                <span class="voice-status-txt" id="voice-status-txt">Putar Sapaan</span>
-              </div>
+              </button>
+              <button type="button" class="voice-rec-mini" id="btn-banner-record" title="Rekam Suara Sendiri">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                <span>Rekam</span>
+              </button>
             </div>
           </div>
         </div>
@@ -375,7 +400,7 @@
         <!-- ===================== VIEWS: MAHASISWA ===================== -->
         <section id="view-mhs-beranda" class="view-section hidden">
           <div class="beranda-grid">
-            <!-- Flippable Mutaba'ah Card -->
+            <!-- Flippable Holographic Mutaba'ah Card -->
             <div class="flip-scene" id="mutabaah-card-scene">
               <div class="flip-card" id="mutabaah-card">
                 <!-- Front -->
@@ -383,12 +408,15 @@
                   <div class="holo-glare"></div>
                   <div class="card-pattern"></div>
                   <div class="mutabaah-top">
-                    <div>
-                      <span class="card-chip">✦ KARTU MUTABA'AH DIGITAL</span>
+                    <div class="mutabaah-id-col">
+                      <span class="card-chip">KARTU MUTABA'AH DIGITAL</span>
                       <h3 id="card-mhs-name" class="card-student-name">-</h3>
                       <p id="card-mhs-detail" class="card-student-meta">-</p>
                     </div>
-                    <div class="flip-hint-btn">↻ Balik Kartu</div>
+                    <div class="flip-hint-btn">
+                      <svg class="btn-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                      <span>Balik</span>
+                    </div>
                   </div>
 
                   <div class="mutabaah-center">
@@ -432,18 +460,21 @@
                   <div class="card-pattern"></div>
                   <div class="mutabaah-top">
                     <div>
-                      <span class="card-chip">🏆 LENCANA &amp; CAPAIAN</span>
+                      <span class="card-chip">LENCANA &amp; CAPAIAN</span>
                       <h3 class="card-student-name">Rekam Jejak Hafidz</h3>
                     </div>
-                    <div class="flip-hint-btn">↻ Depan</div>
+                    <div class="flip-hint-btn">
+                      <svg class="btn-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                      <span>Depan</span>
+                    </div>
                   </div>
                   <div class="back-stats">
                     <div class="back-pill">
-                      <span>⭐ Poin Total</span>
-                      <strong id="mhs-poin-total">0</strong>
+                      <span>Poin Total</span>
+                      <strong id="mhs-poin-total" class="gold-text">0</strong>
                     </div>
                     <div class="back-pill">
-                      <span>🔥 Streak</span>
+                      <span>Streak Aktif</span>
                       <strong id="mhs-streak">0 Hari</strong>
                     </div>
                   </div>
@@ -455,23 +486,32 @@
             <!-- Quick Actions Panel -->
             <div class="quick-panel glass-panel spotlight-card">
               <div class="qp-head">
-                <span class="card-chip" style="margin-bottom:4px">MENU CEPAT</span>
+                <span class="card-chip" style="margin-bottom:6px">AKSI CEPAT</span>
                 <h3>Mulai Sesi Hafalan</h3>
-                <p class="muted-text">Ajukan setoran baru atau muraja'ah lewat Mushaf Digital Juz 30.</p>
+                <p class="muted-text">Ajukan setoran, cetak kartu kontrol PDF, atau muraja'ah digital.</p>
               </div>
               <div class="quick-actions-stack">
                 <button type="button" class="btn btn-primary btn-glow btn-full" id="btn-open-setoran">
-                  <span>✦ Ajukan Setoran Baru</span>
+                  <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                  <span>Ajukan Setoran Baru</span>
                 </button>
-                <button type="button" class="btn btn-outline btn-full" id="btn-goto-surah">
-                  <span>📖 Peta 37 Surah &amp; Audio</span>
+                <button type="button" class="btn btn-gold btn-glow btn-full" id="btn-open-kartu-1">
+                  <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                  <span>Kartu Setoran (PDF)</span>
                 </button>
-                <button type="button" class="btn btn-gold-soft btn-full" id="btn-quick-mushaf-78">
-                  <span>🎧 Muraja'ah An-Naba' (78)</span>
-                </button>
+                <div class="quick-two-col">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-goto-surah">
+                    <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    <span>37 Surah</span>
+                  </button>
+                  <button type="button" class="btn btn-gold-soft btn-sm" id="btn-quick-mushaf-78">
+                    <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    <span>An-Naba'</span>
+                  </button>
+                </div>
               </div>
               <div class="mini-tip">
-                Ketuk kartu mutaba'ah di samping untuk melihat rincian poin, streak, dan lencana capaian Anda.
+                Ketuk kartu mutaba'ah untuk membalik dan melihat lencana capaian Anda.
               </div>
             </div>
           </div>
@@ -493,18 +533,25 @@
             <div class="panel-header wrap">
               <div>
                 <h3>Daftar 37 Surah Juz 30</h3>
-                <p class="muted-text">An-Naba' (78) sampai An-Nas (114) — Klik Mushaf untuk membaca dan memutar murattal.</p>
+                <p class="muted-text">An-Naba' (78) hingga An-Nas (114) — Baca mushaf &amp; putar murattal.</p>
               </div>
-              <div class="search-wrap">
-                <input type="text" id="surah-search" placeholder="🔍 Cari surah (Naba, Duha, Nas)..." />
+              <div class="header-actions-row">
+                <div class="search-wrap">
+                  <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                  <input type="text" id="surah-search" placeholder="Cari surah (Naba, Duha, Nas)..." />
+                </div>
+                <button type="button" class="btn btn-gold-soft btn-sm hidden" id="btn-open-kartu-2">
+                  <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                  <span>Kartu PDF</span>
+                </button>
               </div>
             </div>
 
             <div class="filter-pills" id="surah-filter-pills">
               <button type="button" class="filter-pill active" data-filter="all">Semua (37)</button>
-              <button type="button" class="filter-pill" data-filter="lulus">✓ Sudah Lulus</button>
-              <button type="button" class="filter-pill" data-filter="menunggu">⏳ Menunggu</button>
-              <button type="button" class="filter-pill" data-filter="belum">○ Belum Setor</button>
+              <button type="button" class="filter-pill" data-filter="lulus">Lulus</button>
+              <button type="button" class="filter-pill" data-filter="menunggu">Menunggu</button>
+              <button type="button" class="filter-pill" data-filter="belum">Belum Setor</button>
             </div>
 
             <div id="surah-grid" class="surah-grid"></div>
@@ -518,9 +565,15 @@
                 <h3>Riwayat &amp; Tiket Setoran</h3>
                 <p class="muted-text">Detail nilai tajwid, kelancaran, makhraj, dan evaluasi Musyrif.</p>
               </div>
-              <button type="button" class="btn btn-primary btn-glow" id="btn-open-setoran-2">
-                + Ajukan Setoran
-              </button>
+              <div class="header-actions-row">
+                <button type="button" class="btn btn-gold-soft btn-sm" id="btn-open-kartu-3">
+                  <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                  <span>Unduh Kartu PDF</span>
+                </button>
+                <button type="button" class="btn btn-primary btn-glow btn-sm" id="btn-open-setoran-2">
+                  + Ajukan Setoran
+                </button>
+              </div>
             </div>
             <div id="mhs-all-setoran" class="cards-stack"></div>
           </div>
@@ -541,19 +594,34 @@
 
         <!-- ===================== VIEWS: MUSYRIF ===================== -->
         <section id="view-msr-antrean" class="view-section hidden">
-          <div class="kpi-grid">
+          <div class="kpi-grid kpi-grid-3">
             <div class="kpi-card glass-panel spotlight-card tilt-card accent-amber">
-              <div class="kpi-top-row"><span class="kpi-icon">⏳</span><span class="kpi-tag">ANTREAN</span></div>
+              <div class="kpi-top-row">
+                <span class="kpi-ico-box amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </span>
+                <span class="kpi-tag">ANTREAN</span>
+              </div>
               <div class="kpi-val" id="msr-stat-menunggu">0</div>
               <div class="kpi-lbl">Menunggu Dinilai</div>
             </div>
             <div class="kpi-card glass-panel spotlight-card tilt-card accent-gold">
-              <div class="kpi-top-row"><span class="kpi-icon">🏆</span><span class="kpi-tag">LULUS</span></div>
+              <div class="kpi-top-row">
+                <span class="kpi-ico-box gold">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+                <span class="kpi-tag">LULUS</span>
+              </div>
               <div class="kpi-val gold-text" id="msr-stat-lulus">0</div>
               <div class="kpi-lbl">Dinyatakan Lulus</div>
             </div>
             <div class="kpi-card glass-panel spotlight-card tilt-card accent-rose">
-              <div class="kpi-top-row"><span class="kpi-icon">📝</span><span class="kpi-tag">REVISI</span></div>
+              <div class="kpi-top-row">
+                <span class="kpi-ico-box rose">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                </span>
+                <span class="kpi-tag">REVISI</span>
+              </div>
               <div class="kpi-val" id="msr-stat-revisi">0</div>
               <div class="kpi-lbl">Perlu Mengulang</div>
             </div>
@@ -563,7 +631,7 @@
             <div class="panel-header wrap">
               <div>
                 <h3>Antrean Setoran Mahasiswa</h3>
-                <p class="muted-text">Klik <strong>Simak &amp; Nilai</strong> untuk membuka ayat surah sekaligus memberi nilai.</p>
+                <p class="muted-text">Klik <strong>Simak &amp; Nilai</strong> untuk membuka ayat surah sekaligus memberi penilaian.</p>
               </div>
               <div class="filter-pills" id="msr-filter-pills">
                 <button type="button" class="filter-pill active" data-msr-status="all">Semua</button>
@@ -580,22 +648,42 @@
         <section id="view-adm-overview" class="view-section hidden">
           <div class="kpi-grid kpi-grid-4">
             <div class="kpi-card glass-panel spotlight-card tilt-card accent-emerald">
-              <div class="kpi-top-row"><span class="kpi-icon">🎓</span><span class="kpi-tag">MAHASISWA</span></div>
+              <div class="kpi-top-row">
+                <span class="kpi-ico-box emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </span>
+                <span class="kpi-tag">MAHASISWA</span>
+              </div>
               <div class="kpi-val" id="adm-stat-mhs">0</div>
               <div class="kpi-lbl">Total Mahasiswa</div>
             </div>
             <div class="kpi-card glass-panel spotlight-card tilt-card accent-sky">
-              <div class="kpi-top-row"><span class="kpi-icon">📖</span><span class="kpi-tag">PEMBIMBING</span></div>
+              <div class="kpi-top-row">
+                <span class="kpi-ico-box sky">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                </span>
+                <span class="kpi-tag">PEMBIMBING</span>
+              </div>
               <div class="kpi-val" id="adm-stat-msr">0</div>
               <div class="kpi-lbl">Total Musyrif</div>
             </div>
             <div class="kpi-card glass-panel spotlight-card tilt-card accent-gold">
-              <div class="kpi-top-row"><span class="kpi-icon">✓</span><span class="kpi-tag">CAPAIAN</span></div>
+              <div class="kpi-top-row">
+                <span class="kpi-ico-box gold">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                </span>
+                <span class="kpi-tag">CAPAIAN</span>
+              </div>
               <div class="kpi-val gold-text" id="adm-stat-lulus">0</div>
               <div class="kpi-lbl">Setoran Lulus</div>
             </div>
             <div class="kpi-card glass-panel spotlight-card tilt-card accent-amber">
-              <div class="kpi-top-row"><span class="kpi-icon">⭐</span><span class="kpi-tag">KUALITAS</span></div>
+              <div class="kpi-top-row">
+                <span class="kpi-ico-box amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                </span>
+                <span class="kpi-tag">KUALITAS</span>
+              </div>
               <div class="kpi-val" id="adm-stat-avg">0</div>
               <div class="kpi-lbl">Rata-rata Nilai</div>
             </div>
@@ -604,8 +692,8 @@
           <div class="section-panel glass-panel">
             <div class="panel-header">
               <div>
-                <h3>Statistik Hafalan per Fakultas UIN Suska Riau</h3>
-                <p class="muted-text">Distribusi mahasiswa aktif dan setoran lulus dari 8 fakultas.</p>
+                <h3>Statistik Hafalan per Fakultas</h3>
+                <p class="muted-text">Distribusi mahasiswa aktif dan setoran lulus dari 8 fakultas UIN Suska Riau.</p>
               </div>
             </div>
             <div id="adm-fakultas-bars" class="fakultas-bars"></div>
@@ -619,7 +707,7 @@
                 <h3>Manajemen Pengguna</h3>
                 <p class="muted-text">Kelola akun mahasiswa, musyrif, dan administrator.</p>
               </div>
-              <button type="button" class="btn btn-gold btn-glow" id="btn-open-add-user">
+              <button type="button" class="btn btn-gold btn-glow btn-sm" id="btn-open-add-user">
                 + Tambah Akun Baru
               </button>
             </div>
@@ -638,9 +726,12 @@
             <div class="panel-header">
               <div>
                 <h3>Riwayat Aktivitas Sistem</h3>
-                <p class="muted-text">Rekaman masuk, pendaftaran, pengajuan setoran, dan penilaian terbaru.</p>
+                <p class="muted-text">Rekaman masuk, pendaftaran, setoran, dan penilaian terbaru.</p>
               </div>
-              <button type="button" class="btn btn-outline" id="btn-refresh-logs">↻ Muat Ulang</button>
+              <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-logs">
+                <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                <span>Muat Ulang</span>
+              </button>
             </div>
             <div id="adm-logs-list" class="logs-timeline"></div>
           </div>
@@ -649,7 +740,7 @@
     </div>
 
     <!-- Mobile Floating Bottom Dock -->
-    <nav id="mobile-nav" class="mobile-nav glass-panel"></nav>
+    <nav id="mobile-nav" class="mobile-nav glass-panel" aria-label="Navigasi Utama"></nav>
   </div>
 
   <!-- ====================================================================== -->
@@ -659,11 +750,11 @@
     <div class="modal-card modal-lg glass-panel">
       <div class="modal-header">
         <div>
-          <span class="card-chip">🎙 SAPAAN MASUK</span>
+          <span class="card-chip">STUDIO SAPAAN MASUK</span>
           <h3 class="modal-title">Rekam Suara Sapaan Anda</h3>
-          <p class="muted-text">Suara yang direkam akan tersimpan otomatis di akun Anda dan diputar setiap kali masuk ke dashboard.</p>
+          <p class="muted-text">Suara yang direkam akan tersimpan di akun Anda dan diputar saat masuk ke dashboard.</p>
         </div>
-        <button type="button" class="modal-close" data-close="modal-voice-studio">✕</button>
+        <button type="button" class="modal-close" data-close="modal-voice-studio" aria-label="Tutup">✕</button>
       </div>
 
       <div class="studio-script-box">
@@ -680,10 +771,10 @@
       </div>
 
       <div class="studio-controls">
-        <button type="button" class="btn btn-primary btn-glow" id="btn-rec-start">🎙 Mulai Rekam</button>
-        <button type="button" class="btn btn-danger-soft hidden" id="btn-rec-stop">⏹ Hentikan Rekam</button>
-        <button type="button" class="btn btn-outline hidden" id="btn-rec-preview">▶ Putar Pratinjau</button>
-        <button type="button" class="btn btn-gold btn-glow hidden" id="btn-rec-save">✓ Simpan Sapaan</button>
+        <button type="button" class="btn btn-primary btn-glow" id="btn-rec-start">Mulai Rekam</button>
+        <button type="button" class="btn btn-danger-soft hidden" id="btn-rec-stop">Hentikan Rekam</button>
+        <button type="button" class="btn btn-outline hidden" id="btn-rec-preview">Putar Pratinjau</button>
+        <button type="button" class="btn btn-gold btn-glow hidden" id="btn-rec-save">Simpan Sapaan</button>
       </div>
 
       <div class="studio-footer">
@@ -691,7 +782,7 @@
           <span>Mode Aktif:</span>
           <strong id="studio-current-mode" class="gold-text">Suara Otomatis</strong>
         </div>
-        <button type="button" class="btn btn-danger-soft btn-sm hidden" id="btn-rec-delete">🗑 Hapus &amp; Kembali ke Otomatis</button>
+        <button type="button" class="btn btn-danger-soft btn-sm hidden" id="btn-rec-delete">Hapus &amp; Kembali ke Otomatis</button>
       </div>
     </div>
   </div>
@@ -707,19 +798,19 @@
           <h3 id="mushaf-title" class="modal-title">Memuat Surah...</h3>
           <p id="mushaf-subtitle" class="muted-text">-</p>
         </div>
-        <button type="button" class="modal-close" data-close="modal-mushaf">✕</button>
+        <button type="button" class="modal-close" data-close="modal-mushaf" aria-label="Tutup">✕</button>
       </div>
 
       <div class="mushaf-toolbar">
-        <button type="button" class="btn btn-primary btn-sm" id="btn-play-all-ayat">▶ Putar Murattal Semua</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-blur">👁 Mode Uji Hafalan</button>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-trans">🌐 Latin &amp; Arti</button>
+        <button type="button" class="btn btn-primary btn-sm" id="btn-play-all-ayat">▶ Putar Semua</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-blur">Uji Hafalan</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-trans">Latin &amp; Arti</button>
         <div class="font-size-pill">
           <span>Arab:</span>
           <button type="button" id="btn-arab-dec">A-</button>
           <button type="button" id="btn-arab-inc">A+</button>
         </div>
-        <button type="button" class="btn btn-gold-soft btn-sm" id="btn-setor-from-mushaf">✦ Setor Surah Ini</button>
+        <button type="button" class="btn btn-gold-soft btn-sm" id="btn-setor-from-mushaf">Setor Surah Ini</button>
       </div>
 
       <div id="mushaf-bismillah" class="bismillah-banner">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
@@ -737,7 +828,7 @@
           <span class="card-chip">TIKET SETORAN BARU</span>
           <h3 class="modal-title">Ajukan Setoran Hafalan</h3>
         </div>
-        <button type="button" class="modal-close" data-close="modal-setoran">✕</button>
+        <button type="button" class="modal-close" data-close="modal-setoran" aria-label="Tutup">✕</button>
       </div>
       <form id="form-setoran" class="modal-form">
         <div class="input-group">
@@ -758,8 +849,8 @@
           <div class="input-group">
             <label for="setor-metode">Metode Setoran</label>
             <select id="setor-metode">
-              <option value="tatap_muka">🏫 Tatap Muka (Kampus)</option>
-              <option value="audio_online">🎧 Sesi Online / Tasmi'</option>
+              <option value="tatap_muka">Tatap Muka (Kampus)</option>
+              <option value="audio_online">Sesi Online / Tasmi'</option>
             </select>
           </div>
           <div class="input-group">
@@ -771,7 +862,7 @@
           <label for="setor-catatan">Catatan Tambahan (Opsional)</label>
           <input type="text" id="setor-catatan" placeholder="Contoh: Siap setor habis Ashar di Masjid Al-Jami'ah" />
         </div>
-        <button type="submit" class="btn btn-primary btn-glow btn-full">✦ Kirim Tiket Setoran</button>
+        <button type="submit" class="btn btn-primary btn-glow btn-full">Kirim Tiket Setoran</button>
       </form>
     </div>
   </div>
@@ -787,7 +878,7 @@
           <h3 id="nilai-title" class="modal-title">Nilai Setoran Mahasiswa</h3>
           <p id="nilai-subtitle" class="muted-text">-</p>
         </div>
-        <button type="button" class="modal-close" data-close="modal-nilai">✕</button>
+        <button type="button" class="modal-close" data-close="modal-nilai" aria-label="Tutup">✕</button>
       </div>
 
       <div class="nilai-preview-bar">
@@ -796,7 +887,7 @@
           <div class="nilai-big" id="preview-nilai-akhir">92.0</div>
         </div>
         <div class="predikat-pill" id="preview-predikat">Mumtaz</div>
-        <button type="button" class="btn btn-outline btn-sm" id="btn-intip-ayat">📖 Lihat Ayat Surah</button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-intip-ayat">Lihat Ayat</button>
       </div>
 
       <form id="form-nilai" class="modal-form">
@@ -816,15 +907,15 @@
         <div class="input-group">
           <label for="nilai-status">Keputusan Setoran</label>
           <select id="nilai-status">
-            <option value="lulus">✓ LULUS</option>
-            <option value="revisi">↺ REVISI (Perlu Mengulang)</option>
+            <option value="lulus">LULUS</option>
+            <option value="revisi">REVISI (Perlu Mengulang)</option>
           </select>
         </div>
         <div class="input-group">
           <label for="nilai-catatan">Catatan Tajwid / Evaluasi</label>
           <textarea id="nilai-catatan" rows="3" placeholder="Contoh: Bacaan sangat lancar, perhatikan mad thabi'i di ayat 4."></textarea>
         </div>
-        <button type="submit" class="btn btn-gold btn-glow btn-full">✓ Simpan Penilaian</button>
+        <button type="submit" class="btn btn-gold btn-glow btn-full">Simpan Penilaian</button>
       </form>
     </div>
   </div>
@@ -839,16 +930,16 @@
           <span class="card-chip">MANAJEMEN AKUN</span>
           <h3 class="modal-title">Tambah Akun Baru</h3>
         </div>
-        <button type="button" class="modal-close" data-close="modal-add-user">✕</button>
+        <button type="button" class="modal-close" data-close="modal-add-user" aria-label="Tutup">✕</button>
       </div>
       <form id="form-add-user" class="modal-form">
         <div class="form-grid-2">
           <div class="input-group">
             <label for="adm-u-role">Peran</label>
             <select id="adm-u-role">
-              <option value="musyrif">📖 Musyrif / Dosen</option>
-              <option value="admin">🛡 Admin</option>
-              <option value="mahasiswa">🎓 Mahasiswa</option>
+              <option value="musyrif">Musyrif / Dosen</option>
+              <option value="admin">Admin</option>
+              <option value="mahasiswa">Mahasiswa</option>
             </select>
           </div>
           <div class="input-group">
@@ -878,10 +969,44 @@
           <label for="adm-u-pass">Password Awal</label>
           <input type="password" id="adm-u-pass" placeholder="Minimal 6 karakter" minlength="6" required />
         </div>
-        <button type="submit" class="btn btn-primary btn-glow btn-full">+ Buat Akun</button>
+        <button type="submit" class="btn btn-primary btn-glow btn-full">Buat Akun</button>
       </form>
     </div>
   </div>
+
+  <!-- ====================================================================== -->
+  <!-- MODAL 5: KARTU KONTROL SETORAN JUZ 30 (KRS STYLE + DOWNLOAD PDF)       -->
+  <!-- ====================================================================== -->
+  <div id="modal-kartu" class="modal-backdrop hidden">
+    <div class="modal-card modal-xl glass-panel kartu-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="card-chip">PASPOR &amp; KARTU KONTROL JUZ 30</span>
+          <h3 class="modal-title">Kartu Setoran Hafalan</h3>
+          <p class="muted-text">Pratinjau resmi 37 surah (An-Naba' s.d. An-Nas). Nama file PDF otomatis: <strong id="kartu-filename-label" class="gold-text">-</strong></p>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-kartu" aria-label="Tutup">✕</button>
+      </div>
+
+      <div class="kartu-action-bar">
+        <button type="button" class="btn btn-gold btn-glow" id="btn-download-kartu-pdf">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          <span id="btn-download-kartu-txt">Unduh Kartu PDF</span>
+        </button>
+        <button type="button" class="btn btn-outline" id="btn-print-kartu">
+          <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          <span>Cetak Langsung</span>
+        </button>
+      </div>
+
+      <div class="kartu-preview-viewport">
+        <div id="kartu-preview-host" class="kartu-preview-host"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Offscreen Fixed A4 Render Sandbox (Guaranteed Crisp Export on Mobile & Desktop) -->
+  <div id="pdf-render-sandbox" class="pdf-render-sandbox" aria-hidden="true"></div>
 
   <audio id="quran-audio" preload="none"></audio>
   <audio id="welcome-audio-player" preload="auto"></audio>
