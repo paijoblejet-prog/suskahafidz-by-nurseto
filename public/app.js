@@ -27,6 +27,7 @@ const STATE = {
   playingAyatIndex: -1,
   autoPlaySequence: false,
   activeView: null,
+  kartuZoomed: false,
 
   // OTP state
   pendingRegForm: null,
@@ -793,6 +794,25 @@ function logout(notify = true) {
   if (notify) showToast("Anda telah keluar dari akun.");
 }
 
+const VIEW_TITLES = {
+  "view-mhs-beranda": "Beranda Mahasiswa",
+  "view-mhs-surah": "Peta 37 Surah Juz 30",
+  "view-mhs-setoran": "Riwayat & Tiket Setoran",
+  "view-mhs-peringkat": "Papan Peringkat Hafidz",
+  "view-msr-antrean": "Antrean Penilaian Setoran",
+  "view-adm-overview": "Statistik & Ringkasan Kampus",
+  "view-adm-users": "Manajemen Pengguna",
+  "view-adm-logs": "Riwayat Aktivitas Sistem",
+};
+
+function getTimeGreetingID() {
+  const h = new Date().getHours();
+  if (h >= 4 && h < 11) return "Selamat Pagi";
+  if (h >= 11 && h < 15) return "Selamat Siang";
+  if (h >= 15 && h < 18) return "Selamat Sore";
+  return "Selamat Malam";
+}
+
 function renderHeaderAndSidebar() {
   const u = STATE.user;
   const roleLabel = u.role === "admin" ? "ADMIN SISTEM" : u.role === "musyrif" ? "MUSYRIF / DOSEN" : "MAHASISWA";
@@ -805,13 +825,17 @@ function renderHeaderAndSidebar() {
   $("#btn-topbar-kartu")?.classList.toggle("hidden", !isMhs);
   $("#btn-open-kartu-2")?.classList.toggle("hidden", !isMhs);
 
+  const dateChip = $("#topbar-date-chip");
+  if (dateChip) {
+    dateChip.textContent = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "short", year: "numeric" });
+  }
   const initials = u.nama_lengkap.split(" ").filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join("");
   $("#side-avatar").textContent = initials || "SH";
 }
 
 function updateWelcomeBanner() {
   const u = STATE.user;
-  animateTypewriter($("#welcome-headline"), `Halo ${u.nama_lengkap}, selamat datang di SUSKA HAFIDZ!`);
+  animateTypewriter($("#welcome-headline"), `${getTimeGreetingID()}, ${u.nama_lengkap}!`);
   if (u.role === "mahasiswa") {
     const p = STATE.progres || {};
     $("#welcome-subchip").textContent = `Portal Mahasiswa • ${u.prodi || "UIN Suska Riau"}`;
@@ -862,6 +886,8 @@ async function switchView(viewId) {
   const target = $(`#${viewId}`);
   if (target) target.classList.remove("hidden");
   $$("[data-view]").forEach((b) => b.classList.toggle("active", b.dataset.view === viewId));
+  const titleEl = $("#topbar-page-title");
+  if (titleEl) titleEl.textContent = VIEW_TITLES[viewId] || "SUSKA HAFIDZ";
 
   if (viewId === "view-mhs-beranda") await renderMhsBeranda();
   if (viewId === "view-mhs-surah") await loadAndRenderSurah();
@@ -1090,8 +1116,36 @@ function getKartuPdfFilename() {
   return `${safeName}.pdf`;
 }
 
+function buildVerificationMatrixSvg(seedStr) {
+  let hash = 2166136261;
+  for (let i = 0; i < seedStr.length; i++) {
+    hash ^= seedStr.charCodeAt(i);
+    hash = Math.imul(hash, 16777619);
+  }
+  const cells = [];
+  const size = 9;
+  for (let r = 0; r < size; r++) {
+    for (let c = 0; c < size; c++) {
+      const isFinder =
+        (r < 3 && c < 3) || (r < 3 && c >= size - 3) || (r >= size - 3 && c < 3);
+      let filled = false;
+      if (isFinder) {
+        const lr = r < 3 ? r : r - (size - 3);
+        const lc = c < 3 ? c : c - (size - 3);
+        filled = lr === 0 || lr === 2 || lc === 0 || lc === 2 || (lr === 1 && lc === 1);
+      } else {
+        const bit = ((hash >>> ((r * 5 + c * 3) % 28)) ^ (r * 7 + c * 11)) & 1;
+        filled = bit === 1;
+      }
+      if (filled) {
+        cells.push(`<rect x="${c * 4 + 2}" y="${r * 4 + 2}" width="3.4" height="3.4" rx="0.6" fill="#064e3b"/>`);
+      }
+    }
+  }
+  return `<svg class="ks-qr-svg" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">${cells.join("")}</svg>`;
+}
+
 function buildKartuSheetHtml(user, progres, surahList, setoranList) {
-  // Peta setoran terbaik/terbaru per nomor_surah untuk info tanggal & musyrif
   const setoranBySurah = new Map();
   for (const st of setoranList || []) {
     const no = Number(st.nomor_surah);
@@ -1111,8 +1165,8 @@ function buildKartuSheetHtml(user, progres, surahList, setoranList) {
     "Musyrif Pembimbing Tahfidz";
 
   const sorted = [...(surahList || [])].sort((a, b) => a.nomor_surah - b.nomor_surah);
-  const leftList = sorted.slice(0, 19);   // 78 An-Naba' s.d. 96 Al-'Alaq (19 surah)
-  const rightList = sorted.slice(19, 37); // 97 Al-Qadr s.d. 114 An-Nas (18 surah)
+  const leftList = sorted.slice(0, 19);
+  const rightList = sorted.slice(19, 37);
 
   const totalLulus = Number(progres?.total_surah_lulus || sorted.filter((s) => s.status_saya === "lulus").length);
   const totalAyat = Number(progres?.total_ayat_lulus || 0);
@@ -1120,6 +1174,10 @@ function buildKartuSheetHtml(user, progres, surahList, setoranList) {
   const avgNilai = Number(progres?.rata_rata_nilai || 0).toFixed(1);
   const isKhatam = totalLulus >= 37;
   const cardCode = `SHF-${new Date().getFullYear()}-${String(user?.nim_nip || "000").slice(-6).toUpperCase()}`;
+
+  const ringCirc = 150.8;
+  const ringOffset = (ringCirc - (ringCirc * persen) / 100).toFixed(1);
+  const qrSvg = buildVerificationMatrixSvg(`${cardCode}-${user?.nim_nip || ""}-${totalLulus}`);
 
   const renderSurahRow = (s) => {
     const st = s.status_saya;
@@ -1132,7 +1190,7 @@ function buildKartuSheetHtml(user, progres, surahList, setoranList) {
       rowCls = "is-lulus";
       const nilaiTxt = s.nilai_terbaik ? `${Number(s.nilai_terbaik).toFixed(0)}` : "Lulus";
       const predTxt = s.predikat_terbaik || (tgl ? tgl : "Tuntas");
-      statusHtml = `<span class="ks-stamp-lulus"><b>✓ LULUS • ${escapeHtml(nilaiTxt)}</b><span>${escapeHtml(predTxt)}${tgl ? " · " + escapeHtml(tgl) : ""}</span></span>`;
+      statusHtml = `<span class="ks-stamp-lulus"><b>✓ LULUS · ${escapeHtml(nilaiTxt)}</b><span>${escapeHtml(predTxt)}${tgl ? " · " + escapeHtml(tgl) : ""}</span></span>`;
     } else if (st === "menunggu") {
       rowCls = "is-menunggu";
       statusHtml = `<span class="ks-pill-wait">⏳ Antrean</span>`;
@@ -1154,6 +1212,11 @@ function buildKartuSheetHtml(user, progres, surahList, setoranList) {
 
   return `
   <div class="kartu-sheet" id="kartu-sheet-node">
+    <span class="ks-corner tl"></span>
+    <span class="ks-corner tr"></span>
+    <span class="ks-corner bl"></span>
+    <span class="ks-corner br"></span>
+
     <div class="ks-header">
       <div class="ks-crest">
         <strong>30</strong>
@@ -1164,9 +1227,15 @@ function buildKartuSheetHtml(user, progres, surahList, setoranList) {
         <div class="ks-kop-univ">UIN SULTAN SYARIF KASIM RIAU</div>
         <div class="ks-kop-doc">KARTU KONTROL SETORAN HAFALAN JUZ 30 • SUSKA HAFIDZ</div>
       </div>
-      <div class="ks-progress-badge">
-        <strong>${totalLulus}/37</strong>
-        <span>${isKhatam ? "KHATAM ★" : `${persen}% Lulus`}</span>
+      <div class="ks-ring-box">
+        <svg viewBox="0 0 60 60">
+          <circle cx="30" cy="30" r="24" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="5" />
+          <circle cx="30" cy="30" r="24" fill="none" stroke="#f4c95d" stroke-width="5" stroke-linecap="round" stroke-dasharray="${ringCirc}" stroke-dashoffset="${ringOffset}" />
+        </svg>
+        <div class="ks-ring-txt">
+          <b>${totalLulus}/37</b>
+          <span>${isKhatam ? "KHATAM" : `${Math.round(persen)}%`}</span>
+        </div>
       </div>
     </div>
 
@@ -1177,7 +1246,7 @@ function buildKartuSheetHtml(user, progres, surahList, setoranList) {
         <div class="ks-bio-row"><span class="ks-bio-lbl">Fakultas</span><span class="ks-bio-val">: ${escapeHtml(user?.nama_fakultas || user?.kode_fakultas || "UIN Suska Riau")}</span></div>
         <div class="ks-bio-row"><span class="ks-bio-lbl">Angkatan</span><span class="ks-bio-val">: ${escapeHtml(user?.angkatan || "-")}</span></div>
         <div class="ks-bio-row"><span class="ks-bio-lbl">Program Studi</span><span class="ks-bio-val">: ${escapeHtml(user?.prodi || "-")}</span></div>
-        <div class="ks-bio-row"><span class="ks-bio-lbl">Rata-rata / Status</span><span class="ks-bio-val">: ${avgNilai} • ${isKhatam ? "KHATAM JUZ 30" : "Aktif Setoran"}</span></div>
+        <div class="ks-bio-row"><span class="ks-bio-lbl">Rata-rata / Status</span><span class="ks-bio-val">: ${avgNilai} • ${isKhatam ? "KHATAM JUZ 30 ★" : "Aktif Setoran"}</span></div>
       </div>
       <div class="ks-bar-wrap">
         <div class="ks-bar-track"><div class="ks-bar-fill" style="width:${Math.max(persen, totalLulus > 0 ? 3 : 0)}%"></div></div>
@@ -1206,22 +1275,25 @@ function buildKartuSheetHtml(user, progres, surahList, setoranList) {
         ${rightList.map(renderSurahRow).join("")}
         <div class="ks-summary-slot ${isKhatam ? "khatam" : ""}">
           <b>${isKhatam ? "★ STATUS: KHATAM JUZ 30" : "TARGET CAPAIAN JUZ 30"}</b>
-          <span>${isKhatam ? "Selesai 37/37 Surah" : `Sisa ${Math.max(0, 37 - totalLulus)} Surah Lagi`}</span>
+          <span>${isKhatam ? "Tuntas 37/37 Surah" : `Sisa ${Math.max(0, 37 - totalLulus)} Surah Lagi`}</span>
         </div>
       </div>
     </div>
 
     <div class="ks-footer">
       <div class="ks-verify-box">
-        <div class="ks-verify-code">ID KARTU: ${escapeHtml(cardCode)}</div>
-        <div class="ks-legend">
-          <span>✓ Lulus Disetor</span>
-          <span>⏳ Antrean</span>
-          <span>↺ Revisi</span>
-          <span>☐ Belum</span>
-        </div>
-        <div class="ks-verify-note">
-          Dicetak otomatis melalui Portal Digital <strong>SUSKA HAFIDZ</strong> pada ${escapeHtml(formatFullDateTodayID())}. Sah sebagai kartu kontrol mutaba'ah hafalan Juz 'Amma.
+        ${qrSvg}
+        <div>
+          <div class="ks-verify-code">ID: ${escapeHtml(cardCode)}</div>
+          <div class="ks-legend">
+            <span>✓ Lulus</span>
+            <span>⏳ Antrean</span>
+            <span>↺ Revisi</span>
+            <span>☐ Belum</span>
+          </div>
+          <div class="ks-verify-note">
+            Terverifikasi digital di Portal <strong>SUSKA HAFIDZ</strong> (${escapeHtml(formatFullDateTodayID())}).
+          </div>
         </div>
       </div>
 
@@ -1232,7 +1304,13 @@ function buildKartuSheetHtml(user, progres, surahList, setoranList) {
       </div>
 
       <div class="ks-sign-col">
-        <div class="ks-official-seal">SUSKA<br/>HAFIDZ<br/>UIN SUSKA</div>
+        <svg class="ks-official-seal" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="40" r="36" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="3 2"/>
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#059669" stroke-width="1.3"/>
+          <text x="40" y="34" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8.5" font-weight="900" fill="#059669">SUSKA</text>
+          <text x="40" y="44" text-anchor="middle" font-family="Outfit,sans-serif" font-size="8.5" font-weight="900" fill="#059669">HAFIDZ</text>
+          <text x="40" y="53" text-anchor="middle" font-family="Outfit,sans-serif" font-size="5.5" font-weight="800" fill="#047857">UIN SUSKA RIAU</text>
+        </svg>
         <div class="ks-sign-role">Pekanbaru, ${escapeHtml(formatFullDateTodayID())}<br />Musyrif / Pembimbing Tahfidz,</div>
         <div class="ks-sign-name">${escapeHtml(latestMusyrif)}</div>
         <div class="ks-sign-id">Pusat Tahfidz UIN Suska Riau</div>
@@ -1244,19 +1322,31 @@ function buildKartuSheetHtml(user, progres, surahList, setoranList) {
 function scaleKartuPreview() {
   const modal = $("#modal-kartu");
   if (!modal || modal.classList.contains("hidden")) return;
-  const viewport = $(".kartu-preview-viewport");
+  const viewport = $("#kartu-preview-viewport") || $(".kartu-preview-viewport");
+  const frame = $("#kartu-preview-frame");
   const host = $("#kartu-preview-host");
-  if (!viewport || !host) return;
+  if (!viewport || !frame || !host) return;
 
-  const availW = Math.max(260, viewport.clientWidth - 28);
-  const scale = Math.min(1, availW / 794);
+  const pad = window.innerWidth <= 640 ? 20 : 28;
+  const availW = Math.max(240, viewport.clientWidth - pad);
+  const fitScale = Math.min(1, availW / 794);
+  const scale = STATE.kartuZoomed ? Math.max(fitScale, window.innerWidth <= 640 ? 0.78 : 1) : fitScale;
+
+  viewport.classList.toggle("zoomed", STATE.kartuZoomed && scale > fitScale);
+  const zoomTxt = $("#btn-kartu-zoom-txt");
+  if (zoomTxt) zoomTxt.textContent = STATE.kartuZoomed ? "Pas Layar" : "Perbesar";
+
+  const sheet = host.querySelector(".kartu-sheet");
+  const naturalH = sheet ? Math.max(1123, sheet.offsetHeight) : 1123;
+
+  host.style.width = "794px";
   host.style.transform = `scale(${scale})`;
-  const naturalH = host.scrollHeight || 1123;
-  host.style.height = `${Math.round(naturalH * scale)}px`;
-  host.style.width = `${Math.round(794 * scale)}px`;
+  frame.style.width = `${Math.round(794 * scale)}px`;
+  frame.style.height = `${Math.round(naturalH * scale)}px`;
 }
 
 async function openKartuSetoranModal() {
+  STATE.kartuZoomed = false;
   openModal("modal-kartu");
   const fileName = getKartuPdfFilename();
   $("#kartu-filename-label").textContent = fileName;
@@ -1283,7 +1373,13 @@ async function openKartuSetoranModal() {
     $("#kartu-filename-label").textContent = freshFileName;
     $("#btn-download-kartu-txt").textContent = `Unduh ${freshFileName}`;
 
-    requestAnimationFrame(() => scaleKartuPreview());
+    requestAnimationFrame(() => {
+      scaleKartuPreview();
+      setTimeout(scaleKartuPreview, 160);
+    });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => scaleKartuPreview());
+    }
   } catch (err) {
     $("#kartu-preview-host").innerHTML = `<div class="empty-state" style="width:794px">${escapeHtml(err.message)}</div>`;
     scaleKartuPreview();
@@ -1622,8 +1718,14 @@ async function loadAndRenderAdminLogs() {
     ? logs
         .map(
           (l) => `<div class="log-row">
-            <div><strong style="color:var(--gold-light)">[${escapeHtml(l.aksi)}]</strong> <span>${escapeHtml(l.detail)}</span><div class="muted-text" style="font-size:0.74rem">Oleh: ${escapeHtml(l.nama_lengkap || "Sistem")} (${escapeHtml(l.role || "-")})</div></div>
-            <div class="muted-text" style="font-size:0.74rem;white-space:nowrap">${formatDateID(l.created_at)}</div>
+            <div class="log-main">
+              <div class="log-top-line">
+                <span class="log-action-pill">${escapeHtml(l.aksi)}</span>
+                <span class="log-time-chip">${formatDateID(l.created_at)}</span>
+              </div>
+              <div class="log-detail-txt">${escapeHtml(l.detail)}</div>
+              <div class="log-actor-txt">Oleh: ${escapeHtml(l.nama_lengkap || "Sistem")} (${escapeHtml(l.role || "-")})</div>
+            </div>
           </div>`
         )
         .join("")
@@ -1874,6 +1976,10 @@ function initEvents() {
   });
   $("#btn-download-kartu-pdf")?.addEventListener("click", downloadKartuPdf);
   $("#btn-print-kartu")?.addEventListener("click", () => window.print());
+  $("#btn-toggle-kartu-zoom")?.addEventListener("click", () => {
+    STATE.kartuZoomed = !STATE.kartuZoomed;
+    scaleKartuPreview();
+  });
 
   $("#btn-rec-start").addEventListener("click", startWelcomeRecording);
   $("#btn-rec-stop").addEventListener("click", stopWelcomeRecording);

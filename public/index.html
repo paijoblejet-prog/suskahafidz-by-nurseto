@@ -3,18 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#03110e" />
+  <meta name="theme-color" content="#030c0a" />
   <title>SUSKA HAFIDZ — Portal Tahfidz Juz 'Amma UIN Suska Riau</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Outfit:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
-  <!-- PDF Export Libraries (Kartu Kontrol Setoran PDF) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
 <body>
-  <!-- Ambient Background Layers -->
+  <!-- Ambient Architectural Atmosphere -->
   <div class="aurora-layer" aria-hidden="true">
     <div class="aurora-blob blob-1"></div>
     <div class="aurora-blob blob-2"></div>
@@ -49,11 +48,11 @@
   <!-- ====================================================================== -->
   <section id="auth-screen" class="auth-screen">
     <div class="auth-wrapper">
-      <!-- Institutional Hero (Compact on Mobile, Expansive on Desktop) -->
+      <!-- Institutional Editorial Hero -->
       <div class="auth-hero reveal-up">
         <div class="campus-pill">
           <span class="pulse-dot"></span>
-          <span>UIN Sultan Syarif Kasim Riau</span>
+          <span>UIN Sultan Syarif Kasim Riau • Portal Resmi</span>
         </div>
 
         <div class="hero-emblem-row">
@@ -64,12 +63,12 @@
           </div>
           <div>
             <h1 class="hero-brand">SUSKA <span class="gold-text">HAFIDZ</span></h1>
-            <div class="hero-tagline">Sistem Setoran &amp; Mutaba'ah Juz 'Amma</div>
+            <div class="hero-tagline">Platform Mutaba'ah &amp; Setoran Juz 'Amma</div>
           </div>
         </div>
 
         <p class="hero-desc">
-          Platform pencatatan setoran hafalan Al-Qur'an <strong>An-Naba' hingga An-Nas</strong> bagi sivitas akademika UIN Sultan Syarif Kasim Riau. Pantau capaian, simak murattal per ayat, dan unduh kartu kontrol setoran PDF secara mandiri.
+          Sistem terpadu pencatatan setoran hafalan Al-Qur'an <strong>An-Naba' hingga An-Nas</strong> bagi sivitas akademika UIN Suska Riau. Dilengkapi mushaf murattal 564 ayat, penilaian musyrif real-time, dan cetak kartu kontrol PDF.
         </p>
 
         <div class="hero-stats-grid">
@@ -81,14 +80,14 @@
             <span class="mini-stat-lbl">Surah Juz 30</span>
           </div>
           <div class="mini-stat-card spotlight-card tilt-card">
-            <span class="mini-stat-ico">
+            <span class="mini-stat-ico gold">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
             </span>
             <span class="mini-stat-val">564</span>
-            <span class="mini-stat-lbl">Ayat &amp; Murattal</span>
+            <span class="mini-stat-lbl">Ayat &amp; Audio</span>
           </div>
           <div class="mini-stat-card spotlight-card tilt-card">
-            <span class="mini-stat-ico">
+            <span class="mini-stat-ico sky">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/></svg>
             </span>
             <span class="mini-stat-val">8</span>
@@ -101,7 +100,7 @@
         </p>
       </div>
 
-      <!-- Glass Auth Card -->
+      <!-- Luxury Glass Auth Card -->
       <div class="auth-card glass-panel spotlight-card reveal-up delay-1">
         <div class="auth-tabs" id="auth-tabs-wrap">
           <div class="auth-tab-slider" id="auth-tab-slider"></div>
@@ -113,7 +112,7 @@
         <form id="form-login" class="auth-form active">
           <div class="form-head">
             <h2>Assalamu'alaikum</h2>
-            <p>Masuk menggunakan NIM, NIP, atau email terdaftar Anda.</p>
+            <p>Masuk dengan NIM, NIP, atau alamat email terdaftar Anda.</p>
           </div>
 
           <div class="input-group">
@@ -173,7 +172,7 @@
 
           <div class="input-group compact">
             <label for="reg-nama">Nama Lengkap</label>
-            <input type="text" id="reg-nama" placeholder="Masukkan nama lengkap sesuai KTM" required />
+            <input type="text" id="reg-nama" placeholder="Nama lengkap sesuai KTM" required />
           </div>
 
           <div class="input-group compact">
@@ -293,458 +292,490 @@
   </section>
 
   <!-- ====================================================================== -->
-  <!-- APLIKASI UTAMA (DASHBOARD)                                             -->
+  <!-- APLIKASI UTAMA (APP-GRADE DESKTOP SHELL + NATIVE MOBILE SHELL)         -->
   <!-- ====================================================================== -->
   <div id="app-shell" class="app-shell hidden">
-    <!-- Floating Glass Topbar (Single-Line Crisp on Mobile & Desktop) -->
-    <header class="topbar glass-panel">
-      <div class="topbar-left">
-        <div class="brand-badge">
-          <span>30</span>
+    <!-- Topbar (Edge-to-Edge Frosted Bar on Mobile, Sleek Command Bar on Desktop) -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="topbar-left">
+          <div class="brand-badge">
+            <span>30</span>
+          </div>
+          <div class="brand-stack">
+            <div class="brand-name">SUSKA <span class="gold-text">HAFIDZ</span></div>
+            <div class="brand-role-tag" id="top-role-badge">MAHASISWA</div>
+          </div>
+          <div class="topbar-divider hide-md"></div>
+          <div class="topbar-page-meta hide-md">
+            <span id="topbar-page-title" class="topbar-page-title">Beranda</span>
+            <span id="topbar-date-chip" class="topbar-date-chip">-</span>
+          </div>
         </div>
-        <div class="brand-stack">
-          <div class="brand-name">SUSKA <span class="gold-text">HAFIDZ</span></div>
-          <div class="brand-role-tag" id="top-role-badge">MAHASISWA</div>
-        </div>
-      </div>
 
-      <div class="topbar-right">
-        <button type="button" id="btn-topbar-kartu" class="icon-pill gold-outline hidden" title="Kartu Setoran PDF">
-          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
-          <span class="hide-sm">Kartu PDF</span>
-        </button>
-        <button type="button" id="btn-open-voice-studio" class="icon-pill emerald-outline" title="Rekam Suara Sapaan">
-          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-          <span class="hide-sm">Atur Sapaan</span>
-        </button>
-        <button type="button" id="btn-voice-toggle" class="icon-pill" title="Aktifkan/Matikan Suara">
-          <span id="voice-icon" class="ico-wrap"></span>
-          <span class="hide-sm" id="voice-label">Suara Aktif</span>
-        </button>
-        <button type="button" id="btn-logout" class="icon-pill danger-outline" title="Keluar">
-          <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
-          <span class="hide-sm">Keluar</span>
-        </button>
+        <div class="topbar-right">
+          <button type="button" id="btn-topbar-kartu" class="icon-pill gold-outline hidden" title="Kartu Setoran PDF">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+            <span class="hide-sm">Kartu PDF</span>
+          </button>
+          <button type="button" id="btn-open-voice-studio" class="icon-pill emerald-outline" title="Rekam Suara Sapaan">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+            <span class="hide-sm">Studio Suara</span>
+          </button>
+          <button type="button" id="btn-voice-toggle" class="icon-pill" title="Aktifkan/Matikan Suara">
+            <span id="voice-icon" class="ico-wrap"></span>
+            <span class="hide-sm" id="voice-label">Suara Aktif</span>
+          </button>
+          <button type="button" id="btn-logout" class="icon-pill danger-outline" title="Keluar">
+            <svg class="ico-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg>
+            <span class="hide-sm">Keluar</span>
+          </button>
+        </div>
       </div>
     </header>
 
-    <div class="app-body">
-      <!-- Desktop Sidebar -->
-      <aside class="sidebar glass-panel">
-        <div class="sidebar-profile">
-          <div class="avatar-ring" id="side-avatar">SH</div>
-          <div class="sidebar-user-info">
-            <div class="sidebar-name" id="side-name">Memuat...</div>
-            <div class="sidebar-meta" id="side-meta">-</div>
-          </div>
-        </div>
-        <nav id="desktop-nav" class="nav-list"></nav>
-
-        <div class="sidebar-voice-card">
-          <div class="svc-top">
-            <span class="svc-dot"></span>
-            <span id="sidebar-voice-mode">Suara Otomatis</span>
-          </div>
-          <p class="svc-desc">Personalisasi suara sambutan setiap kali Anda masuk ke portal.</p>
-          <button type="button" class="btn btn-gold-soft btn-sm btn-full" id="btn-sidebar-studio">
-            <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-            <span>Rekam Suara</span>
-          </button>
-        </div>
-      </aside>
-
-      <!-- Main Content -->
-      <main class="main-content">
-        <!-- Compact & Refined Welcome Banner (Zero Duplicate Controls) -->
-        <div id="welcome-banner" class="welcome-banner glass-panel spotlight-card">
-          <div class="welcome-mesh" aria-hidden="true"></div>
-          <div class="welcome-arch" aria-hidden="true"></div>
-
-          <div class="welcome-left">
-            <div class="welcome-chip-row">
-              <div class="welcome-chip">
-                <span class="pulse-dot"></span>
-                <span id="welcome-subchip">Assalamu'alaikum</span>
-              </div>
-              <span class="voice-mode-badge" id="welcome-voice-badge">Suara Otomatis</span>
-            </div>
-            <h2 id="welcome-headline" class="welcome-headline">
-              Halo, selamat datang di SUSKA HAFIDZ!
-            </h2>
-            <p id="welcome-subtext" class="welcome-subtext">
-              Siap melanjutkan muraja'ah dan setoran Juz 30 hari ini.
-            </p>
-          </div>
-
-          <div class="welcome-right">
-            <div class="voice-console" id="voice-orb-box">
-              <button type="button" class="voice-play-btn" id="btn-banner-replay" title="Putar Sapaan">
-                <span class="voice-play-icon">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                </span>
-                <div class="voice-meta-col">
-                  <span class="voice-status-txt" id="voice-status-txt">Putar Sapaan</span>
-                  <div class="eq-bars eq-mini" id="welcome-eq">
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                  </div>
-                </div>
-              </button>
-              <button type="button" class="voice-rec-mini" id="btn-banner-record" title="Rekam Suara Sendiri">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-                <span>Rekam</span>
-              </button>
+    <div class="app-container">
+      <div class="app-body">
+        <!-- Desktop Sidebar Navigation Rail -->
+        <aside class="sidebar glass-panel">
+          <div class="sidebar-profile">
+            <div class="avatar-ring" id="side-avatar">SH</div>
+            <div class="sidebar-user-info">
+              <div class="sidebar-name" id="side-name">Memuat...</div>
+              <div class="sidebar-meta" id="side-meta">-</div>
             </div>
           </div>
-        </div>
 
-        <!-- ===================== VIEWS: MAHASISWA ===================== -->
-        <section id="view-mhs-beranda" class="view-section hidden">
-          <div class="beranda-grid">
-            <!-- Flippable Holographic Mutaba'ah Card -->
-            <div class="flip-scene" id="mutabaah-card-scene">
-              <div class="flip-card" id="mutabaah-card">
-                <!-- Front -->
-                <div class="flip-face flip-front glass-panel holo-card">
-                  <div class="holo-glare"></div>
-                  <div class="card-pattern"></div>
-                  <div class="mutabaah-top">
-                    <div class="mutabaah-id-col">
-                      <span class="card-chip">KARTU MUTABA'AH DIGITAL</span>
-                      <h3 id="card-mhs-name" class="card-student-name">-</h3>
-                      <p id="card-mhs-detail" class="card-student-meta">-</p>
-                    </div>
-                    <div class="flip-hint-btn">
-                      <svg class="btn-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                      <span>Balik</span>
-                    </div>
-                  </div>
+          <div class="sidebar-section-lbl">MENU UTAMA</div>
+          <nav id="desktop-nav" class="nav-list"></nav>
 
-                  <div class="mutabaah-center">
-                    <div class="ring-wrap">
-                      <svg class="progress-ring" viewBox="0 0 120 120">
-                        <defs>
-                          <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#34d399" />
-                            <stop offset="55%" stop-color="#f5c451" />
-                            <stop offset="100%" stop-color="#fb923c" />
-                          </linearGradient>
-                        </defs>
-                        <circle class="ring-bg" cx="60" cy="60" r="50" />
-                        <circle class="ring-val" id="mhs-ring-circle" cx="60" cy="60" r="50" />
-                      </svg>
-                      <div class="ring-center-text">
-                        <span id="mhs-persen-surah" class="ring-pct">0%</span>
-                        <span class="ring-lbl">Juz 30</span>
-                      </div>
-                    </div>
+          <div class="sidebar-voice-card">
+            <div class="svc-top">
+              <span class="svc-dot"></span>
+              <span id="sidebar-voice-mode">Suara Otomatis</span>
+            </div>
+            <p class="svc-desc">Personalisasi suara sambutan setiap kali Anda membuka portal.</p>
+            <button type="button" class="btn btn-gold-soft btn-sm btn-full" id="btn-sidebar-studio">
+              <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+              <span>Rekam Sapaan</span>
+            </button>
+          </div>
+        </aside>
 
-                    <div class="mutabaah-metrics">
-                      <div class="metric-row">
-                        <span>Surah Lulus</span>
-                        <strong id="mhs-surah-count">0 / 37</strong>
-                      </div>
-                      <div class="metric-row">
-                        <span>Ayat Terjaga</span>
-                        <strong id="mhs-ayat-count">0 / 564</strong>
-                      </div>
-                      <div class="metric-row">
-                        <span>Rata-rata Nilai</span>
-                        <strong id="mhs-avg-score" class="gold-text">0.0</strong>
-                      </div>
-                    </div>
-                  </div>
+        <!-- Main Workspace -->
+        <main class="main-content">
+          <!-- Architectural Welcome Hero Banner -->
+          <div id="welcome-banner" class="welcome-banner glass-panel spotlight-card">
+            <div class="welcome-mesh" aria-hidden="true"></div>
+            <svg class="welcome-ornament" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+              <g stroke="rgba(245,196,81,0.16)" stroke-width="1">
+                <rect x="38" y="38" width="124" height="124" rx="12" />
+                <rect x="38" y="38" width="124" height="124" rx="12" transform="rotate(45 100 100)" />
+                <circle cx="100" cy="100" r="88" stroke-dasharray="4 6" />
+              </g>
+            </svg>
+
+            <div class="welcome-left">
+              <div class="welcome-chip-row">
+                <div class="welcome-chip">
+                  <span class="pulse-dot"></span>
+                  <span id="welcome-subchip">Assalamu'alaikum</span>
                 </div>
-
-                <!-- Back -->
-                <div class="flip-face flip-back glass-panel">
-                  <div class="card-pattern"></div>
-                  <div class="mutabaah-top">
-                    <div>
-                      <span class="card-chip">LENCANA &amp; CAPAIAN</span>
-                      <h3 class="card-student-name">Rekam Jejak Hafidz</h3>
-                    </div>
-                    <div class="flip-hint-btn">
-                      <svg class="btn-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                      <span>Depan</span>
-                    </div>
-                  </div>
-                  <div class="back-stats">
-                    <div class="back-pill">
-                      <span>Poin Total</span>
-                      <strong id="mhs-poin-total" class="gold-text">0</strong>
-                    </div>
-                    <div class="back-pill">
-                      <span>Streak Aktif</span>
-                      <strong id="mhs-streak">0 Hari</strong>
-                    </div>
-                  </div>
-                  <div id="mhs-badges-grid" class="badges-mini-grid"></div>
-                </div>
+                <span class="voice-mode-badge" id="welcome-voice-badge">Suara Otomatis</span>
               </div>
+              <h2 id="welcome-headline" class="welcome-headline">
+                Halo, selamat datang di SUSKA HAFIDZ!
+              </h2>
+              <p id="welcome-subtext" class="welcome-subtext">
+                Siap melanjutkan muraja'ah dan setoran Juz 30 hari ini.
+              </p>
             </div>
 
-            <!-- Quick Actions Panel -->
-            <div class="quick-panel glass-panel spotlight-card">
-              <div class="qp-head">
-                <span class="card-chip" style="margin-bottom:6px">AKSI CEPAT</span>
-                <h3>Mulai Sesi Hafalan</h3>
-                <p class="muted-text">Ajukan setoran, cetak kartu kontrol PDF, atau muraja'ah digital.</p>
-              </div>
-              <div class="quick-actions-stack">
-                <button type="button" class="btn btn-primary btn-glow btn-full" id="btn-open-setoran">
-                  <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
-                  <span>Ajukan Setoran Baru</span>
+            <div class="welcome-right">
+              <div class="voice-console" id="voice-orb-box">
+                <button type="button" class="voice-play-btn" id="btn-banner-replay" title="Putar Sapaan">
+                  <span class="voice-play-icon">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                  </span>
+                  <div class="voice-meta-col">
+                    <span class="voice-status-txt" id="voice-status-txt">Putar Sapaan</span>
+                    <div class="eq-bars eq-mini" id="welcome-eq">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
                 </button>
-                <button type="button" class="btn btn-gold btn-glow btn-full" id="btn-open-kartu-1">
-                  <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
-                  <span>Kartu Setoran (PDF)</span>
+                <button type="button" class="voice-rec-mini" id="btn-banner-record" title="Rekam Suara Sendiri">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                  <span>Rekam</span>
                 </button>
-                <div class="quick-two-col">
-                  <button type="button" class="btn btn-outline btn-sm" id="btn-goto-surah">
-                    <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                    <span>37 Surah</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===================== VIEWS: MAHASISWA ===================== -->
+          <section id="view-mhs-beranda" class="view-section hidden">
+            <div class="beranda-grid">
+              <!-- Flippable Holographic Mutaba'ah Pass -->
+              <div class="flip-scene" id="mutabaah-card-scene">
+                <div class="flip-card" id="mutabaah-card">
+                  <!-- Front -->
+                  <div class="flip-face flip-front glass-panel holo-card">
+                    <div class="holo-glare"></div>
+                    <div class="card-pattern"></div>
+                    <div class="mutabaah-top">
+                      <div class="mutabaah-id-col">
+                        <span class="card-chip">KARTU MUTABA'AH DIGITAL</span>
+                        <h3 id="card-mhs-name" class="card-student-name">-</h3>
+                        <p id="card-mhs-detail" class="card-student-meta">-</p>
+                      </div>
+                      <div class="flip-hint-btn">
+                        <svg class="btn-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                        <span>Balik</span>
+                      </div>
+                    </div>
+
+                    <div class="mutabaah-center">
+                      <div class="ring-wrap">
+                        <svg class="progress-ring" viewBox="0 0 120 120">
+                          <defs>
+                            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                              <stop offset="0%" stop-color="#34d399" />
+                              <stop offset="55%" stop-color="#f5c451" />
+                              <stop offset="100%" stop-color="#fb923c" />
+                            </linearGradient>
+                          </defs>
+                          <circle class="ring-bg" cx="60" cy="60" r="50" />
+                          <circle class="ring-val" id="mhs-ring-circle" cx="60" cy="60" r="50" />
+                        </svg>
+                        <div class="ring-center-text">
+                          <span id="mhs-persen-surah" class="ring-pct">0%</span>
+                          <span class="ring-lbl">Juz 30</span>
+                        </div>
+                      </div>
+
+                      <div class="mutabaah-metrics">
+                        <div class="metric-row">
+                          <span>Surah Lulus</span>
+                          <strong id="mhs-surah-count">0 / 37</strong>
+                        </div>
+                        <div class="metric-row">
+                          <span>Ayat Terjaga</span>
+                          <strong id="mhs-ayat-count">0 / 564</strong>
+                        </div>
+                        <div class="metric-row">
+                          <span>Rata-rata Nilai</span>
+                          <strong id="mhs-avg-score" class="gold-text">0.0</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Back -->
+                  <div class="flip-face flip-back glass-panel">
+                    <div class="card-pattern"></div>
+                    <div class="mutabaah-top">
+                      <div>
+                        <span class="card-chip">LENCANA &amp; CAPAIAN</span>
+                        <h3 class="card-student-name">Rekam Jejak Hafidz</h3>
+                      </div>
+                      <div class="flip-hint-btn">
+                        <svg class="btn-ico-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                        <span>Depan</span>
+                      </div>
+                    </div>
+                    <div class="back-stats">
+                      <div class="back-pill">
+                        <span>Poin Total</span>
+                        <strong id="mhs-poin-total" class="gold-text">0</strong>
+                      </div>
+                      <div class="back-pill">
+                        <span>Streak Aktif</span>
+                        <strong id="mhs-streak">0 Hari</strong>
+                      </div>
+                    </div>
+                    <div id="mhs-badges-grid" class="badges-mini-grid"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Upgraded Tactile 2x2 Action Tiles Panel -->
+              <div class="quick-panel glass-panel spotlight-card">
+                <div class="qp-head">
+                  <span class="card-chip">AKSI CEPAT</span>
+                  <h3>Mulai Sesi Hafalan</h3>
+                  <p class="muted-text">Pilih menu cepat untuk setoran, unduh kartu, atau muraja'ah.</p>
+                </div>
+
+                <div class="action-tiles-grid">
+                  <button type="button" class="action-tile tile-emerald" id="btn-open-setoran">
+                    <span class="tile-ico">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+                    </span>
+                    <span class="tile-title">Ajukan Setoran</span>
+                    <span class="tile-sub">Buat tiket baru</span>
                   </button>
-                  <button type="button" class="btn btn-gold-soft btn-sm" id="btn-quick-mushaf-78">
-                    <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-                    <span>An-Naba'</span>
+
+                  <button type="button" class="action-tile tile-gold" id="btn-open-kartu-1">
+                    <span class="tile-ico">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>
+                    </span>
+                    <span class="tile-title">Kartu Setoran</span>
+                    <span class="tile-sub">Unduh PDF KRS</span>
+                  </button>
+
+                  <button type="button" class="action-tile tile-sky" id="btn-goto-surah">
+                    <span class="tile-ico">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                    </span>
+                    <span class="tile-title">Peta 37 Surah</span>
+                    <span class="tile-sub">Mushaf &amp; status</span>
+                  </button>
+
+                  <button type="button" class="action-tile tile-amber" id="btn-quick-mushaf-78">
+                    <span class="tile-ico">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                    </span>
+                    <span class="tile-title">An-Naba' (78)</span>
+                    <span class="tile-sub">Muraja'ah cepat</span>
+                  </button>
+                </div>
+
+                <div class="mini-tip">
+                  Ketuk kartu mutaba'ah untuk membalik dan melihat lencana capaian Anda.
+                </div>
+              </div>
+            </div>
+
+            <div class="section-panel glass-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Aktivitas Setoran Terbaru</h3>
+                  <p class="muted-text">Pantau status verifikasi dan catatan evaluasi Musyrif Anda.</p>
+                </div>
+                <button type="button" class="link-btn" id="btn-see-all-setoran">Lihat Semua →</button>
+              </div>
+              <div id="mhs-recent-setoran" class="cards-stack"></div>
+            </div>
+          </section>
+
+          <section id="view-mhs-surah" class="view-section hidden">
+            <div class="section-panel glass-panel">
+              <div class="panel-header wrap">
+                <div>
+                  <h3>Daftar 37 Surah Juz 30</h3>
+                  <p class="muted-text">An-Naba' (78) hingga An-Nas (114) — Baca mushaf &amp; putar murattal.</p>
+                </div>
+                <div class="header-actions-row">
+                  <div class="search-wrap">
+                    <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="surah-search" placeholder="Cari surah (Naba, Duha, Nas)..." />
+                  </div>
+                  <button type="button" class="btn btn-gold-soft btn-sm hidden" id="btn-open-kartu-2">
+                    <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
+                    <span>Kartu PDF</span>
                   </button>
                 </div>
               </div>
-              <div class="mini-tip">
-                Ketuk kartu mutaba'ah untuk membalik dan melihat lencana capaian Anda.
-              </div>
-            </div>
-          </div>
 
-          <div class="section-panel glass-panel">
-            <div class="panel-header">
-              <div>
-                <h3>Aktivitas Setoran Terbaru</h3>
-                <p class="muted-text">Pantau status verifikasi dan catatan Musyrif Anda.</p>
+              <div class="filter-pills" id="surah-filter-pills">
+                <button type="button" class="filter-pill active" data-filter="all">Semua (37)</button>
+                <button type="button" class="filter-pill" data-filter="lulus">Lulus</button>
+                <button type="button" class="filter-pill" data-filter="menunggu">Menunggu</button>
+                <button type="button" class="filter-pill" data-filter="belum">Belum Setor</button>
               </div>
-              <button type="button" class="link-btn" id="btn-see-all-setoran">Lihat Semua →</button>
-            </div>
-            <div id="mhs-recent-setoran" class="cards-stack"></div>
-          </div>
-        </section>
 
-        <section id="view-mhs-surah" class="view-section hidden">
-          <div class="section-panel glass-panel">
-            <div class="panel-header wrap">
-              <div>
-                <h3>Daftar 37 Surah Juz 30</h3>
-                <p class="muted-text">An-Naba' (78) hingga An-Nas (114) — Baca mushaf &amp; putar murattal.</p>
-              </div>
-              <div class="header-actions-row">
-                <div class="search-wrap">
-                  <svg class="search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                  <input type="text" id="surah-search" placeholder="Cari surah (Naba, Duha, Nas)..." />
+              <div id="surah-grid" class="surah-grid"></div>
+            </div>
+          </section>
+
+          <section id="view-mhs-setoran" class="view-section hidden">
+            <div class="section-panel glass-panel">
+              <div class="panel-header wrap">
+                <div>
+                  <h3>Riwayat &amp; Tiket Setoran</h3>
+                  <p class="muted-text">Detail nilai tajwid, kelancaran, makhraj, dan evaluasi Musyrif.</p>
                 </div>
-                <button type="button" class="btn btn-gold-soft btn-sm hidden" id="btn-open-kartu-2">
-                  <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="m9 15 2 2 4-4"/></svg>
-                  <span>Kartu PDF</span>
+                <div class="header-actions-row">
+                  <button type="button" class="btn btn-gold-soft btn-sm" id="btn-open-kartu-3">
+                    <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+                    <span>Unduh Kartu PDF</span>
+                  </button>
+                  <button type="button" class="btn btn-primary btn-glow btn-sm" id="btn-open-setoran-2">
+                    + Ajukan Setoran
+                  </button>
+                </div>
+              </div>
+              <div id="mhs-all-setoran" class="cards-stack"></div>
+            </div>
+          </section>
+
+          <section id="view-mhs-peringkat" class="view-section hidden">
+            <div class="section-panel glass-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Papan Peringkat Hafidz UIN Suska</h3>
+                  <p class="muted-text">Mahasiswa paling istiqamah menyelesaikan hafalan Juz 30.</p>
+                </div>
+              </div>
+              <div id="leaderboard-podium" class="podium-grid"></div>
+              <div id="leaderboard-list" class="cards-stack"></div>
+            </div>
+          </section>
+
+          <!-- ===================== VIEWS: MUSYRIF ===================== -->
+          <section id="view-msr-antrean" class="view-section hidden">
+            <div class="kpi-grid kpi-grid-3">
+              <div class="kpi-card glass-panel spotlight-card tilt-card accent-amber">
+                <div class="kpi-top-row">
+                  <span class="kpi-ico-box amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  </span>
+                  <span class="kpi-tag">ANTREAN</span>
+                </div>
+                <div class="kpi-val" id="msr-stat-menunggu">0</div>
+                <div class="kpi-lbl">Menunggu Dinilai</div>
+              </div>
+              <div class="kpi-card glass-panel spotlight-card tilt-card accent-gold">
+                <div class="kpi-top-row">
+                  <span class="kpi-ico-box gold">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  </span>
+                  <span class="kpi-tag">LULUS</span>
+                </div>
+                <div class="kpi-val gold-text" id="msr-stat-lulus">0</div>
+                <div class="kpi-lbl">Dinyatakan Lulus</div>
+              </div>
+              <div class="kpi-card glass-panel spotlight-card tilt-card accent-rose">
+                <div class="kpi-top-row">
+                  <span class="kpi-ico-box rose">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+                  </span>
+                  <span class="kpi-tag">REVISI</span>
+                </div>
+                <div class="kpi-val" id="msr-stat-revisi">0</div>
+                <div class="kpi-lbl">Perlu Mengulang</div>
+              </div>
+            </div>
+
+            <div class="section-panel glass-panel">
+              <div class="panel-header wrap">
+                <div>
+                  <h3>Antrean Setoran Mahasiswa</h3>
+                  <p class="muted-text">Klik <strong>Simak &amp; Nilai</strong> untuk membuka ayat surah sekaligus memberi penilaian.</p>
+                </div>
+                <div class="filter-pills" id="msr-filter-pills">
+                  <button type="button" class="filter-pill active" data-msr-status="all">Semua</button>
+                  <button type="button" class="filter-pill" data-msr-status="menunggu">Menunggu</button>
+                  <button type="button" class="filter-pill" data-msr-status="lulus">Lulus</button>
+                  <button type="button" class="filter-pill" data-msr-status="revisi">Revisi</button>
+                </div>
+              </div>
+              <div id="msr-setoran-list" class="cards-stack"></div>
+            </div>
+          </section>
+
+          <!-- ===================== VIEWS: ADMIN ===================== -->
+          <section id="view-adm-overview" class="view-section hidden">
+            <div class="kpi-grid kpi-grid-4">
+              <div class="kpi-card glass-panel spotlight-card tilt-card accent-emerald">
+                <div class="kpi-top-row">
+                  <span class="kpi-ico-box emerald">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                  </span>
+                  <span class="kpi-tag">MAHASISWA</span>
+                </div>
+                <div class="kpi-val" id="adm-stat-mhs">0</div>
+                <div class="kpi-lbl">Total Mahasiswa</div>
+              </div>
+              <div class="kpi-card glass-panel spotlight-card tilt-card accent-sky">
+                <div class="kpi-top-row">
+                  <span class="kpi-ico-box sky">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                  </span>
+                  <span class="kpi-tag">PEMBIMBING</span>
+                </div>
+                <div class="kpi-val" id="adm-stat-msr">0</div>
+                <div class="kpi-lbl">Total Musyrif</div>
+              </div>
+              <div class="kpi-card glass-panel spotlight-card tilt-card accent-gold">
+                <div class="kpi-top-row">
+                  <span class="kpi-ico-box gold">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                  </span>
+                  <span class="kpi-tag">CAPAIAN</span>
+                </div>
+                <div class="kpi-val gold-text" id="adm-stat-lulus">0</div>
+                <div class="kpi-lbl">Setoran Lulus</div>
+              </div>
+              <div class="kpi-card glass-panel spotlight-card tilt-card accent-amber">
+                <div class="kpi-top-row">
+                  <span class="kpi-ico-box amber">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </span>
+                  <span class="kpi-tag">KUALITAS</span>
+                </div>
+                <div class="kpi-val" id="adm-stat-avg">0</div>
+                <div class="kpi-lbl">Rata-rata Nilai</div>
+              </div>
+            </div>
+
+            <div class="section-panel glass-panel">
+              <div class="panel-header">
+                <div>
+                  <h3>Statistik Hafalan per Fakultas</h3>
+                  <p class="muted-text">Distribusi mahasiswa aktif dan setoran lulus dari 8 fakultas UIN Suska Riau.</p>
+                </div>
+              </div>
+              <div id="adm-fakultas-bars" class="fakultas-bars"></div>
+            </div>
+          </section>
+
+          <section id="view-adm-users" class="view-section hidden">
+            <div class="section-panel glass-panel">
+              <div class="panel-header wrap">
+                <div>
+                  <h3>Manajemen Pengguna</h3>
+                  <p class="muted-text">Kelola akun mahasiswa, musyrif, dan administrator.</p>
+                </div>
+                <button type="button" class="btn btn-gold btn-glow btn-sm" id="btn-open-add-user">
+                  + Tambah Akun Baru
                 </button>
               </div>
-            </div>
-
-            <div class="filter-pills" id="surah-filter-pills">
-              <button type="button" class="filter-pill active" data-filter="all">Semua (37)</button>
-              <button type="button" class="filter-pill" data-filter="lulus">Lulus</button>
-              <button type="button" class="filter-pill" data-filter="menunggu">Menunggu</button>
-              <button type="button" class="filter-pill" data-filter="belum">Belum Setor</button>
-            </div>
-
-            <div id="surah-grid" class="surah-grid"></div>
-          </div>
-        </section>
-
-        <section id="view-mhs-setoran" class="view-section hidden">
-          <div class="section-panel glass-panel">
-            <div class="panel-header wrap">
-              <div>
-                <h3>Riwayat &amp; Tiket Setoran</h3>
-                <p class="muted-text">Detail nilai tajwid, kelancaran, makhraj, dan evaluasi Musyrif.</p>
+              <div class="filter-pills" id="adm-user-filters">
+                <button type="button" class="filter-pill active" data-role="all">Semua</button>
+                <button type="button" class="filter-pill" data-role="mahasiswa">Mahasiswa</button>
+                <button type="button" class="filter-pill" data-role="musyrif">Musyrif</button>
+                <button type="button" class="filter-pill" data-role="admin">Admin</button>
               </div>
-              <div class="header-actions-row">
-                <button type="button" class="btn btn-gold-soft btn-sm" id="btn-open-kartu-3">
-                  <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                  <span>Unduh Kartu PDF</span>
-                </button>
-                <button type="button" class="btn btn-primary btn-glow btn-sm" id="btn-open-setoran-2">
-                  + Ajukan Setoran
+              <div id="adm-users-list" class="cards-stack"></div>
+            </div>
+          </section>
+
+          <section id="view-adm-logs" class="view-section hidden">
+            <div class="section-panel glass-panel">
+              <div class="panel-header wrap">
+                <div>
+                  <h3>Riwayat Aktivitas Sistem</h3>
+                  <p class="muted-text">Rekaman masuk, pendaftaran, setoran, dan penilaian terbaru.</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-logs">
+                  <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
+                  <span>Muat Ulang</span>
                 </button>
               </div>
+              <div id="adm-logs-list" class="logs-timeline"></div>
             </div>
-            <div id="mhs-all-setoran" class="cards-stack"></div>
-          </div>
-        </section>
-
-        <section id="view-mhs-peringkat" class="view-section hidden">
-          <div class="section-panel glass-panel">
-            <div class="panel-header">
-              <div>
-                <h3>Papan Peringkat Hafidz UIN Suska</h3>
-                <p class="muted-text">Mahasiswa paling istiqamah menyelesaikan hafalan Juz 30.</p>
-              </div>
-            </div>
-            <div id="leaderboard-podium" class="podium-grid"></div>
-            <div id="leaderboard-list" class="cards-stack"></div>
-          </div>
-        </section>
-
-        <!-- ===================== VIEWS: MUSYRIF ===================== -->
-        <section id="view-msr-antrean" class="view-section hidden">
-          <div class="kpi-grid kpi-grid-3">
-            <div class="kpi-card glass-panel spotlight-card tilt-card accent-amber">
-              <div class="kpi-top-row">
-                <span class="kpi-ico-box amber">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                </span>
-                <span class="kpi-tag">ANTREAN</span>
-              </div>
-              <div class="kpi-val" id="msr-stat-menunggu">0</div>
-              <div class="kpi-lbl">Menunggu Dinilai</div>
-            </div>
-            <div class="kpi-card glass-panel spotlight-card tilt-card accent-gold">
-              <div class="kpi-top-row">
-                <span class="kpi-ico-box gold">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </span>
-                <span class="kpi-tag">LULUS</span>
-              </div>
-              <div class="kpi-val gold-text" id="msr-stat-lulus">0</div>
-              <div class="kpi-lbl">Dinyatakan Lulus</div>
-            </div>
-            <div class="kpi-card glass-panel spotlight-card tilt-card accent-rose">
-              <div class="kpi-top-row">
-                <span class="kpi-ico-box rose">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-                </span>
-                <span class="kpi-tag">REVISI</span>
-              </div>
-              <div class="kpi-val" id="msr-stat-revisi">0</div>
-              <div class="kpi-lbl">Perlu Mengulang</div>
-            </div>
-          </div>
-
-          <div class="section-panel glass-panel">
-            <div class="panel-header wrap">
-              <div>
-                <h3>Antrean Setoran Mahasiswa</h3>
-                <p class="muted-text">Klik <strong>Simak &amp; Nilai</strong> untuk membuka ayat surah sekaligus memberi penilaian.</p>
-              </div>
-              <div class="filter-pills" id="msr-filter-pills">
-                <button type="button" class="filter-pill active" data-msr-status="all">Semua</button>
-                <button type="button" class="filter-pill" data-msr-status="menunggu">Menunggu</button>
-                <button type="button" class="filter-pill" data-msr-status="lulus">Lulus</button>
-                <button type="button" class="filter-pill" data-msr-status="revisi">Revisi</button>
-              </div>
-            </div>
-            <div id="msr-setoran-list" class="cards-stack"></div>
-          </div>
-        </section>
-
-        <!-- ===================== VIEWS: ADMIN ===================== -->
-        <section id="view-adm-overview" class="view-section hidden">
-          <div class="kpi-grid kpi-grid-4">
-            <div class="kpi-card glass-panel spotlight-card tilt-card accent-emerald">
-              <div class="kpi-top-row">
-                <span class="kpi-ico-box emerald">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                </span>
-                <span class="kpi-tag">MAHASISWA</span>
-              </div>
-              <div class="kpi-val" id="adm-stat-mhs">0</div>
-              <div class="kpi-lbl">Total Mahasiswa</div>
-            </div>
-            <div class="kpi-card glass-panel spotlight-card tilt-card accent-sky">
-              <div class="kpi-top-row">
-                <span class="kpi-ico-box sky">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                </span>
-                <span class="kpi-tag">PEMBIMBING</span>
-              </div>
-              <div class="kpi-val" id="adm-stat-msr">0</div>
-              <div class="kpi-lbl">Total Musyrif</div>
-            </div>
-            <div class="kpi-card glass-panel spotlight-card tilt-card accent-gold">
-              <div class="kpi-top-row">
-                <span class="kpi-ico-box gold">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-                </span>
-                <span class="kpi-tag">CAPAIAN</span>
-              </div>
-              <div class="kpi-val gold-text" id="adm-stat-lulus">0</div>
-              <div class="kpi-lbl">Setoran Lulus</div>
-            </div>
-            <div class="kpi-card glass-panel spotlight-card tilt-card accent-amber">
-              <div class="kpi-top-row">
-                <span class="kpi-ico-box amber">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-                </span>
-                <span class="kpi-tag">KUALITAS</span>
-              </div>
-              <div class="kpi-val" id="adm-stat-avg">0</div>
-              <div class="kpi-lbl">Rata-rata Nilai</div>
-            </div>
-          </div>
-
-          <div class="section-panel glass-panel">
-            <div class="panel-header">
-              <div>
-                <h3>Statistik Hafalan per Fakultas</h3>
-                <p class="muted-text">Distribusi mahasiswa aktif dan setoran lulus dari 8 fakultas UIN Suska Riau.</p>
-              </div>
-            </div>
-            <div id="adm-fakultas-bars" class="fakultas-bars"></div>
-          </div>
-        </section>
-
-        <section id="view-adm-users" class="view-section hidden">
-          <div class="section-panel glass-panel">
-            <div class="panel-header wrap">
-              <div>
-                <h3>Manajemen Pengguna</h3>
-                <p class="muted-text">Kelola akun mahasiswa, musyrif, dan administrator.</p>
-              </div>
-              <button type="button" class="btn btn-gold btn-glow btn-sm" id="btn-open-add-user">
-                + Tambah Akun Baru
-              </button>
-            </div>
-            <div class="filter-pills" id="adm-user-filters">
-              <button type="button" class="filter-pill active" data-role="all">Semua</button>
-              <button type="button" class="filter-pill" data-role="mahasiswa">Mahasiswa</button>
-              <button type="button" class="filter-pill" data-role="musyrif">Musyrif</button>
-              <button type="button" class="filter-pill" data-role="admin">Admin</button>
-            </div>
-            <div id="adm-users-list" class="cards-stack"></div>
-          </div>
-        </section>
-
-        <section id="view-adm-logs" class="view-section hidden">
-          <div class="section-panel glass-panel">
-            <div class="panel-header">
-              <div>
-                <h3>Riwayat Aktivitas Sistem</h3>
-                <p class="muted-text">Rekaman masuk, pendaftaran, setoran, dan penilaian terbaru.</p>
-              </div>
-              <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-logs">
-                <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-                <span>Muat Ulang</span>
-              </button>
-            </div>
-            <div id="adm-logs-list" class="logs-timeline"></div>
-          </div>
-        </section>
-      </main>
+          </section>
+        </main>
+      </div>
     </div>
 
-    <!-- Mobile Floating Bottom Dock -->
-    <nav id="mobile-nav" class="mobile-nav glass-panel" aria-label="Navigasi Utama"></nav>
+    <!-- Native-Grade Mobile Bottom Tab Bar -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Navigasi Utama"></nav>
   </div>
 
   <!-- ====================================================================== -->
-  <!-- MODAL 0: PENGATURAN & REKAM SAPAAN MASUK                               -->
+  <!-- MODAL 0: STUDIO SAPAAN MASUK                                           -->
   <!-- ====================================================================== -->
   <div id="modal-voice-studio" class="modal-backdrop hidden">
     <div class="modal-card modal-lg glass-panel">
@@ -752,7 +783,7 @@
         <div>
           <span class="card-chip">STUDIO SAPAAN MASUK</span>
           <h3 class="modal-title">Rekam Suara Sapaan Anda</h3>
-          <p class="muted-text">Suara yang direkam akan tersimpan di akun Anda dan diputar saat masuk ke dashboard.</p>
+          <p class="muted-text">Suara yang direkam akan tersimpan di akun Anda dan diputar setiap kali masuk ke dashboard.</p>
         </div>
         <button type="button" class="modal-close" data-close="modal-voice-studio" aria-label="Tutup">✕</button>
       </div>
@@ -975,7 +1006,7 @@
   </div>
 
   <!-- ====================================================================== -->
-  <!-- MODAL 5: KARTU KONTROL SETORAN JUZ 30 (KRS STYLE + DOWNLOAD PDF)       -->
+  <!-- MODAL 5: KARTU KONTROL SETORAN JUZ 30 (PREMIUM A4 KRS + DOWNLOAD PDF)  -->
   <!-- ====================================================================== -->
   <div id="modal-kartu" class="modal-backdrop hidden">
     <div class="modal-card modal-xl glass-panel kartu-modal-card">
@@ -983,7 +1014,7 @@
         <div>
           <span class="card-chip">PASPOR &amp; KARTU KONTROL JUZ 30</span>
           <h3 class="modal-title">Kartu Setoran Hafalan</h3>
-          <p class="muted-text">Pratinjau resmi 37 surah (An-Naba' s.d. An-Nas). Nama file PDF otomatis: <strong id="kartu-filename-label" class="gold-text">-</strong></p>
+          <p class="muted-text">Pratinjau 37 surah (An-Naba' s.d. An-Nas). File PDF otomatis: <strong id="kartu-filename-label" class="gold-text">-</strong></p>
         </div>
         <button type="button" class="modal-close" data-close="modal-kartu" aria-label="Tutup">✕</button>
       </div>
@@ -997,15 +1028,21 @@
           <svg class="btn-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
           <span>Cetak Langsung</span>
         </button>
+        <button type="button" class="btn btn-outline btn-sm" id="btn-toggle-kartu-zoom" title="Ubah Skala Pratinjau">
+          <svg class="btn-ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" x2="16.65" y1="21" y2="16.65"/><line x1="11" x2="11" y1="8" y2="14"/><line x1="8" x2="14" y1="11" y2="11"/></svg>
+          <span id="btn-kartu-zoom-txt">Perbesar</span>
+        </button>
       </div>
 
-      <div class="kartu-preview-viewport">
-        <div id="kartu-preview-host" class="kartu-preview-host"></div>
+      <div class="kartu-preview-viewport" id="kartu-preview-viewport">
+        <div id="kartu-preview-frame" class="kartu-preview-frame">
+          <div id="kartu-preview-host" class="kartu-preview-host"></div>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- Offscreen Fixed A4 Render Sandbox (Guaranteed Crisp Export on Mobile & Desktop) -->
+  <!-- Offscreen Fixed A4 Render Sandbox -->
   <div id="pdf-render-sandbox" class="pdf-render-sandbox" aria-hidden="true"></div>
 
   <audio id="quran-audio" preload="none"></audio>
