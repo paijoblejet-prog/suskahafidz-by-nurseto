@@ -1077,7 +1077,9 @@ window.batalSetoran = async function (id) {
 
 async function loadAndRenderLeaderboard() {
   const rows = await api("/api/leaderboard");
-  $("#leaderboard-podium").innerHTML = rows
+  const podiumEl = $("#leaderboard-podium");
+  podiumEl.classList.toggle("has-3", rows.length >= 3);
+  podiumEl.innerHTML = rows
     .slice(0, 3)
     .map(
       (r, idx) => `<div class="podium-card rank-${idx + 1}">
@@ -1333,6 +1335,8 @@ function scaleKartuPreview() {
   const scale = STATE.kartuZoomed ? Math.max(fitScale, window.innerWidth <= 640 ? 0.78 : 1) : fitScale;
 
   viewport.classList.toggle("zoomed", STATE.kartuZoomed && scale > fitScale);
+  const zoomBtn = $("#btn-toggle-kartu-zoom");
+  if (zoomBtn) zoomBtn.classList.toggle("hidden", fitScale >= 0.94);
   const zoomTxt = $("#btn-kartu-zoom-txt");
   if (zoomTxt) zoomTxt.textContent = STATE.kartuZoomed ? "Pas Layar" : "Perbesar";
 
@@ -1737,13 +1741,20 @@ async function loadAndRenderAdminLogs() {
 // ============================================================================
 function openModal(id) {
   const m = $(`#${id}`);
-  if (m) m.classList.remove("hidden");
+  if (m) {
+    m.classList.remove("hidden");
+    const card = m.querySelector(".modal-card");
+    if (card) card.scrollTop = 0;
+    document.body.classList.add("modal-open");
+  }
 }
 function closeModal(id) {
   const m = $(`#${id}`);
   if (m) m.classList.add("hidden");
   if (id === "modal-mushaf") stopQuranAudio();
   if (id === "modal-voice-studio") stopMediaTracks();
+  const anyOpen = $$(".modal-backdrop").some((el) => !el.classList.contains("hidden"));
+  if (!anyOpen) document.body.classList.remove("modal-open");
 }
 
 window.openSetoranForSurah = async function (nomorSurah) {
@@ -2141,6 +2152,10 @@ function initEvents() {
       if ($("#nilai-status").value === "lulus") launchConfetti(85);
       showToast(res.message, "gold");
       await loadAndRenderMusyrifQueue();
+      await refreshMeData();
+      if (STATE.user?.role === "musyrif") {
+        $("#welcome-subtext").textContent = `Ada ${STATE.antreanMenunggu} antrean setoran mahasiswa yang menunggu penilaian Anda hari ini.`;
+      }
     } catch (err) {
       showToast(err.message, "error");
     }
@@ -2177,6 +2192,7 @@ function initEvents() {
       playChime("success");
       showToast(res.message, "gold");
       await loadAndRenderAdminUsers();
+      await loadMetaMusyrif();
     } catch (err) {
       showToast(err.message, "error");
     }

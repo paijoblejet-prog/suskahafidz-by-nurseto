@@ -64,6 +64,7 @@ html, body {
 }
 
 .hidden { display: none !important; }
+body.modal-open { overflow: hidden; touch-action: none; }
 
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-track { background: rgba(3, 11, 9, 0.8); }
@@ -318,7 +319,7 @@ html, body {
    AUTH SCREEN
    ============================================================================ */
 .auth-screen {
-  position: relative; z-index: 2; min-height: 100vh;
+  position: relative; z-index: 2; min-height: 100vh; min-height: 100dvh;
   display: flex; align-items: center; justify-content: center; padding: 20px;
 }
 .auth-wrapper {
@@ -366,7 +367,7 @@ html, body {
 .auth-footer-note { margin-top: 20px; font-size: 0.75rem; color: var(--text-muted); }
 
 /* Auth Card */
-.auth-card { padding: 26px; max-height: calc(100vh - 34px); overflow-y: auto; border-color: var(--hairline-strong); }
+.auth-card { padding: 26px; max-height: calc(100vh - 34px); max-height: calc(100dvh - 34px); overflow-y: auto; border-color: var(--hairline-strong); }
 .auth-tabs {
   position: relative; display: grid; grid-template-columns: 1fr 1fr;
   background: rgba(2, 10, 8, 0.8); border-radius: 12px; padding: 4px;
@@ -658,22 +659,32 @@ html, body {
    BERANDA — HOLOGRAPHIC 3D PASS + TACTILE 2x2 ACTION TILES
    ============================================================================ */
 .beranda-grid { display: grid; grid-template-columns: 1.18fr 0.82fr; gap: 18px; align-items: stretch; }
-.flip-scene { perspective: 1300px; min-height: 326px; height: 100%; cursor: pointer; }
+.flip-scene { perspective: 1300px; display: flex; flex-direction: column; cursor: pointer; min-width: 0; }
 .flip-card {
-  position: relative; width: 100%; height: 100%; min-height: 326px;
+  position: relative; width: 100%; flex: 1;
+  display: grid;
   transform-style: preserve-3d; transition: transform 0.75s var(--ease-spring);
 }
 .flip-card.flipped { transform: rotateY(180deg); }
 .flip-face {
-  position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
-  padding: 22px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;
+  grid-area: 1 / 1; position: relative; width: 100%;
+  backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  overflow: hidden;
   background: linear-gradient(148deg, rgba(11, 46, 37, 0.94), rgba(5, 19, 15, 0.97));
   border-color: rgba(244, 201, 93, 0.34);
+}
+.flip-front {
+  transform: rotateY(0deg);
+  z-index: 2;
 }
 .flip-back {
   transform: rotateY(180deg);
   background: linear-gradient(148deg, rgba(28, 35, 18, 0.96), rgba(5, 19, 16, 0.97));
+  pointer-events: none;
 }
+.flip-card.flipped .flip-front { pointer-events: none; }
+.flip-card.flipped .flip-back { pointer-events: auto; }
 .holo-glare {
   position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(254, 243, 181, 0.18), rgba(52, 211, 153, 0.07) 38%, transparent 70%);
@@ -702,7 +713,7 @@ html, body {
   color: var(--emerald-bright); white-space: nowrap; flex-shrink: 0;
 }
 
-.mutabaah-center { position: relative; display: flex; align-items: center; gap: 22px; margin-top: 12px; }
+.mutabaah-center { position: relative; display: flex; align-items: center; gap: 22px; margin-top: 2px; }
 .ring-wrap { position: relative; width: 128px; height: 128px; flex-shrink: 0; }
 .progress-ring { width: 100%; height: 100%; transform: rotate(-90deg); }
 .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 10; }
@@ -916,8 +927,8 @@ html, body {
 .item-card:hover { border-color: rgba(244, 201, 93, 0.32); background: rgba(8, 25, 20, 0.9); }
 .item-main { flex: 1; min-width: 210px; }
 .item-title-row { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-bottom: 4px; }
-.item-title { font-weight: 700; font-size: 0.94rem; }
-.item-meta { font-size: 0.78rem; color: var(--text-soft); line-height: 1.48; }
+.item-title { font-weight: 700; font-size: 0.94rem; overflow-wrap: anywhere; }
+.item-meta { font-size: 0.78rem; color: var(--text-soft); line-height: 1.48; overflow-wrap: anywhere; }
 .item-note {
   margin-top: 8px; padding: 8px 11px; border-radius: 9px;
   background: rgba(255, 255, 255, 0.035); font-size: 0.78rem; color: #d1fae5;
@@ -932,19 +943,21 @@ html, body {
 .score-pill span { font-size: 0.66rem; color: #fde68a; }
 
 /* True Olympic Podium on Desktop */
-.podium-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; align-items: end; }
+.podium-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 18px; align-items: end; }
+.podium-grid.has-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .podium-card {
   padding: 20px 14px; border-radius: var(--radius-xl); text-align: center;
   background: rgba(7, 25, 21, 0.88); border: 1px solid var(--hairline);
 }
 .podium-card.rank-1 {
-  order: 2; padding-top: 26px; padding-bottom: 24px;
+  padding-top: 24px; padding-bottom: 22px;
   border-color: var(--border-gold);
   background: linear-gradient(160deg, rgba(244, 201, 93, 0.2), rgba(7, 25, 21, 0.94));
   box-shadow: 0 14px 36px rgba(244, 201, 93, 0.16);
 }
-.podium-card.rank-2 { order: 1; }
-.podium-card.rank-3 { order: 3; }
+.podium-grid.has-3 .podium-card.rank-1 { order: 2; }
+.podium-grid.has-3 .podium-card.rank-2 { order: 1; }
+.podium-grid.has-3 .podium-card.rank-3 { order: 3; }
 
 .podium-rank-badge {
   width: 42px; height: 42px; border-radius: 50%; margin: 0 auto 10px;
@@ -975,8 +988,8 @@ html, body {
   color: var(--gold-light); font-family: "Outfit", sans-serif;
   font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em;
 }
-.log-detail-txt { color: var(--text-main); font-weight: 600; line-height: 1.42; }
-.log-actor-txt { font-size: 0.74rem; color: var(--text-soft); }
+.log-detail-txt { color: var(--text-main); font-weight: 600; line-height: 1.42; overflow-wrap: anywhere; }
+.log-actor-txt { font-size: 0.74rem; color: var(--text-soft); overflow-wrap: anywhere; }
 .log-time-chip {
   font-size: 0.71rem; color: var(--text-soft); white-space: nowrap;
   padding: 2px 9px; border-radius: 99px;
@@ -1001,20 +1014,35 @@ html, body {
    MODALS & MUSHAF DIGITAL
    ============================================================================ */
 .modal-backdrop {
-  position: fixed; inset: 0; z-index: 200;
+  position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+  height: 100vh; height: 100dvh;
+  z-index: 200;
   background: rgba(1, 8, 6, 0.84); backdrop-filter: blur(12px);
   display: flex; align-items: center; justify-content: center;
-  padding: 14px; animation: fadeIn 0.2s ease;
+  padding: 16px; animation: fadeIn 0.2s ease;
+  overscroll-behavior: contain;
 }
 .modal-card {
-  width: 100%; max-width: 540px; max-height: 90vh; overflow-y: auto;
-  padding: 22px; background: var(--surface-elevated); border-color: var(--hairline-strong);
+  width: 100%; max-width: 540px;
+  max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px);
+  overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 0 22px 22px;
+  background: var(--surface-elevated); border-color: var(--hairline-strong);
   animation: modalPop 0.28s var(--ease-spring);
 }
 .modal-lg { max-width: 660px; }
 .modal-xl { max-width: 920px; }
-.modal-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
-.modal-title { font-family: "Outfit", sans-serif; font-size: 1.24rem; line-height: 1.2; letter-spacing: -0.015em; }
+#modal-mushaf { z-index: 240; }
+.modal-header {
+  position: sticky; top: 0; z-index: 15;
+  background: rgba(7, 21, 18, 0.98);
+  padding: 20px 0 13px; margin-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+}
+.modal-header > div { min-width: 0; flex: 1; }
+.modal-title { font-family: "Outfit", sans-serif; font-size: 1.24rem; line-height: 1.22; letter-spacing: -0.015em; }
 .modal-close {
   width: 36px; height: 36px; border-radius: 10px;
   background: rgba(255, 255, 255, 0.06); border: 1px solid var(--hairline-strong);
@@ -1303,16 +1331,19 @@ html, body {
 /* ============================================================================
    RESPONSIVE BREAKPOINTS (TABLET & MOBILE — NATIVE APP PERFECTION)
    ============================================================================ */
-@media (max-width: 980px) {
+@media (max-width: 1160px) {
   .hide-md { display: none !important; }
+  .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 980px) {
   .auth-wrapper { grid-template-columns: 1fr; gap: 18px; max-width: 520px; }
   .auth-card { max-height: none; overflow: visible; }
   .app-body { grid-template-columns: 1fr; }
   .sidebar { display: none; }
   .mobile-nav { display: flex; }
   .app-container { padding: 14px 14px calc(86px + env(safe-area-inset-bottom)); }
-  .beranda-grid { grid-template-columns: 1fr; }
-  .kpi-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .beranda-grid { grid-template-columns: 1fr; align-items: start; }
 }
 
 @media (max-width: 640px) {
@@ -1367,7 +1398,7 @@ html, body {
   .panel-header.wrap > .btn { width: 100%; }
   .header-actions-row { width: 100%; }
   .search-wrap { max-width: none; min-width: 0; }
-  .filter-pills { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .filter-pills { max-width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .filter-pills::-webkit-scrollbar { display: none; }
 
   /* Faculty Rows */
@@ -1375,29 +1406,42 @@ html, body {
   .fak-fullname { font-size: 0.79rem; }
   .fak-stat-chip { font-size: 0.68rem; padding: 3px 8px; }
 
-  /* 3D Mutaba'ah & Action Tiles */
-  .flip-scene, .flip-card { min-height: 368px; }
-  .flip-face { padding: 17px; border-radius: 18px; }
+  /* 3D Mutaba'ah & Action Tiles (Auto-Height Grid — Zero Clipping, Zero Overlap) */
+  .flip-scene { display: block; height: auto; }
+  .flip-card { display: grid; height: auto; min-height: 0; }
+  .flip-face { padding: 17px; border-radius: 18px; gap: 14px; }
   .mutabaah-center { flex-direction: column; gap: 14px; }
-  .ring-wrap { width: 112px; height: 112px; }
-  .mutabaah-metrics { width: 100%; }
+  .ring-wrap { width: 114px; height: 114px; }
+  .mutabaah-metrics { width: 100%; gap: 8px; }
   .quick-panel { padding: 16px; border-radius: 18px; }
   .action-tile { padding: 12px; border-radius: 14px; }
 
   /* Items & Olympic Podium Mobile Stack */
   .item-card { padding: 13px; border-radius: 14px; }
+  .item-main { min-width: 0; width: 100%; }
   .item-right { width: 100%; justify-content: flex-end; padding-top: 9px; border-top: 1px solid var(--hairline); }
-  .podium-grid { grid-template-columns: 1fr; gap: 10px; }
-  .podium-card.rank-1, .podium-card.rank-2, .podium-card.rank-3 { order: initial; padding: 16px 14px; }
+  .podium-grid, .podium-grid.has-3 { grid-template-columns: 1fr; gap: 10px; }
+  .podium-grid.has-3 .podium-card.rank-1, .podium-grid.has-3 .podium-card.rank-2, .podium-grid.has-3 .podium-card.rank-3 { order: initial; }
+  .podium-card.rank-1, .podium-card.rank-2, .podium-card.rank-3 { padding: 16px 14px; }
   .surah-grid { grid-template-columns: 1fr; gap: 10px; }
 
-  /* Modals Bottom Sheet Style */
-  .modal-backdrop { padding: 8px; align-items: flex-end; }
-  .modal-card { padding: 18px 14px; border-radius: 22px 22px 14px 14px; max-height: 92vh; }
+  /* Modals Mobile — Dynamic Viewport Safe (Top Header & Close Button Always Visible!) */
+  .modal-backdrop {
+    padding: max(12px, env(safe-area-inset-top)) 10px max(12px, env(safe-area-inset-bottom));
+    align-items: center;
+  }
+  .modal-card {
+    padding: 0 14px 16px;
+    border-radius: 20px;
+    max-height: calc(100vh - 28px);
+    max-height: calc(100dvh - 24px);
+  }
+  .modal-header { padding: 15px 0 11px; margin-bottom: 12px; }
+  .modal-title { font-size: 1.12rem; }
   .kartu-action-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .kartu-action-bar #btn-download-kartu-pdf { grid-column: 1 / -1; width: 100%; }
-  .kartu-action-bar .btn { width: 100%; }
-  .kartu-preview-viewport { padding: 10px; border-radius: 14px; }
+  .kartu-action-bar .btn { width: 100%; padding: 10px 10px; }
+  .kartu-preview-viewport { padding: 8px; border-radius: 14px; }
 
   .log-row { padding: 12px 13px; }
   .log-time-chip { font-size: 0.68rem; }
