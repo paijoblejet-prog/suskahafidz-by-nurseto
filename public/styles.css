@@ -1328,6 +1328,229 @@ body.modal-open { overflow: hidden; touch-action: none; }
   border: 1px dashed var(--hairline-strong); border-radius: 14px;
 }
 
+
+/* ============================================================================
+   RUANG MURAJA'AH MAHASISWA (KUIS SAMBUNG AYAT • TARGET KHATAM • RAPOR PRIBADI)
+   ============================================================================ */
+.emerald-txt { color: var(--emerald-bright); }
+
+.murajaah-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 15px;
+  background: rgba(2, 11, 9, 0.8);
+  border: 1px solid var(--hairline);
+  margin-bottom: 18px;
+}
+.m-tab-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 10px 12px; border-radius: 11px; border: 1px solid transparent;
+  background: transparent; color: var(--text-soft);
+  font-family: inherit; font-size: 0.84rem; font-weight: 700;
+  cursor: pointer; transition: all 0.22s var(--ease-spring);
+  white-space: nowrap;
+}
+.m-tab-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+.m-tab-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.04); }
+.m-tab-btn.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(244, 201, 93, 0.16));
+  border-color: rgba(52, 211, 153, 0.44);
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(16, 185, 129, 0.16);
+}
+.m-tab-btn.active svg { color: var(--gold-light); }
+
+.m-panel { display: none; animation: fadeSlideIn 0.32s var(--ease-spring); }
+.m-panel.active { display: block; }
+
+/* --- Sub-panel 1: Kuis Sambung Ayat --- */
+.quiz-controls-bar {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 12px; margin-bottom: 16px;
+}
+.quiz-source-wrap { flex: 1 1 240px; min-width: 0; }
+.quiz-source-wrap label {
+  display: block; font-size: 0.74rem; font-weight: 700; color: var(--text-soft); margin-bottom: 5px;
+}
+.quiz-source-wrap select {
+  width: 100%; padding: 10px 13px; border-radius: 11px;
+  background: rgba(2, 11, 9, 0.88); border: 1px solid var(--hairline-strong);
+  color: var(--text-main); font-family: inherit; font-size: 0.86rem; outline: none;
+}
+.quiz-source-wrap select:focus { border-color: var(--gold); }
+
+.quiz-stats-strip { display: flex; gap: 8px; flex-shrink: 0; }
+.qstat-pill {
+  padding: 7px 13px; border-radius: 11px; min-width: 68px; text-align: center;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--hairline);
+}
+.qstat-pill span { display: block; font-size: 0.65rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.qstat-pill strong { display: block; font-family: "Outfit", sans-serif; font-size: 1.15rem; font-weight: 900; line-height: 1.15; font-variant-numeric: tabular-nums; }
+
+.quiz-stage {
+  padding: 20px; border-radius: 18px;
+  background: linear-gradient(160deg, rgba(6, 25, 20, 0.92), rgba(3, 14, 11, 0.94));
+  border: 1px solid rgba(244, 201, 93, 0.24);
+}
+.quiz-prompt-head {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 10px; margin-bottom: 14px;
+}
+.quiz-prompt-actions { display: flex; gap: 7px; flex-wrap: wrap; }
+
+.quiz-prompt-arab {
+  font-family: "Amiri", serif;
+  font-size: clamp(1.6rem, 3.4vw, 2.25rem);
+  line-height: 2.1; text-align: right; direction: rtl; color: #fffbeb;
+  padding: 18px 20px; border-radius: 14px;
+  background: rgba(244, 201, 93, 0.06); border: 1px solid rgba(244, 201, 93, 0.2);
+  margin-bottom: 12px;
+}
+.quiz-prompt-trans {
+  padding: 10px 14px; border-radius: 11px; margin-bottom: 12px;
+  background: rgba(255, 255, 255, 0.035); border-left: 3px solid var(--emerald-bright);
+  font-size: 0.82rem; color: var(--text-soft);
+}
+.quiz-ask-label {
+  font-size: 0.83rem; font-weight: 700; color: var(--gold-light);
+  margin-bottom: 11px;
+}
+
+.quiz-options-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+  margin-bottom: 14px;
+}
+.quiz-opt-btn {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  width: 100%; padding: 14px 16px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04); border: 1px solid var(--hairline-strong);
+  color: var(--text-main); cursor: pointer; text-align: right;
+  transition: transform 0.2s var(--ease-spring), border-color 0.2s, background 0.2s;
+}
+.quiz-opt-btn:hover:not(:disabled) {
+  border-color: var(--gold); background: rgba(244, 201, 93, 0.09); transform: translateY(-2px);
+}
+.quiz-opt-btn:disabled { cursor: default; }
+.quiz-opt-key {
+  width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid var(--hairline-strong);
+  color: var(--text-soft); font-family: "Outfit", sans-serif; font-weight: 800; font-size: 0.8rem;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.quiz-opt-arab {
+  flex: 1; font-family: "Amiri", serif; font-size: clamp(1.28rem, 2.4vw, 1.58rem);
+  line-height: 1.9; direction: rtl; text-align: right; color: #f8fafc;
+}
+.quiz-opt-btn.is-correct {
+  border-color: var(--emerald-bright) !important;
+  background: rgba(16, 185, 129, 0.2) !important;
+  box-shadow: 0 0 22px rgba(16, 185, 129, 0.22);
+}
+.quiz-opt-btn.is-correct .quiz-opt-key { background: var(--emerald-bright); color: #02140e; border-color: var(--emerald-bright); }
+.quiz-opt-btn.is-wrong {
+  border-color: var(--danger) !important;
+  background: rgba(244, 63, 94, 0.18) !important;
+}
+.quiz-opt-btn.is-wrong .quiz-opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
+
+.quiz-feedback {
+  padding: 11px 14px; border-radius: 12px; font-size: 0.83rem; font-weight: 700;
+  margin-bottom: 14px;
+}
+.quiz-feedback.ok { background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(52, 211, 153, 0.45); color: #6ee7b7; }
+.quiz-feedback.bad { background: rgba(244, 63, 94, 0.16); border: 1px solid rgba(244, 63, 94, 0.45); color: #fda4af; }
+
+.quiz-footer-actions {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  padding-top: 12px; border-top: 1px solid var(--hairline);
+}
+
+/* --- Sub-panel 2: Target Khatam Juz 30 --- */
+.target-config-box {
+  padding: 18px; border-radius: 16px;
+  background: rgba(4, 17, 14, 0.75); border: 1px solid var(--hairline);
+  margin-bottom: 16px;
+}
+.target-config-head {
+  display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap;
+  gap: 12px; margin-bottom: 14px;
+}
+.target-config-head h4, .target-plan-panel h4, .rapor-card h4, .rapor-notes-panel h4 {
+  font-family: "Outfit", sans-serif; font-size: 1.06rem; margin-bottom: 3px;
+}
+.target-date-picker { min-width: 175px; }
+.target-date-picker label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-soft); margin-bottom: 4px; }
+.target-date-picker input {
+  width: 100%; padding: 9px 12px; border-radius: 10px;
+  background: rgba(2, 11, 9, 0.9); border: 1px solid var(--hairline-strong);
+  color: var(--text-main); font-family: inherit; font-size: 0.84rem; outline: none;
+  color-scheme: dark;
+}
+.target-date-picker input:focus { border-color: var(--gold); }
+.target-presets { display: flex; flex-wrap: wrap; gap: 7px; }
+
+.target-metrics-grid {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+  margin-bottom: 18px;
+}
+.target-kpi {
+  padding: 16px; border-radius: 16px;
+  background: rgba(5, 20, 16, 0.85); border: 1px solid var(--hairline);
+  border-top: 2px solid var(--hairline-strong);
+}
+.target-kpi.gold { border-top-color: var(--gold); }
+.target-kpi.emerald { border-top-color: var(--emerald-bright); }
+.target-kpi span { display: block; font-size: 0.73rem; color: var(--text-soft); font-weight: 600; }
+.target-kpi strong { display: block; font-family: "Outfit", sans-serif; font-size: 1.65rem; font-weight: 900; line-height: 1.15; margin: 4px 0 2px; font-variant-numeric: tabular-nums; }
+.target-kpi small { font-size: 0.73rem; color: var(--text-muted); }
+
+/* --- Sub-panel 3: Rapor Pribadi --- */
+.rapor-top-grid {
+  display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 14px;
+  margin-bottom: 18px;
+}
+.rapor-card {
+  padding: 18px; border-radius: 16px;
+  background: rgba(5, 19, 16, 0.84); border: 1px solid var(--hairline);
+  display: flex; flex-direction: column;
+}
+.rapor-bars { display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; }
+.rapor-bar-top { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; margin-bottom: 5px; }
+.rapor-bar-top span { color: var(--text-soft); }
+.rapor-bar-top strong { font-family: "Outfit", sans-serif; color: var(--gold-light); font-size: 0.94rem; font-variant-numeric: tabular-nums; }
+
+.rapor-insight-box {
+  margin-top: auto; padding: 11px 13px; border-radius: 12px;
+  background: rgba(16, 185, 129, 0.09); border: 1px dashed rgba(52, 211, 153, 0.32);
+  font-size: 0.8rem; color: #d1fae5; line-height: 1.5;
+}
+
+.rapor-mini-stats {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px;
+  margin: 12px 0 14px;
+}
+.rm-stat {
+  padding: 10px 12px; border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035); border: 1px solid var(--hairline);
+}
+.rm-stat.emerald { border-color: rgba(52, 211, 153, 0.25); }
+.rm-stat.amber { border-color: rgba(251, 191, 36, 0.25); }
+.rm-stat.rose { border-color: rgba(244, 63, 94, 0.25); }
+.rm-lbl { display: block; font-size: 0.7rem; color: var(--text-soft); }
+.rm-stat strong { display: block; font-family: "Outfit", sans-serif; font-size: 1.35rem; font-weight: 900; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.rm-stat.emerald strong { color: var(--emerald-bright); }
+.rm-stat.amber strong { color: var(--amber); }
+.rm-stat.rose strong { color: #fda4af; }
+
+.rapor-overall-box {
+  margin-top: auto; padding: 12px 14px; border-radius: 13px;
+  background: rgba(244, 201, 93, 0.09); border: 1px solid rgba(244, 201, 93, 0.26);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.rapor-overall-val { font-family: "Outfit", sans-serif; font-size: 1.85rem; font-weight: 900; line-height: 1.05; }
+
 /* ============================================================================
    RESPONSIVE BREAKPOINTS (TABLET & MOBILE — NATIVE APP PERFECTION)
    ============================================================================ */
@@ -1344,6 +1567,7 @@ body.modal-open { overflow: hidden; touch-action: none; }
   .mobile-nav { display: flex; }
   .app-container { padding: 14px 14px calc(86px + env(safe-area-inset-bottom)); }
   .beranda-grid { grid-template-columns: 1fr; align-items: start; }
+  .rapor-top-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -1446,6 +1670,33 @@ body.modal-open { overflow: hidden; touch-action: none; }
   .log-row { padding: 12px 13px; }
   .log-time-chip { font-size: 0.68rem; }
   .otp-digit { height: 46px; font-size: 1.3rem; }
+
+  /* Muraja'ah Hub Mobile Optimization */
+  .murajaah-tabs { gap: 4px; padding: 4px; }
+  .m-tab-btn { flex-direction: column; gap: 4px; padding: 8px 4px; font-size: 0.72rem; }
+  .quiz-stats-strip { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+  .quiz-stage { padding: 14px 12px; }
+  .quiz-prompt-arab { padding: 14px 12px; font-size: 1.55rem; }
+  .quiz-options-grid { grid-template-columns: 1fr; gap: 8px; }
+  .quiz-opt-btn { padding: 12px; }
+  .quiz-footer-actions .btn { flex: 1; }
+  .target-config-box { padding: 14px 12px; }
+  .target-date-picker { width: 100%; }
+  .target-presets { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+  .target-presets::-webkit-scrollbar { display: none; }
+  .target-metrics-grid { grid-template-columns: 1fr; gap: 9px; }
+  .target-kpi {
+    padding: 13px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 2px 12px;
+  }
+  .target-kpi span { grid-column: 1; grid-row: 1; }
+  .target-kpi small { grid-column: 1; grid-row: 2; }
+  .target-kpi strong { grid-column: 2; grid-row: 1 / 3; font-size: 1.32rem; margin: 0; text-align: right; }
+
   .toast-container { left: 12px; right: 12px; max-width: none; top: 10px; }
 }
 

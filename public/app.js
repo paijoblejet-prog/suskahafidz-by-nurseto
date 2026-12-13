@@ -29,6 +29,18 @@ const STATE = {
   activeView: null,
   kartuZoomed: false,
 
+  // Muraja'ah Hub state (Kuis Sambung Ayat + Target Khatam + Rapor Pribadi)
+  murajaahSubtab: "quiz",
+  ayatCache: {},
+  quizSource: "random_all",
+  quizCurrent: null,
+  quizAnswered: false,
+  quizShowTrans: false,
+  quizScoreOk: 0,
+  quizScoreTotal: 0,
+  quizStreak: 0,
+  targetOrder: "short",
+
   // OTP state
   pendingRegForm: null,
   otpExpiryTimer: null,
@@ -68,6 +80,7 @@ const ICONS = {
   sprout: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></svg>`,
   flame: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`,
   crown: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7zm3 16h14"/></svg>`,
+  sparkles: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>`,
   award: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
 };
 
@@ -787,6 +800,13 @@ function logout(notify = true) {
   stopQuranAudio();
   STATE.token = null;
   STATE.user = null;
+  STATE.quizCurrent = null;
+  STATE.quizScoreOk = 0;
+  STATE.quizScoreTotal = 0;
+  STATE.quizStreak = 0;
+  if ($("#quiz-score-ok")) $("#quiz-score-ok").textContent = "0";
+  if ($("#quiz-score-total")) $("#quiz-score-total").textContent = "0";
+  if ($("#quiz-score-streak")) $("#quiz-score-streak").textContent = "0";
   localStorage.removeItem("shf_token");
   $("#app-shell").classList.add("hidden");
   $("#auth-screen").classList.remove("hidden");
@@ -798,7 +818,8 @@ const VIEW_TITLES = {
   "view-mhs-beranda": "Beranda Mahasiswa",
   "view-mhs-surah": "Peta 37 Surah Juz 30",
   "view-mhs-setoran": "Riwayat & Tiket Setoran",
-  "view-mhs-peringkat": "Papan Peringkat Hafidz",
+  "view-mhs-murajaah": "Ruang Muraja'ah & Evaluasi",
+  "view-mhs-peringkat": "Pantauan Capaian Hafidz",
   "view-msr-antrean": "Antrean Penilaian Setoran",
   "view-adm-overview": "Statistik & Ringkasan Kampus",
   "view-adm-users": "Manajemen Pengguna",
@@ -857,7 +878,7 @@ const NAV_CONFIG = {
     { id: "view-mhs-beranda", icon: ICONS.home, label: "Beranda" },
     { id: "view-mhs-surah", icon: ICONS.book, label: "37 Surah" },
     { id: "view-mhs-setoran", icon: ICONS.ticket, label: "Setoran" },
-    { id: "view-mhs-peringkat", icon: ICONS.trophy, label: "Peringkat" },
+    { id: "view-mhs-murajaah", icon: ICONS.sparkles, label: "Muraja'ah" },
   ],
   musyrif: [
     { id: "view-msr-antrean", icon: ICONS.clipboard, label: "Antrean" },
@@ -881,6 +902,7 @@ function setupRoleNavigation() {
 }
 
 async function switchView(viewId) {
+  stopQuranAudio();
   STATE.activeView = viewId;
   $$(".view-section").forEach((s) => s.classList.add("hidden"));
   const target = $(`#${viewId}`);
@@ -892,6 +914,7 @@ async function switchView(viewId) {
   if (viewId === "view-mhs-beranda") await renderMhsBeranda();
   if (viewId === "view-mhs-surah") await loadAndRenderSurah();
   if (viewId === "view-mhs-setoran") await loadAndRenderMhsSetoran();
+  if (viewId === "view-mhs-murajaah") await loadAndRenderMurajaah();
   if (viewId === "view-mhs-peringkat") await loadAndRenderLeaderboard();
   if (viewId === "view-msr-antrean") await loadAndRenderMusyrifQueue();
   if (viewId === "view-adm-overview") await loadAndRenderAdminOverview();
@@ -1104,6 +1127,401 @@ async function loadAndRenderLeaderboard() {
           <div class="item-meta">NIM ${escapeHtml(r.nim_nip)} • ${escapeHtml(r.prodi || "-")} • Rata-rata: ${r.rata_rata_nilai}</div>
         </div>
         <div class="item-right"><div class="score-pill"><strong>${r.total_surah_lulus}/37</strong><span>${r.persen_surah}% Juz 30</span></div></div>
+      </div>`
+    )
+    .join("");
+}
+
+// ============================================================================
+// 6B. RUANG MURAJA'AH MAHASISWA (KUIS SAMBUNG AYAT • TARGET KHATAM • RAPOR)
+// ============================================================================
+function getTargetStorageKey() {
+  return `shf_target_date_${STATE.user?.id || "mhs"}`;
+}
+
+function addDaysIso(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + Number(days || 30));
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+async function loadAndRenderMurajaah() {
+  try {
+    const [surahs, setorans] = await Promise.all([
+      STATE.surahList.length ? Promise.resolve(STATE.surahList) : api("/api/surah"),
+      api("/api/setoran/saya"),
+    ]);
+    STATE.surahList = surahs;
+    STATE.mySetoranList = setorans;
+    populateSurahDropdown();
+    populateQuizSurahSelect();
+    renderTargetKhatam();
+    renderRaporPribadi();
+    if (!STATE.quizCurrent) {
+      await loadNextQuizQuestion();
+    }
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+function switchMurajaahSubtab(tab) {
+  STATE.murajaahSubtab = tab;
+  $$("#murajaah-subtabs .m-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.mtab === tab));
+  ["quiz", "target", "rapor"].forEach((t) => {
+    $(`#mtab-${t}`)?.classList.toggle("active", t === tab);
+  });
+  if (tab !== "quiz") stopQuranAudio();
+  if (tab === "target") renderTargetKhatam();
+  if (tab === "rapor") renderRaporPribadi();
+}
+
+function populateQuizSurahSelect() {
+  const sel = $("#quiz-surah-select");
+  if (!sel) return;
+  const lulusCount = STATE.surahList.filter((s) => s.status_saya === "lulus").length;
+  const sorted = [...STATE.surahList].sort((a, b) => a.nomor_surah - b.nomor_surah);
+  const currentVal = STATE.quizSource || "random_all";
+
+  sel.innerHTML =
+    `<option value="random_all">Acak (Seluruh 37 Surah Juz 30)</option>` +
+    `<option value="random_lulus">Acak (Surah Lulus Saya — ${lulusCount} surah)</option>` +
+    `<optgroup label="Pilih Surah Tertentu">` +
+    sorted
+      .map(
+        (s) =>
+          `<option value="${s.nomor_surah}">${s.nomor_surah}. ${escapeHtml(s.nama_latin)} (${s.jumlah_ayat} ayat)${s.status_saya === "lulus" ? " ✓" : ""}</option>`
+      )
+      .join("") +
+    `</optgroup>`;
+
+  if ([...sel.options].some((o) => o.value === currentVal)) {
+    sel.value = currentVal;
+  }
+}
+
+async function fetchSurahAyatCached(nomorSurah) {
+  const key = Number(nomorSurah);
+  if (STATE.ayatCache[key]) return STATE.ayatCache[key];
+  const data = await api(`/api/surah/${key}/ayat`);
+  STATE.ayatCache[key] = data;
+  return data;
+}
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+async function loadNextQuizQuestion() {
+  stopQuranAudio();
+  STATE.quizAnswered = false;
+  STATE.quizShowTrans = false;
+
+  const grid = $("#quiz-options-grid");
+  const fb = $("#quiz-feedback");
+  const transEl = $("#quiz-prompt-trans");
+  if (fb) fb.classList.add("hidden");
+  if (transEl) transEl.classList.add("hidden");
+  $("#quiz-prompt-arab").textContent = "Menyiapkan ayat...";
+  if (grid) grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">Memuat pilihan sambung ayat...</div>`;
+
+  if (!STATE.surahList.length) {
+    STATE.surahList = await api("/api/surah");
+  }
+
+  let targetSurahNo = 78;
+  const src = STATE.quizSource || "random_all";
+
+  if (src === "random_lulus") {
+    const lulusPool = STATE.surahList.filter((s) => s.status_saya === "lulus" && s.jumlah_ayat >= 3);
+    if (lulusPool.length > 0) {
+      targetSurahNo = lulusPool[Math.floor(Math.random() * lulusPool.length)].nomor_surah;
+    } else {
+      showToast("Belum ada surah lulus, otomatis memakai soal acak Juz 30.", "gold");
+      const allPool = STATE.surahList.filter((s) => s.jumlah_ayat >= 4);
+      targetSurahNo = allPool[Math.floor(Math.random() * allPool.length)]?.nomor_surah || 78;
+    }
+  } else if (src === "random_all") {
+    const allPool = STATE.surahList.filter((s) => s.jumlah_ayat >= 4);
+    targetSurahNo = allPool[Math.floor(Math.random() * allPool.length)]?.nomor_surah || 78;
+  } else {
+    targetSurahNo = Number(src) || 78;
+  }
+
+  try {
+    const data = await fetchSurahAyatCached(targetSurahNo);
+    const ayats = data.ayat || [];
+    if (ayats.length < 2) {
+      $("#quiz-prompt-arab").textContent = "Data ayat tidak mencukupi.";
+      return;
+    }
+
+    const promptIdx = Math.floor(Math.random() * (ayats.length - 1));
+    const promptAyat = ayats[promptIdx];
+    const correctAyat = ayats[promptIdx + 1];
+
+    // Kumpulkan pengecoh dari surah yang sama terlebih dahulu
+    let distractorPool = ayats.filter((_, i) => i !== promptIdx && i !== promptIdx + 1);
+
+    // Jika surah sangat pendek (3–4 ayat seperti Al-Kautsar/Al-Asr), ambil pengecoh tambahan dari Al-Ikhlas/Al-Falaq/An-Nas
+    if (distractorPool.length < 3) {
+      const backupNo = targetSurahNo === 114 ? 113 : 114;
+      const backupData = await fetchSurahAyatCached(backupNo).catch(() => null);
+      if (backupData?.ayat) {
+        distractorPool = distractorPool.concat(
+          backupData.ayat.filter((a) => a.teks_arab !== correctAyat.teks_arab && a.teks_arab !== promptAyat.teks_arab)
+        );
+      }
+    }
+
+    const pickedDistractors = shuffleArr(distractorPool).slice(0, 3);
+    const options = shuffleArr([
+      { text: correctAyat.teks_arab, nomor: correctAyat.nomor_ayat, isCorrect: true },
+      ...pickedDistractors.map((d) => ({ text: d.teks_arab, nomor: d.nomor_ayat, isCorrect: false })),
+    ]);
+
+    STATE.quizCurrent = {
+      surah: data.surah,
+      promptAyat,
+      correctAyat,
+      options,
+    };
+
+    $("#quiz-surah-chip").textContent = `${data.surah.nomor_surah}. ${data.surah.nama_latin.toUpperCase()} • AYAT ${promptAyat.nomor_ayat}`;
+    $("#quiz-prompt-arab").textContent = promptAyat.teks_arab;
+    $("#quiz-prompt-trans").textContent = `${promptAyat.teks_latin ? promptAyat.teks_latin + " — " : ""}"${promptAyat.terjemahan_id || ""}"`;
+    $("#quiz-ask-label").textContent = `Pilih lanjutan ayat berikutnya (Ayat ${correctAyat.nomor_ayat}):`;
+
+    const audioBtn = $("#btn-quiz-audio");
+    if (audioBtn) audioBtn.classList.toggle("hidden", !promptAyat.audio_url);
+
+    const letters = ["A", "B", "C", "D"];
+    grid.innerHTML = options
+      .map(
+        (opt, i) => `<button type="button" class="quiz-opt-btn" data-opt-idx="${i}" onclick="answerQuizOption(${i})">
+          <span class="quiz-opt-key">${letters[i]}</span>
+          <span class="quiz-opt-arab">${escapeHtml(opt.text)}</span>
+        </button>`
+      )
+      .join("");
+  } catch (err) {
+    $("#quiz-prompt-arab").textContent = "Gagal memuat soal latihan.";
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+window.answerQuizOption = function (optIdx) {
+  if (STATE.quizAnswered || !STATE.quizCurrent) return;
+  STATE.quizAnswered = true;
+  STATE.quizScoreTotal++;
+
+  const chosen = STATE.quizCurrent.options[optIdx];
+  const btns = $$("#quiz-options-grid .quiz-opt-btn");
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    const opt = STATE.quizCurrent.options[i];
+    if (opt.isCorrect) btn.classList.add("is-correct");
+    else if (i === optIdx && !opt.isCorrect) btn.classList.add("is-wrong");
+  });
+
+  const fb = $("#quiz-feedback");
+  if (chosen.isCorrect) {
+    STATE.quizScoreOk++;
+    STATE.quizStreak++;
+    playChime("success");
+    if (STATE.quizStreak > 0 && STATE.quizStreak % 5 === 0) launchConfetti(60);
+    fb.className = "quiz-feedback ok";
+    fb.textContent = `MasyaAllah, tepat! Lanjutan Ayat ${STATE.quizCurrent.promptAyat.nomor_ayat} adalah Ayat ${STATE.quizCurrent.correctAyat.nomor_ayat} Surah ${STATE.quizCurrent.surah.nama_latin}.`;
+  } else {
+    STATE.quizStreak = 0;
+  if ($("#quiz-score-ok")) $("#quiz-score-ok").textContent = "0";
+  if ($("#quiz-score-total")) $("#quiz-score-total").textContent = "0";
+  if ($("#quiz-score-streak")) $("#quiz-score-streak").textContent = "0";
+    fb.className = "quiz-feedback bad";
+    fb.textContent = `Belum tepat — jawaban benar ditandai hijau (Ayat ${STATE.quizCurrent.correctAyat.nomor_ayat}). Coba muroja'ah lagi ya!`;
+  }
+
+  $("#quiz-score-ok").textContent = STATE.quizScoreOk;
+  $("#quiz-score-total").textContent = STATE.quizScoreTotal;
+  $("#quiz-score-streak").textContent = STATE.quizStreak;
+};
+
+function renderTargetKhatam() {
+  const dateInput = $("#target-date-input");
+  if (!dateInput) return;
+
+  const minDate = addDaysIso(1);
+  dateInput.min = minDate;
+
+  let savedDate = localStorage.getItem(getTargetStorageKey());
+  if (!savedDate || new Date(savedDate) <= new Date()) {
+    savedDate = addDaysIso(30);
+    localStorage.setItem(getTargetStorageKey(), savedDate);
+  }
+  dateInput.value = savedDate;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const tgt = new Date(savedDate + "T00:00:00");
+  const diffDays = Math.max(1, Math.ceil((tgt - today) / (1000 * 60 * 60 * 24)));
+
+  // Highlight preset button if matches roughly
+  $$("#target-presets .filter-pill").forEach((b) => {
+    b.classList.toggle("active", Math.abs(Number(b.dataset.days) - diffDays) <= 1);
+  });
+
+  const remaining = STATE.surahList.filter((s) => s.status_saya !== "lulus");
+  const sisaSurah = remaining.length;
+  const sisaAyat = remaining.reduce((acc, s) => acc + Number(s.jumlah_ayat || 0), 0);
+
+  $("#tgt-sisa-surah").textContent = sisaSurah === 0 ? "Khatam ★" : `${sisaSurah} Surah`;
+  $("#tgt-sisa-ayat").textContent = sisaSurah === 0 ? "Seluruh 564 ayat tuntas!" : `${sisaAyat} ayat tersisa`;
+  $("#tgt-sisa-hari").textContent = `${diffDays} hari menuju target`;
+
+  if (sisaSurah === 0) {
+    $("#tgt-ayat-hari").textContent = "Muraja'ah";
+    $("#tgt-pace-label").textContent = "Jaga Hafalan 37/37";
+    $("#tgt-surah-minggu").textContent = "Tuntas";
+  } else {
+    const ayatPerDay = Math.max(1, Math.ceil(sisaAyat / diffDays));
+    const surahPerWeek = Math.max(1, Math.ceil((sisaSurah / diffDays) * 7));
+    $("#tgt-ayat-hari").textContent = `${ayatPerDay} ayat/hari`;
+    $("#tgt-surah-minggu").textContent = `~${surahPerWeek} surah/mgg`;
+    $("#tgt-pace-label").textContent =
+      ayatPerDay <= 8 ? "Ritme Santai & Ringan" : ayatPerDay <= 20 ? "Ritme Ideal & Konsisten" : "Ritme Intensif";
+  }
+
+  const ordered = [...remaining].sort((a, b) =>
+    STATE.targetOrder === "short" ? b.nomor_surah - a.nomor_surah : a.nomor_surah - b.nomor_surah
+  );
+
+  const listEl = $("#target-next-list");
+  if (!ordered.length) {
+    listEl.innerHTML = `<div class="empty-state">Alhamdulillah! Seluruh 37 surah Juz 30 sudah berstatus <strong>Lulus</strong>. Gunakan tab <strong>Kuis Ayat</strong> untuk menjaga kelancaran hafalan Anda.</div>`;
+    return;
+  }
+
+  const ayatPerDaySafe = Math.max(1, Math.ceil(sisaAyat / diffDays));
+  let cumAyat = 0;
+
+  listEl.innerHTML = ordered
+    .slice(0, 6)
+    .map((s, idx) => {
+      cumAyat += Number(s.jumlah_ayat || 0);
+      const estDay = Math.min(diffDays, Math.max(1, Math.ceil(cumAyat / ayatPerDaySafe)));
+      const stBadge =
+        s.status_saya === "menunggu"
+          ? `<span class="status-badge badge-menunggu">Menunggu</span>`
+          : s.status_saya === "revisi"
+          ? `<span class="status-badge badge-revisi">Revisi</span>`
+          : `<span class="card-chip" style="margin:0">Hari ke-${estDay}</span>`;
+
+      return `<div class="item-card" style="animation-delay:${idx * 30}ms">
+        <div class="item-main">
+          <div class="item-title-row">
+            <span class="surah-num-badge">${s.nomor_surah}</span>
+            <span class="item-title">${escapeHtml(s.nama_latin)} (${escapeHtml(s.nama_arab)})</span>
+            ${stBadge}
+          </div>
+          <div class="item-meta">${s.jumlah_ayat} Ayat • ${escapeHtml(s.arti)} • ${escapeHtml(s.tempat_turun)}</div>
+        </div>
+        <div class="item-right">
+          <button type="button" class="btn btn-outline btn-sm" onclick="openMushaf(${s.nomor_surah})">Mushaf</button>
+          <button type="button" class="btn btn-gold-soft btn-sm" onclick="openSetoranForSurah(${s.nomor_surah})">Setor</button>
+        </div>
+      </div>`;
+    })
+    .join("");
+}
+
+function renderRaporPribadi() {
+  const list = STATE.mySetoranList || [];
+  const activeList = list.filter((s) => s.status !== "dibatalkan");
+  const graded = activeList.filter((s) => s.nilai_tajwid != null && s.nilai_kelancaran != null && s.nilai_makhraj != null);
+
+  const cntLulus = activeList.filter((s) => s.status === "lulus").length;
+  const cntWait = activeList.filter((s) => s.status === "menunggu").length;
+  const cntRev = activeList.filter((s) => s.status === "revisi").length;
+
+  $("#rapor-cnt-total").textContent = activeList.length;
+  $("#rapor-cnt-lulus").textContent = cntLulus;
+  $("#rapor-cnt-wait").textContent = cntWait;
+  $("#rapor-cnt-rev").textContent = cntRev;
+
+  if (graded.length === 0) {
+    ["tajwid", "kelancaran", "makhraj"].forEach((k) => {
+      $(`#rapor-avg-${k}`).textContent = "-";
+      $(`#rapor-fill-${k}`).style.width = "0%";
+    });
+    $("#rapor-avg-overall").textContent = "0.0";
+    $("#rapor-predikat-badge").textContent = "Belum Dinilai";
+    $("#rapor-insight-box").innerHTML =
+      "Belum ada setoran yang dinilai Musyrif. Ajukan setoran pertama Anda untuk melihat analisis rata-rata Tajwid, Kelancaran, dan Makhraj secara pribadi.";
+  } else {
+    const avg = (arr) => arr.reduce((a, b) => a + Number(b || 0), 0) / arr.length;
+    const avgT = avg(graded.map((s) => s.nilai_tajwid));
+    const avgK = avg(graded.map((s) => s.nilai_kelancaran));
+    const avgM = avg(graded.map((s) => s.nilai_makhraj));
+    const avgAll = avg(graded.map((s) => s.nilai_akhir ?? (s.nilai_tajwid * 0.35 + s.nilai_kelancaran * 0.4 + s.nilai_makhraj * 0.25)));
+
+    $("#rapor-avg-tajwid").textContent = avgT.toFixed(1);
+    $("#rapor-fill-tajwid").style.width = `${Math.min(100, Math.round(avgT))}%`;
+    $("#rapor-avg-kelancaran").textContent = avgK.toFixed(1);
+    $("#rapor-fill-kelancaran").style.width = `${Math.min(100, Math.round(avgK))}%`;
+    $("#rapor-avg-makhraj").textContent = avgM.toFixed(1);
+    $("#rapor-fill-makhraj").style.width = `${Math.min(100, Math.round(avgM))}%`;
+
+    $("#rapor-avg-overall").textContent = avgAll.toFixed(1);
+    let pred = "Maqbul";
+    if (avgAll >= 90) pred = "Mumtaz";
+    else if (avgAll >= 80) pred = "Jayyid Jiddan";
+    else if (avgAll >= 70) pred = "Jayyid";
+    $("#rapor-predikat-badge").textContent = pred;
+
+    const comps = [
+      { name: "Tajwid", val: avgT },
+      { name: "Kelancaran", val: avgK },
+      { name: "Makharijul Huruf", val: avgM },
+    ].sort((a, b) => b.val - a.val);
+
+    const best = comps[0];
+    const focus = comps[comps.length - 1];
+    $("#rapor-insight-box").innerHTML =
+      `Berdasarkan <strong>${graded.length} setoran</strong> yang dinilai: kekuatan utama Anda ada pada <strong>${best.name} (${best.val.toFixed(1)})</strong>. Untuk setoran berikutnya, fokus perkuat aspek <strong>${focus.name} (${focus.val.toFixed(1)})</strong>.`;
+  }
+
+  // Kumpulkan catatan evaluasi Musyrif (utamakan yang sudah dinilai atau punya catatan)
+  const notes = activeList.filter((s) => s.catatan_musyrif && !s.catatan_musyrif.startsWith("[Catatan Mahasiswa]:"));
+  const notesEl = $("#rapor-notes-list");
+  if (!notes.length) {
+    notesEl.innerHTML = `<div class="empty-state">Belum ada catatan koreksi dari Musyrif. Setiap masukan tajwid/makhraj setelah setoran dinilai akan otomatis terkumpul di sini.</div>`;
+    return;
+  }
+
+  notesEl.innerHTML = notes
+    .map(
+      (st) => `<div class="item-card">
+        <div class="item-main">
+          <div class="item-title-row">
+            <span class="surah-num-badge">${st.nomor_surah}</span>
+            <span class="item-title">${escapeHtml(st.nama_latin)} (Ayat ${st.ayat_mulai}–${st.ayat_selesai})</span>
+            <span class="status-badge badge-${st.status}">${escapeHtml(st.status)}</span>
+          </div>
+          <div class="item-meta">Musyrif: ${escapeHtml(st.nama_musyrif || "-")} • ${formatDateID(st.dinilai_at || st.created_at)}</div>
+          <div class="item-note">${escapeHtml(st.catatan_musyrif)}</div>
+        </div>
+        <div class="item-right">
+          ${st.nilai_akhir != null ? `<div class="score-pill"><strong>${st.nilai_akhir}</strong><span>${escapeHtml(st.predikat || "-")}</span></div>` : ""}
+          <button type="button" class="btn btn-outline btn-sm" onclick="openMushaf(${st.nomor_surah})">Buka Mushaf</button>
+        </div>
       </div>`
     )
     .join("");
@@ -2045,6 +2463,54 @@ function initEvents() {
   $("#btn-goto-surah").addEventListener("click", () => switchView("view-mhs-surah"));
   $("#btn-see-all-setoran").addEventListener("click", () => switchView("view-mhs-setoran"));
   $("#btn-quick-mushaf-78").addEventListener("click", () => window.openMushaf(78));
+
+
+  // Muraja'ah Hub Controls (Subtabs, Kuis Sambung Ayat, Target Khatam)
+  $$("#murajaah-subtabs .m-tab-btn").forEach((btn) => {
+    btn.addEventListener("click", () => switchMurajaahSubtab(btn.dataset.mtab));
+  });
+  $("#quiz-surah-select")?.addEventListener("change", (e) => {
+    STATE.quizSource = e.target.value;
+    loadNextQuizQuestion();
+  });
+  $("#btn-quiz-next")?.addEventListener("click", () => loadNextQuizQuestion());
+  $("#btn-quiz-trans")?.addEventListener("click", () => {
+    STATE.quizShowTrans = !STATE.quizShowTrans;
+    $("#quiz-prompt-trans")?.classList.toggle("hidden", !STATE.quizShowTrans);
+  });
+  $("#btn-quiz-audio")?.addEventListener("click", () => {
+    const url = STATE.quizCurrent?.promptAyat?.audio_url;
+    if (!url) return showToast("Audio ayat ini tidak tersedia.", "error");
+    stopQuranAudio();
+    quranAudio.src = url;
+    quranAudio.play().catch(() => showToast("Gagal memutar audio ayat.", "error"));
+  });
+  $("#btn-quiz-open-mushaf")?.addEventListener("click", () => {
+    const no = STATE.quizCurrent?.surah?.nomor_surah;
+    if (no) window.openMushaf(no);
+  });
+  $$("#target-presets .filter-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetIso = addDaysIso(Number(btn.dataset.days || 30));
+      localStorage.setItem(getTargetStorageKey(), targetIso);
+      renderTargetKhatam();
+      playChime("tap");
+    });
+  });
+  $("#target-date-input")?.addEventListener("change", (e) => {
+    if (e.target.value) {
+      localStorage.setItem(getTargetStorageKey(), e.target.value);
+      renderTargetKhatam();
+    }
+  });
+  $$("#target-order-pills .filter-pill").forEach((pill) => {
+    pill.addEventListener("click", () => {
+      $$("#target-order-pills .filter-pill").forEach((p) => p.classList.remove("active"));
+      pill.classList.add("active");
+      STATE.targetOrder = pill.dataset.order;
+      renderTargetKhatam();
+    });
+  });
 
   // Surah search & filter
   $("#surah-search").addEventListener("input", (e) => {

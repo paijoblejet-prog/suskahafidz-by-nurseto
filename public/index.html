@@ -609,6 +609,197 @@
             </div>
           </section>
 
+          <section id="view-mhs-murajaah" class="view-section hidden">
+            <div class="section-panel glass-panel murajaah-shell">
+              <div class="panel-header wrap">
+                <div>
+                  <h3>Ruang Muraja'ah &amp; Evaluasi Mandiri</h3>
+                  <p class="muted-text">Fokus pada hafalan Anda sendiri: latihan sambung ayat, rencana khatam, dan rapor pribadi.</p>
+                </div>
+              </div>
+
+              <!-- 3-Subtab Segmented Switcher -->
+              <div class="murajaah-tabs" id="murajaah-subtabs" role="tablist">
+                <button type="button" class="m-tab-btn active" data-mtab="quiz" role="tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/></svg>
+                  <span>Kuis Ayat</span>
+                </button>
+                <button type="button" class="m-tab-btn" data-mtab="target" role="tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  <span>Target Khatam</span>
+                </button>
+                <button type="button" class="m-tab-btn" data-mtab="rapor" role="tab">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                  <span>Rapor Pribadi</span>
+                </button>
+              </div>
+
+              <!-- SUB-PANEL 1: KUIS SAMBUNG AYAT -->
+              <div id="mtab-quiz" class="m-panel active">
+                <div class="quiz-controls-bar">
+                  <div class="quiz-source-wrap">
+                    <label for="quiz-surah-select">Sumber Latihan Surah</label>
+                    <select id="quiz-surah-select">
+                      <option value="random_all">Acak (Seluruh Juz 30)</option>
+                      <option value="random_lulus">Acak (Surah yang Sudah Lulus)</option>
+                    </select>
+                  </div>
+                  <div class="quiz-stats-strip">
+                    <div class="qstat-pill">
+                      <span>Benar</span>
+                      <strong id="quiz-score-ok" class="emerald-txt">0</strong>
+                    </div>
+                    <div class="qstat-pill">
+                      <span>Total</span>
+                      <strong id="quiz-score-total">0</strong>
+                    </div>
+                    <div class="qstat-pill">
+                      <span>Streak</span>
+                      <strong id="quiz-score-streak" class="gold-text">0</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="quiz-stage" id="quiz-stage">
+                  <div class="quiz-prompt-head">
+                    <span class="card-chip" id="quiz-surah-chip" style="margin:0">MEMUAT SOAL...</span>
+                    <div class="quiz-prompt-actions">
+                      <button type="button" class="btn btn-outline btn-sm" id="btn-quiz-audio">▶ Putar Ayat</button>
+                      <button type="button" class="btn btn-outline btn-sm" id="btn-quiz-trans">Arti</button>
+                    </div>
+                  </div>
+
+                  <div class="quiz-prompt-arab" id="quiz-prompt-arab">...</div>
+                  <div class="quiz-prompt-trans hidden" id="quiz-prompt-trans"></div>
+
+                  <div class="quiz-ask-label" id="quiz-ask-label">Pilih lanjutan ayat berikutnya:</div>
+
+                  <div class="quiz-options-grid" id="quiz-options-grid"></div>
+
+                  <div class="quiz-feedback hidden" id="quiz-feedback"></div>
+
+                  <div class="quiz-footer-actions">
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-quiz-open-mushaf">Buka Mushaf Surah Ini</button>
+                    <button type="button" class="btn btn-primary btn-glow btn-sm" id="btn-quiz-next">Soal Berikutnya →</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SUB-PANEL 2: TARGET KHATAM JUZ 30 -->
+              <div id="mtab-target" class="m-panel">
+                <div class="target-config-box">
+                  <div class="target-config-head">
+                    <div>
+                      <h4>Atur Target Khatam Juz 30</h4>
+                      <p class="muted-text">Pilih durasi atau tanggal target (misal sebelum munaqasyah) untuk menghitung porsi harian Anda.</p>
+                    </div>
+                    <div class="target-date-picker">
+                      <label for="target-date-input">Tanggal Target</label>
+                      <input type="date" id="target-date-input" />
+                    </div>
+                  </div>
+                  <div class="target-presets" id="target-presets">
+                    <button type="button" class="filter-pill" data-days="14">14 Hari</button>
+                    <button type="button" class="filter-pill active" data-days="30">30 Hari</button>
+                    <button type="button" class="filter-pill" data-days="60">60 Hari</button>
+                    <button type="button" class="filter-pill" data-days="90">90 Hari</button>
+                    <button type="button" class="filter-pill" data-days="180">1 Semester</button>
+                  </div>
+                </div>
+
+                <div class="target-metrics-grid" id="target-metrics-grid">
+                  <div class="target-kpi">
+                    <span>Sisa Surah</span>
+                    <strong id="tgt-sisa-surah">37</strong>
+                    <small id="tgt-sisa-ayat">564 ayat tersisa</small>
+                  </div>
+                  <div class="target-kpi gold">
+                    <span>Porsi Harian</span>
+                    <strong id="tgt-ayat-hari" class="gold-text">19 ayat</strong>
+                    <small id="tgt-pace-label">Ritme Ideal</small>
+                  </div>
+                  <div class="target-kpi emerald">
+                    <span>Target Mingguan</span>
+                    <strong id="tgt-surah-minggu">~9 surah</strong>
+                    <small id="tgt-sisa-hari">30 hari tersisa</small>
+                  </div>
+                </div>
+
+                <div class="target-plan-panel">
+                  <div class="panel-header wrap" style="margin-bottom:12px">
+                    <div>
+                      <h4>Rekomendasi Setoran Berikutnya</h4>
+                      <p class="muted-text">Urutan surah yang belum lulus untuk dicicil menuju target khatam Anda.</p>
+                    </div>
+                    <div class="filter-pills" id="target-order-pills" style="margin-bottom:0">
+                      <button type="button" class="filter-pill active" data-order="short">Dari Surah Pendek (An-Nas)</button>
+                      <button type="button" class="filter-pill" data-order="mushaf">Urutan Mushaf (An-Naba')</button>
+                    </div>
+                  </div>
+                  <div id="target-next-list" class="cards-stack"></div>
+                </div>
+              </div>
+
+              <!-- SUB-PANEL 3: RAPOR PRIBADI & EVALUASI MUSYRIF -->
+              <div id="mtab-rapor" class="m-panel">
+                <div class="rapor-top-grid">
+                  <div class="rapor-card">
+                    <span class="card-chip">EVALUASI 3 KOMPONEN</span>
+                    <h4>Rata-rata Nilai Pribadi</h4>
+                    <p class="muted-text" style="margin-bottom:14px">Dihitung khusus dari seluruh setoran Anda yang telah dinilai Musyrif.</p>
+
+                    <div class="rapor-bars" id="rapor-component-bars">
+                      <div class="rapor-bar-row">
+                        <div class="rapor-bar-top"><span>Tajwid (Bobot 35%)</span><strong id="rapor-avg-tajwid">-</strong></div>
+                        <div class="fak-track"><div class="fak-fill" id="rapor-fill-tajwid" style="width:0%"></div></div>
+                      </div>
+                      <div class="rapor-bar-row">
+                        <div class="rapor-bar-top"><span>Kelancaran Hafalan (Bobot 40%)</span><strong id="rapor-avg-kelancaran">-</strong></div>
+                        <div class="fak-track"><div class="fak-fill" id="rapor-fill-kelancaran" style="width:0%"></div></div>
+                      </div>
+                      <div class="rapor-bar-row">
+                        <div class="rapor-bar-top"><span>Makharijul Huruf (Bobot 25%)</span><strong id="rapor-avg-makhraj">-</strong></div>
+                        <div class="fak-track"><div class="fak-fill" id="rapor-fill-makhraj" style="width:0%"></div></div>
+                      </div>
+                    </div>
+
+                    <div class="rapor-insight-box" id="rapor-insight-box">
+                      Belum ada setoran yang dinilai. Ajukan setoran pertama Anda untuk melihat analisis kekuatan &amp; fokus perbaikan.
+                    </div>
+                  </div>
+
+                  <div class="rapor-card">
+                    <span class="card-chip">RINGKASAN AKTIVITAS ANDA</span>
+                    <h4>Rekam Setoran Pribadi</h4>
+                    <div class="rapor-mini-stats">
+                      <div class="rm-stat"><span class="rm-lbl">Total Ajuan</span><strong id="rapor-cnt-total">0</strong></div>
+                      <div class="rm-stat emerald"><span class="rm-lbl">Lulus</span><strong id="rapor-cnt-lulus">0</strong></div>
+                      <div class="rm-stat amber"><span class="rm-lbl">Menunggu</span><strong id="rapor-cnt-wait">0</strong></div>
+                      <div class="rm-stat rose"><span class="rm-lbl">Revisi</span><strong id="rapor-cnt-rev">0</strong></div>
+                    </div>
+                    <div class="rapor-overall-box">
+                      <div>
+                        <span class="muted-text" style="font-size:0.76rem">Rata-rata Nilai Keseluruhan</span>
+                        <div class="rapor-overall-val gold-text" id="rapor-avg-overall">0.0</div>
+                      </div>
+                      <span class="status-badge badge-lulus" id="rapor-predikat-badge">Mulai Setoran</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="rapor-notes-panel">
+                  <div class="panel-header" style="margin-bottom:12px">
+                    <div>
+                      <h4>Kumpulan Catatan &amp; Koreksi Musyrif</h4>
+                      <p class="muted-text">Evaluasi tajwid dan makhraj dari Musyrif agar mudah Anda muroja'ah ulang.</p>
+                    </div>
+                  </div>
+                  <div id="rapor-notes-list" class="cards-stack"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           <section id="view-mhs-peringkat" class="view-section hidden">
             <div class="section-panel glass-panel">
               <div class="panel-header">
